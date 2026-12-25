@@ -12,17 +12,17 @@
 #math th, #math td { border-bottom:1px solid var(--line); padding:12px 7px; white-space:nowrap }
 #math td:last-child { color:var(--violet); font-weight:650 }
 #math p { font-size:14px; padding:14px 22px; color:var(--muted) }
-.snippet { margin-top:17px; border-radius:16px; overflow:hidden; color:white; background:#232438 }
-.code-title { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #ffffff20; padding:8px 21px; color:#babcd9; font-size:13px }
+.snippet { margin-top:17px; border-radius:16px; overflow:hidden; color:var(--ink); background:var(--paper); border:1px solid var(--border) }
+.code-title { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding:8px 21px; color:var(--body); background:var(--soft); font-size:13px }
 .snippet button { color:inherit; font-size:13px }
-.snippet button:hover { color:white }
+.snippet button:hover { color:var(--violet) }
 pre { margin:0; padding:20px 23px; overflow:auto; line-height:1.7; font-size:14px; max-width:100% }
 code { font-family:var(--mono) }
-.hljs-keyword, .hljs-name { color:#cfafff }
-.hljs-built_in, .hljs-title { color:#80ceff }
-.hljs-number, .hljs-literal { color:#ffa381 }
-.hljs-string { color:#8de6c4 }
-.hljs-comment { color:#a3a8c4 }
+.hljs-keyword, .hljs-name { color:#6338b3 }
+.hljs-built_in, .hljs-title { color:#125991 }
+.hljs-number, .hljs-literal { color:#a23912 }
+.hljs-string { color:#096548 }
+.hljs-comment { color:#5e6175 }
 .further { margin-top:12px; display:flex; gap:25px }
 .further a { color:var(--violet) }
 .choices { display:flex; flex-direction:column; gap:12px; margin-top:19px }
@@ -68,7 +68,7 @@ code { font-family:var(--mono) }
 .markdown table { display:block; max-width:100%; overflow:auto; border-collapse:collapse; font-size:15px }
 .markdown th, .markdown td { border:1px solid var(--border); padding:8px 12px; white-space:nowrap }
 .markdown th { background:var(--soft) }
-.markdown pre { background:#232438; color:#f0efff; border-radius:13px; line-height:1.65; tab-size:4 }
+.markdown pre { background:var(--soft); color:var(--ink); border:1px solid var(--line); border-radius:13px; line-height:1.65; tab-size:4 }
 .markdown :not(pre) > code { color:var(--violet); font-size:.9em; background:var(--soft); border-radius:4px; padding:2px 5px }
 .markdown .katex-display { overflow:auto; padding:7px 0 }
 .markdown .katex { font-size:1.07em }
@@ -121,21 +121,21 @@ code { font-family:var(--mono) }
 .snippet pre:has(#snippet) { padding:14px 0 }
 #snippet { display:inline-block; min-width:100% }
 .code-line { display:inline-block; width:100%; padding:0 18px 0 0; min-height:1em; border-left:3px solid transparent }
-.code-line::before { content:attr(data-line); display:inline-block; text-align:right; width:2.4em; color:#898ea9; padding-right:1.25em; user-select:none }
-.code-line.now { border-color:#ffcf49; background:#ffffff13 }
-.code-line.now::before { color:#ffcf49 }
-.playback { padding:12px 21px; background:#1c1d30; border-top:1px solid #ffffff20 }
+.code-line::before { content:attr(data-line); display:inline-block; text-align:right; width:2.4em; color:var(--muted); padding-right:1.25em; user-select:none }
+.code-line.now { border-color:var(--sun); background:var(--cream) }
+.code-line.now::before { color:#805410 }
+.playback { padding:12px 21px; background:var(--soft); border-top:1px solid var(--line) }
 .transport, #inspector > div { display:flex; align-items:center; gap:18px }
 .transport { flex-wrap:wrap; row-gap:4px }
-.transport button { color:#e8e6ff; gap:4px }
-.transport #step { color:#c6b9ff; font-weight:600 }
-.transport button:disabled { color:#878aa4 }
-#position { margin-left:auto; font-size:12px; color:#bebfd7 }
+.transport button { gap:4px }
+.transport #step { color:var(--violet); font-weight:600 }
+.transport button:disabled { color:var(--muted) }
+#position { margin-left:auto; font-size:12px; color:var(--body) }
 #inspector { margin-top:8px; padding:10px 0 }
-#inspector small { font-size:13px; color:#b2b4ce }
+#inspector small { font-size:13px; color:var(--body) }
 #inspector > div { margin-top:10px; align-items:flex-start }
-#inspector b { font:550 14px/1.7 var(--mono); color:#8de6c4 }
-#inspector pre { font:14px/1.7 var(--mono); padding:0; max-height:10em; color:#f1f2ff }
+#inspector b { font:550 14px/1.7 var(--mono); color:#096548 }
+#inspector pre { font:14px/1.7 var(--mono); padding:0; max-height:10em; color:var(--ink) }
 @media (max-width:690px) {
   .code-line::before { width:2em; padding-right:.9em }
   .playback { padding:11px 13px }

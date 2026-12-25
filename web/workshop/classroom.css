@@ -5,9 +5,6 @@
   --ground:#faf9f5; --rule:#2e2945; --surface:#fffaf0;
   --rail:min(330px,89vw);
 }
-[data-theme=dark] {
-  --ground:#14151e; --rule:#48445f; --surface:#302839;
-}
 body { background:var(--ground) }
 #top {
   padding-inline:max(24px, calc((100vw - 1240px)/2)); gap:14px;
@@ -19,7 +16,6 @@ body { background:var(--ground) }
 #top nav { margin:auto; padding:0; gap:clamp(18px,2.7vw,44px) }
 #top nav a { font-size:15px; gap:7px }
 #top nav a[aria-current]::after { border-radius:8px 8px 0 0; height:4px }
-.tools { margin-left:0 }
 #sidebar { display:none; top:0; left:0; z-index:7; padding:24px 18px 54px; background:var(--paper) }
 .open #sidebar { display:block }
 .open { overflow:hidden }
@@ -175,18 +171,19 @@ summary { cursor:pointer; font-size:14px; font-weight:600 }
 .brief details[open] summary::after { content:'−' }
 .brief pre, .extension>pre, .license pre { font:14px/1.75 var(--mono); padding:12px; background:var(--soft); overflow:auto; border-radius:10px }
 .brief a { color:var(--violet); display:inline-block; margin-top:10px; font-size:14px }
-.machine { min-width:0; overflow:hidden; border-radius:18px; background:#242337; color:#f4f1ff; box-shadow:0 3px 0 var(--border) }
-.filebar,.runbar { display:flex; gap:18px; padding:11px 19px; align-items:center; background:#302f48; font-size:14px; flex-wrap:wrap }
+.machine { min-width:0; overflow:hidden; border-radius:18px; border:1px solid var(--border); background:var(--paper); color:var(--ink); box-shadow:0 3px 0 var(--border) }
+.filebar,.runbar { display:flex; gap:18px; padding:11px 19px; align-items:center; background:var(--soft); font-size:14px; flex-wrap:wrap }
+.filebar { border-bottom:1px solid var(--line) }
 .filebar b { font:550 14px var(--mono); margin-right:auto; overflow-wrap:anywhere }
-.filebar button { color:#dad6ef; font-size:13px }
+.filebar button { font-size:13px }
 .editing { display:grid; grid-template-columns:43px minmax(0,1fr); padding:15px 0 }
-.editing textarea, .editing pre { border:none; padding:2px 10px; tab-size:4; margin:0; font:14px/1.85 var(--mono); background:none; outline-offset:-2px; resize:vertical; min-height:147px; color:#f0edff }
-.editing pre { text-align:right; color:#9c9bb4; overflow:hidden; resize:none; height:0; min-height:100%; user-select:none }
+.editing textarea, .editing pre { border:none; padding:2px 10px; tab-size:4; margin:0; font:14px/1.85 var(--mono); background:none; outline-offset:-2px; resize:vertical; min-height:147px; color:var(--ink) }
+.editing pre { text-align:right; color:var(--muted); overflow:hidden; resize:none; height:0; min-height:100%; user-select:none }
 .editing textarea { width:100%; overflow:auto; white-space:pre }
-.runbar { background:#1b1b2b; justify-content:space-between; padding:15px 20px }
-.runbar small { color:#c9c6e3 }
+.runbar { border-top:1px solid var(--line); justify-content:space-between; padding:15px 20px }
+.runbar small { color:var(--body) }
 .runbar .primary { min-height:37px }
-.report, .custom { background:var(--paper); color:var(--body); border:1px solid var(--border); font-size:14px; line-height:1.65; padding:14px 20px; overflow-wrap:anywhere }
+.report, .custom { color:var(--body); border-top:1px solid var(--border); font-size:14px; line-height:1.65; padding:14px 20px; overflow-wrap:anywhere }
 .report:empty { display:none }
 .report .ok { color:var(--green) }
 .report .miss { color:var(--red) }
@@ -227,7 +224,7 @@ summary { cursor:pointer; font-size:14px; font-weight:600 }
   .serving { gap:8px }
 }
 @media (min-width:691px) and (max-width:875px) {
-  .tools a { display:none }
+  .repo-link { display:none }
   #top nav a { font-size:13px }
   .brand { font-size:20px }
   .messages { padding-inline:4% }
@@ -254,7 +251,7 @@ summary { cursor:pointer; font-size:14px; font-weight:600 }
   #top nav a { font-size:11px }
   #top nav a svg { display:block }
   .brand { font-size:20px }
-  .tools { margin-left:auto }
+  .repo-link { margin-left:auto }
   main, body[data-page=lesson] main, body[data-page=read] main { padding:13px 16px calc(94px + env(safe-area-inset-bottom)) }
   .lesson-meta { gap:6px; margin-bottom:13px; font-size:13px }
   .lesson-meta .category { display:none }

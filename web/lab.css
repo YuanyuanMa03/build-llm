@@ -125,7 +125,7 @@ input[type=range]::-moz-range-thumb {
 .matrix th { font-weight:500; color:var(--body); font-size:13px }
 .matrix td { border-radius:7px; font:600 14px var(--mono); background:color-mix(in srgb,var(--base) var(--level),var(--paper)) }
 .matrix td.masked { background:var(--bar); color:var(--muted) }
-[data-theme=dark] .matrix td:not(.masked) { background:color-mix(in srgb,var(--base) calc(var(--level) * .62),var(--paper)) }
+
 .vectors, .series { display:block; width:100%; max-width:380px }
 .vectors svg { height:175px; max-width:100% }
 .legend { gap:10px; font-size:13px; margin-top:5px }

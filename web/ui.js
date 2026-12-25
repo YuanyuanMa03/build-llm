@@ -1,5 +1,5 @@
 import {
-  createElement, FlaskConical, Map, Bookmark, Moon, Sun, PanelLeftClose,
+  createElement, FlaskConical, Map, Bookmark, PanelLeftClose,
   Shapes, Network, TrendingDown, Dices, Blocks, Brain, Rocket, ChevronDown,
   ChevronLeft, ChevronRight, ChevronsRight, Play, Check, CircleCheck, RotateCcw, Lightbulb,
   ArrowRight, ArrowLeft, BookOpen, Download, CodeXml, Copy, Menu,
@@ -8,7 +8,7 @@ import {
 } from 'lucide'
 
 const icons = {
-  FlaskConical, Map, Bookmark, Moon, Sun, PanelLeftClose,
+  FlaskConical, Map, Bookmark, PanelLeftClose,
   Shapes, Network, TrendingDown, Dices, Blocks, Brain, Rocket, ChevronDown,
   ChevronLeft, ChevronRight, ChevronsRight, Play, Check, CircleCheck, RotateCcw, Lightbulb,
   ArrowRight, ArrowLeft, BookOpen, Download, CodeXml, Copy, Menu,

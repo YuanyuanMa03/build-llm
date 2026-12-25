@@ -26,8 +26,6 @@ function save(field, id) {
     return false
   }
 }
-const dark = () => document.documentElement.dataset.theme === 'dark'
-document.documentElement.dataset.theme = store.theme || 'light'
 const count = () => course.filter(l => finished(records[l.id])).length
 
 const sidebar = $('#sidebar')
@@ -51,23 +49,7 @@ function header() {
     <nav>${links.map(([type, glyph, text, to]) =>
       `<a href="${to}" ${page === type || (type === 'project' && page === 'model') || (type === 'lesson' && page === 'read') ? 'aria-current="page"' : ''}>${icon(glyph,19)}${text}</a>`).join('')}
     </nav>
-    <div class="tools">
-      <a href="https://github.com/YuanyuanMa03/build-llm" target="_blank" rel="noopener" aria-label="查看 GitHub 仓库">GitHub ${icon('ArrowUpRight',16)}</a>
-      <button id="theme" class="icon-button"></button>
-    </div>`
-  const theme = $('#theme')
-  function updateTheme() {
-    theme.innerHTML = icon(dark() ? 'Sun' : 'Moon', 20)
-    theme.title = dark() ? '切换到浅色' : '切换到深色'
-    theme.setAttribute('aria-label', theme.title)
-  }
-  updateTheme()
-  theme.onclick = () => {
-    store.theme = dark() ? 'light' : 'dark'
-    document.documentElement.dataset.theme = store.theme
-    updateTheme()
-    save('theme')
-  }
+    <a class="repo-link" href="https://github.com/YuanyuanMa03/build-llm" target="_blank" rel="noopener" aria-label="查看 GitHub 仓库">GitHub ${icon('ArrowUpRight',16)}</a>`
   $('#menu').onclick = () => toggleDrawer(true)
 }
 

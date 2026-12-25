@@ -9,6 +9,20 @@ function memoryStorage() {
   return {getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value)}
 }
 
+test('忽略旧版深色偏好，保留当前课程、笔记和代码草稿', () => {
+  const storage = memoryStorage()
+  storage.setItem('handrolled-llm:v1:last', '3')
+  storage.setItem('handrolled-llm:v1:3:note', JSON.stringify('向量点积'))
+  storage.setItem('handrolled-llm:v1:3:draft', JSON.stringify('def score(a, b): pass'))
+  const before = readStore(storage)
+  storage.setItem('handrolled-llm:v1:theme', JSON.stringify('dark'))
+  const after = readStore(storage)
+  assert.deepEqual(after, before)
+  assert.equal(after.last, 3)
+  assert.equal(after.records[3].note, '向量点积')
+  assert.equal(after.records[3].draft, 'def score(a, b): pass')
+})
+
 test('入门课和三个项目在不同标签页交叉保存，草稿、依赖和成绩各自保留', () => {
   const storage = memoryStorage()
   const tabs = [0, 1, 2, 3].map(() => readStore(storage))

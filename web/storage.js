@@ -83,7 +83,7 @@ export function readStore(storage) {
     modelVersions.set(record,JSON.stringify(record))
     return record
   })
-  return {records, work:{primer:codeRecord('primer'),projects,models}, last: course.some(l => l.id === last) ? last : 1, theme: read('theme') === 'dark' ? 'dark' : 'light'}
+  return {records, work:{primer:codeRecord('primer'),projects,models}, last: course.some(l => l.id === last) ? last : 1}
 }
 
 export function writeField(storage, store, field, id) {
