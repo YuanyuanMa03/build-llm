@@ -1,6 +1,6 @@
 # 第三十三课(毕业设计 II):纯 numpy 跑真模型
 
-> 手撕课程的终点:把 22–32 课的全部零件装到**一台真实模型**上——本地 SmolLM2-135M-Instruct,1.345 亿参数,safetensors 逐张量加载,bf16→fp32 位运算,**一个 27 层 Llama 架构前向 + KV cache + BPE 分词,全部纯 numpy,真实生成英文**。贪心 9.5 tok/s,chat 模板对答,采样版甚至能蹦出「風格」——每行输出都出自本机真实运行。开发路上还有一个大陷阱(RoPE 的头内配对)被 MLX 交叉验证当场按住,战争故事 §5。
+> 手撕课程的终点:把 22–32 课的全部零件装到**一台真实模型**上——本地 SmolLM2-135M-Instruct,1.345 亿参数,safetensors 逐张量加载,bf16→fp32 位运算,**一个 30 层 Llama 架构前向 + KV cache + BPE 分词,全部纯 numpy,真实生成英文**。贪心 9.5 tok/s,chat 模板对答,采样版甚至能蹦出「風格」——每行输出都出自本机真实运行。开发路上还有一个大陷阱(RoPE 的头内配对)被 MLX 交叉验证当场按住,战争故事 §5。
 > **本课数字**:全部实读本地模型文件并真实运行;开发中用 MLX(已卸载)做了一次 logits 交叉验证。
 
 ---
@@ -11,7 +11,7 @@
 |---|---|---|
 | safetensors 读字节 + bf16→fp32 | 31 课 | 272 张量逐个加载 |
 | byte-level BPE | 22 课 | 它的 vocab(49,152)/merges(48,900)与 `Ġ` 约定 |
-| KV cache(18 课) | 18 课 | 逐 token 生成,`max|diff| = 8.7e-8` 对账 |
+| KV cache(18 课) | 18 课 | 逐 token 生成,`max(abs(diff)) = 8.7e-8` 对账 |
 | RMSNorm / SwiGLU / GQA / RoPE | 5–8、19、20 课 | Llama 架构的标准件,一处细节差异见 §5 |
 | 模型解剖(config/张量表) | 21 课 | hidden 576、30 层、9Q/3KV 头(GQA 3:1)、词表 49,152、**词嵌入绑定**(31 课发现) |
 
@@ -33,15 +33,15 @@ encode('孙悟空 has 72 transformations!') = 14 tok:['åŃ','Ļ','æ','Ĥ',…]
                                         ↑ 中文没有现成 token,退回 UTF-8 字节级——22 课的「永无 OOV」照进现实
 ```
 
-## 4. 前向:27 层标准件(与 20 课零件对照)
+## 4. 前向:30 层标准件(与 20 课零件对照)
 
-每层与 MiniGPT 的差异逐件可数:RMSNorm 带 gamma(20 课没有)、RoPE 的 theta=100,000(20 课 10,000)、GQA 3:1(20 课满配 MHA)、SwiGLU 相同、词嵌入绑定(20 课不绑定)。生成实测:
+对照第 20 课，SmolLM2 的 RMSNorm 带可学习的缩放参数，RoPE 在每个头内旋转，θ 从 10,000 变为 100,000。注意力改用 3:1 的 GQA，前馈层仍用 SwiGLU，词嵌入与输出头共享权重。
 
 ```text
 [贪心 30 tok,9.5 tok/s]
 The Journey to the West tells the story of a young man named Kao Kao, who is
 sent to the West Coast of America to escape the corrupt and evil-doers of …
-                      ↑ 1.35 亿参数的知识水平:语法流畅,事实自由发挥——137M 的诚实样子
+                      ↑ 1.35 亿参数的知识水平:语法流畅,事实自由发挥——135M 的诚实样子
 
 [chat 模板问答,T=0.6,60 tok](官方 chat_template 逐字拼接)
 The journey to the West of the Yakuza in the 19th century was a complex,
@@ -65,7 +65,7 @@ exchange, corruption, and outright violence.
 
 三个教训:
 
-- 20 课的 MiniGPT 在展平维度上做 RoPE 却一切正常——因为它**自己的权重就在这个约定下训练**,自洽即合法;换用别人的权重,约定必须跟着别人走。**「数学正确」之上还有「约定正确」**;
+- 第 20 课用随机权重跑通了生成。那里的整行旋转会跨头配对，无法保证位置一起平移时每个头的点积都不变。移植已有权重时，要核对原模型的配对方式和频率。
 - 症状会骗人:短提示的 top-5 「像样」不代表前向正确——分布被扭曲后,高频 token 仍常排前;必须逐 token 对账;
 - chat 全空白差点被误诊为「模型太弱」——先找独立裁判(MLX)对 logits,再谈模型。
 
@@ -87,9 +87,9 @@ exchange, corruption, and outright violence.
 
 **现实:** 「1.345 亿参数从磁盘字节到英文句子,零框架依赖——22–32 课的零件一张清单全数到场。」
 
-**数学:** 每头内部的旋转配对;θ=10⁵ 的低频旋转;词嵌入绑定省下的 27M 参数。
+**数学:** 每头内部的旋转配对;θ=10⁵ 的低频旋转;词嵌入绑定省下 49,152 × 576 = 28,311,552 个参数。
 
-**工程:** 「数学正确之上还有约定正确:RoPE 配对跨了头,短提示照样『像样』——独立裁判对 logits,别信症状。」
+**工程上**，把同一组 token 交给两个实现，逐位置比较 logits。只看第一个位置会漏掉 RoPE 配对错误，因为位置 0 的旋转角恰好为零。
 
 **代码:** 加载器 20 行 + 分词器 40 行 + 前向 50 行——全课程零件的第一次合体点火。
 
@@ -136,6 +136,7 @@ exchange, corruption, and outright violence.
 
 **文献**:
 
+- [SmolLM2-135M-Instruct 官方配置](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/main/config.json) — 对照层数、注意力头数、词表大小与 RoPE 参数。
 - [Allal et al. 2024, SmolLM2 (arXiv:2502.02737)](https://arxiv.org/abs/2502.02737) — 本课真模型的模型卡/技术报告
 - [HF safetensors 格式](https://github.com/huggingface/safetensors) — 8 字节头长 + JSON 张量表 + 裸字节
 - [Su et al. 2021, RoFormer/RoPE (arXiv:2104.09864)](https://arxiv.org/abs/2104.09864) — 旋转位置编码(19 课已引,此处是「每头内配对」的实现约定出处)

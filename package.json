@@ -1,0 +1,23 @@
+{
+  "name": "handrolled-llm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base=./",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test",
+    "offline": "vite build --mode offline && node scripts/offline.js"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "dependencies": {
+    "@mdit/plugin-katex": "^1.2.1",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.1",
+    "lucide": "^1.96.0",
+    "markdown-it": "^15.2.1"
+  }
+}

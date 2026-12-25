@@ -1,0 +1,2818 @@
+{
+  "1": {
+    "sha256": "4a288e63d21d875d3e570452c31730bfe6e3c81954d6857f21086f88c09365de",
+    "steps": [
+      {
+        "line": 4,
+        "changes": {
+          "x": "[ 3.  2. -1.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "weights": "[1.      0.36788 0.01832]"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "return": "[0.7214  0.26539 0.01321]"
+        },
+        "output": ""
+      },
+      {
+        "line": 8,
+        "changes": {},
+        "output": "[0.7214 0.2654 0.0132]\n"
+      }
+    ]
+  },
+  "2": {
+    "sha256": "39b67b1b4c252c9c7c5785dd381e3675dea45788ed2a9cddc30744814cb4fcac",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "E": "[[4 0]\n [0 4]\n [3 3]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "order": "[[4 0]\n [0 4]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {},
+        "output": "[4 4]\n"
+      }
+    ]
+  },
+  "3": {
+    "sha256": "c39b91a6fca79754512d06d883260066c7a46ad84220a777ffca094c5ed3e023",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "menu": "[[4 0]\n [0 4]\n [3 3]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "taste": "[2 2]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {},
+        "output": "[ 8  8 12]\n"
+      }
+    ]
+  },
+  "4": {
+    "sha256": "7c9dcdd3cf5287ca1083cf9968b40f0148ea748b3cdaacda787835d38a950afc",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "q": "[1 1]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "reviews": "[[2 2]\n [7 0]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "lengths": "[2.82843 7.     ]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {},
+        "output": "[1.         0.70710678]\n"
+      }
+    ]
+  },
+  "5": {
+    "sha256": "2d3930b5e1b7917718e98565a0b2cd71df1bcbb77bfe7f181118aeb4ad66c95b",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "q": "[0. 1.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "K": "[[1. 0.]\n [0. 1.]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "V": "[10. 90.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "scores": "[0. 1.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "e": "[0.36788 1.     ]"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "68.48468629040039\n"
+      }
+    ]
+  },
+  "6": {
+    "sha256": "56b9531e23340e13783f0d6476603f78869877c17c31fc4636d79c3b652c428b",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "X": "[[2. 0.]\n [1. 1.]\n [0. 2.]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "S": "[[2.82843 1.41421 0.     ]\n [1.41421 1.41421 1.41421]\n [0.      1.41421 2.82843]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "S": "[[2.82843    -inf    -inf]\n [1.41421 1.41421    -inf]\n [0.      1.41421 2.82843]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "e": "[[1.      0.      0.     ]\n [1.      1.      0.     ]\n [0.05911 0.24312 1.     ]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "W": "[[1.      0.      0.     ]\n [0.5     0.5     0.     ]\n [0.04539 0.18669 0.76792]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "[[1.         0.         0.        ]\n [0.5        0.5        0.        ]\n [0.04538836 0.1866937  0.76791794]]\n"
+      },
+      {
+        "line": 8,
+        "changes": {},
+        "output": "[[2.         0.        ]\n [1.5        0.5       ]\n [0.27747043 1.72252957]]\n"
+      }
+    ]
+  },
+  "7": {
+    "sha256": "2b47c8b53337609b461e8bca0d5c60d5e82c45658834c95ee2bb0803e86868de",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "q": "[3. 3.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "K": "[[1 0]\n [0 0]\n [0 1]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "scores": "[[3. 0. 0.]\n [0. 0. 3.]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "e": "[[1.      0.04979 0.04979]\n [0.04979 0.04979 1.     ]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {},
+        "output": "[[0.909443  0.0452785 0.0452785]\n [0.0452785 0.0452785 0.909443 ]]\n"
+      }
+    ]
+  },
+  "8": {
+    "sha256": "f32b1a6ad5a675fceb36cd2750de472bad65009af440b17a2d76ba109c1759df",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "x": "[1. 2. 3. 4.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "X": "[[ 1.  2.  3.  4.]\n [15. 20. 25. 30.]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "mean": "[[ 2.5]\n [22.5]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "var": "[[ 1.25]\n [31.25]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {},
+        "output": "[[-1.34163542 -0.44721181  0.44721181  1.34163542]\n [-1.34164057 -0.44721352  0.44721352  1.34164057]]\n"
+      }
+    ]
+  },
+  "9": {
+    "sha256": "7140f59a93831e917ee597d77b2b60c0dd2081eb12c834a86cef28a358db8b87",
+    "steps": [
+      {
+        "line": 4,
+        "changes": {
+          "x": "100"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "return": "-10"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "x": "90"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "return": "-9"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {
+          "x": "81"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "return": "-8.1"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "x": "72.9"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "return": "-7.29"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {
+          "x": "65.61"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "return": "-6.561"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "x": "59.049"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "return": "-5.9049"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {
+          "x": "53.1441"
+        },
+        "output": ""
+      },
+      {
+        "line": 8,
+        "changes": {},
+        "output": "53.1441\n"
+      }
+    ]
+  },
+  "10": {
+    "sha256": "2368f4f25900652748e73fdbc327f7c263fe5d8d4dc40c25f119728b92181ea2",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "x": "[-5]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "W1": "[[ 1 -1]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "W2": "[[1]\n [1]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "hidden": "[0 5]"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {},
+        "output": "[5]\n"
+      }
+    ]
+  },
+  "11": {
+    "sha256": "ae3c9f9aea969b7f8fd0902f2093d8c776f52bc505c7e2503b4f0c5a6dfbab7f",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "scores": "[4.  1.  0.1]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "z": "[ 0.  -3.  -3.9]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "loss": "0.06768573"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {},
+        "output": "0.06768573204505922\n"
+      }
+    ]
+  },
+  "12": {
+    "sha256": "a69b29abdabd3555aa9cf92e4981e35c7c297a5323a13a17bc6302c3374782b9",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "z": "[2.  1.  0.1]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "e": "[1.      0.36788 0.14957]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "[0.659   0.24243 0.09857]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "gradient": "[-0.341    0.24243  0.09857]"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {},
+        "output": "[-0.34099886  0.24243297  0.09856589]\n"
+      }
+    ]
+  },
+  "13": {
+    "sha256": "de06753e21208df42e753a8bac4baa4d5ac204ee3a6fd43f0d3b36d19a4c057a",
+    "steps": [
+      {
+        "line": 1,
+        "changes": {
+          "w": "5",
+          "lr": "0.25"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "gradient": "4"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "w": "4"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "gradient": "2"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "w": "3.5"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "gradient": "1"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "w": "3.25"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "gradient": "0.5"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "w": "3.125"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "gradient": "0.25"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "w": "3.0625"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "gradient": "0.125"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "w": "3.03125"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "gradient": "0.0625"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "w": "3.015625"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "gradient": "0.03125"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "w": "3.007812"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {},
+        "output": "6.103515625e-05\n"
+      }
+    ]
+  },
+  "14": {
+    "sha256": "eb1b7b9a5fb1f05a8f4a965cbd11004b347d53a2257ee55755654ef93f6a7a3d",
+    "steps": [
+      {
+        "line": 3,
+        "changes": {
+          "words": "['好', '妙', '差', '香蕉']"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "logits": "[4. 2. 1. 0.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "weights": "[1.      0.13534 0.04979 0.01832]"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "p": "[0.83095 0.11246 0.04137 0.01522]"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {
+          "rng": "Generator(PCG64)"
+        },
+        "output": ""
+      },
+      {
+        "line": 8,
+        "changes": {
+          "draws": "[0 0 ... 3 0]"
+        },
+        "output": ""
+      },
+      {
+        "line": 9,
+        "changes": {
+          "word": "好",
+          "n": "829"
+        },
+        "output": ""
+      },
+      {
+        "line": 10,
+        "changes": {},
+        "output": "好 829 次\n"
+      },
+      {
+        "line": 9,
+        "changes": {
+          "word": "妙",
+          "n": "118"
+        },
+        "output": ""
+      },
+      {
+        "line": 10,
+        "changes": {},
+        "output": "妙 118 次\n"
+      },
+      {
+        "line": 9,
+        "changes": {
+          "word": "差",
+          "n": "38"
+        },
+        "output": ""
+      },
+      {
+        "line": 10,
+        "changes": {},
+        "output": "差 38 次\n"
+      },
+      {
+        "line": 9,
+        "changes": {
+          "word": "香蕉",
+          "n": "15"
+        },
+        "output": ""
+      },
+      {
+        "line": 10,
+        "changes": {},
+        "output": "香蕉 15 次\n"
+      }
+    ]
+  },
+  "15": {
+    "sha256": "8f49ee8e7bfa19a972cd89dbf9fbecbf7776d532fb1ec7a18d8e5abeca34871a",
+    "steps": [
+      {
+        "line": 3,
+        "changes": {
+          "scores": "[3. 2. 1.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "T": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "p": "[0. 0. 0.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {
+          "p": "[1. 0. 0.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 11,
+        "changes": {},
+        "output": "温度 0 概率 [1. 0. 0.]\n"
+      },
+      {
+        "line": 4,
+        "changes": {
+          "T": "1"
+        },
+        "output": ""
+      },
+      {
+        "line": 9,
+        "changes": {
+          "w": "[1.      0.36788 0.13534]"
+        },
+        "output": ""
+      },
+      {
+        "line": 10,
+        "changes": {
+          "p": "[0.66524 0.24473 0.09003]"
+        },
+        "output": ""
+      },
+      {
+        "line": 11,
+        "changes": {},
+        "output": "温度 1 概率 [0.6652 0.2447 0.09  ]\n"
+      },
+      {
+        "line": 4,
+        "changes": {
+          "T": "2.1"
+        },
+        "output": ""
+      },
+      {
+        "line": 9,
+        "changes": {
+          "w": "[1.      0.62115 0.38582]"
+        },
+        "output": ""
+      },
+      {
+        "line": 10,
+        "changes": {
+          "p": "[0.49826 0.30949 0.19224]"
+        },
+        "output": ""
+      },
+      {
+        "line": 11,
+        "changes": {},
+        "output": "温度 2.1 概率 [0.4983 0.3095 0.1922]\n"
+      }
+    ]
+  },
+  "16": {
+    "sha256": "241e48a6881699601c850eac906cf746b58198401b70c0efa5edc6f9f341b3ca",
+    "steps": [
+      {
+        "line": 3,
+        "changes": {
+          "x": "[4. 2. 1. 0.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "k": "2"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "keep": "[0 1]"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "masked": "[-inf -inf -inf -inf]"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {
+          "masked": "[  4.   2. -inf -inf]"
+        },
+        "output": ""
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "[1.      0.13534 0.      0.     ]"
+        },
+        "output": ""
+      },
+      {
+        "line": 9,
+        "changes": {
+          "p": "[0.8808 0.1192 0.     0.    ]"
+        },
+        "output": ""
+      },
+      {
+        "line": 10,
+        "changes": {},
+        "output": "[0.8808 0.1192 0.     0.    ]\n"
+      }
+    ]
+  },
+  "17": {
+    "sha256": "8365395a2ae35e34899329d8173dce3c8d39acaf0a845a851b50a5a3cddb8569",
+    "steps": [
+      {
+        "line": 3,
+        "changes": {
+          "threshold": "0.85"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "scores": "[4, 2, 1, 0]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "x": "[4 2 1 0]"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "w": "[1.      0.13534 0.04979 0.01832]"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {
+          "probs": "[0.83095 0.11246 0.04137 0.01522]"
+        },
+        "output": ""
+      },
+      {
+        "line": 8,
+        "changes": {
+          "order": "[0 1 2 3]"
+        },
+        "output": ""
+      },
+      {
+        "line": 9,
+        "changes": {
+          "cum": "[0.83095 0.94341 0.98478 1.     ]"
+        },
+        "output": ""
+      },
+      {
+        "line": 10,
+        "changes": {
+          "keep": "[0 1]"
+        },
+        "output": ""
+      },
+      {
+        "line": 11,
+        "changes": {
+          "p": "[0. 0. 0. 0.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 12,
+        "changes": {
+          "p": "[0.8808 0.1192 0.     0.    ]"
+        },
+        "output": ""
+      },
+      {
+        "line": 13,
+        "changes": {},
+        "output": "保留 2 个词，概率 [0.8808 0.1192 0.     0.    ]\n"
+      },
+      {
+        "line": 4,
+        "changes": {
+          "scores": "[1, 0.9, 0.8, 0.7]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "x": "[1.  0.9 0.8 0.7]"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "w": "[1.      0.90484 0.81873 0.74082]"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {
+          "probs": "[0.28865 0.26118 0.23633 0.21384]"
+        },
+        "output": ""
+      },
+      {
+        "line": 9,
+        "changes": {
+          "cum": "[0.28865 0.54983 0.78616 1.     ]"
+        },
+        "output": ""
+      },
+      {
+        "line": 10,
+        "changes": {
+          "keep": "[0 1 2 3]"
+        },
+        "output": ""
+      },
+      {
+        "line": 11,
+        "changes": {
+          "p": "[0. 0. 0. 0.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 12,
+        "changes": {
+          "p": "[0.28865 0.26118 0.23633 0.21384]"
+        },
+        "output": ""
+      },
+      {
+        "line": 13,
+        "changes": {},
+        "output": "保留 4 个词，概率 [0.2887 0.2612 0.2363 0.2138]\n"
+      }
+    ]
+  },
+  "18": {
+    "sha256": "54c4954cf501ff9a39ed3429abbed26d0afad8373edd3d9611feca23c81c3d80",
+    "steps": [
+      {
+        "line": 1,
+        "changes": {
+          "prompt": "3"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "budget": "10"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "rounds": "8"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "fresh": "52"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "cached": "10"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {},
+        "output": "每轮重算 52 张券\n"
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "缓存复用 10 张券\n"
+      },
+      {
+        "line": 8,
+        "changes": {},
+        "output": "剩余 0 张券\n"
+      }
+    ]
+  },
+  "19": {
+    "sha256": "e07a5dfc07154b827bf218fea585a51fc0980abf63e9a4472ed067b67020eada",
+    "steps": [
+      {
+        "line": 7,
+        "changes": {
+          "k": "0",
+          "q": "2"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "angle": "1.047198"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "return": "[0.5     0.86603]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "angle": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "return": "[1. 0.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 8,
+        "changes": {
+          "score": "0.5"
+        },
+        "output": ""
+      },
+      {
+        "line": 9,
+        "changes": {},
+        "output": "K 0 Q 2 点积 0.5\n"
+      },
+      {
+        "line": 7,
+        "changes": {
+          "k": "4",
+          "q": "6"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "angle": "3.141593"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "return": "[-1.00000e+00  1.22465e-16]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "angle": "2.094395"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "return": "[-0.5      0.86603]"
+        },
+        "output": ""
+      },
+      {
+        "line": 9,
+        "changes": {},
+        "output": "K 4 Q 6 点积 0.5\n"
+      }
+    ]
+  },
+  "20": {
+    "sha256": "828b56142be626a798c3f0b210481548b457838329c5e429861f4ba1c5df5e6e",
+    "steps": [
+      {
+        "line": 7,
+        "changes": {
+          "choices": "['鱼', '萝卜', '吃']"
+        },
+        "output": ""
+      },
+      {
+        "line": 8,
+        "changes": {
+          "i": "0",
+          "animal": "猫"
+        },
+        "output": ""
+      },
+      {
+        "line": 9,
+        "changes": {
+          "x": "[[1. 0. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 10,
+        "changes": {
+          "h": "[0. 0. 0. 1.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 11,
+        "changes": {
+          "scores": "[2. 0. 0.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "w": "[1.      0.13534 0.13534]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "return": "[0.78699 0.10651 0.10651]"
+        },
+        "output": ""
+      },
+      {
+        "line": 12,
+        "changes": {
+          "h": "[0.78699 0.      0.      1.     ]"
+        },
+        "output": ""
+      },
+      {
+        "line": 13,
+        "changes": {
+          "h": "[1.57397 0.      0.      1.     ]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "w": "[1.      0.04294 0.31729]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "return": "[0.73517 0.03157 0.23326]"
+        },
+        "output": ""
+      },
+      {
+        "line": 14,
+        "changes": {
+          "p": "[0.73517 0.03157 0.23326]"
+        },
+        "output": ""
+      },
+      {
+        "line": 15,
+        "changes": {},
+        "output": "猫爱吃鱼 [0.7352 0.0316 0.2333]\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "i": "1",
+          "animal": "兔"
+        },
+        "output": ""
+      },
+      {
+        "line": 9,
+        "changes": {
+          "x": "[[0. 1. 0. 0.]\n [0. 0. 1. 0.]\n [0. 0. 0. 1.]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 10,
+        "changes": {
+          "h": "[0. 0. 0. 1.]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "w": "[1.      0.13534 0.13534]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "return": "[0.78699 0.10651 0.10651]"
+        },
+        "output": ""
+      },
+      {
+        "line": 12,
+        "changes": {
+          "h": "[0.      0.78699 0.      1.     ]"
+        },
+        "output": ""
+      },
+      {
+        "line": 13,
+        "changes": {
+          "h": "[0.      1.57397 0.      1.     ]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "w": "[0.04294 1.      0.31729]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "return": "[0.03157 0.73517 0.23326]"
+        },
+        "output": ""
+      },
+      {
+        "line": 14,
+        "changes": {
+          "p": "[0.03157 0.73517 0.23326]"
+        },
+        "output": ""
+      },
+      {
+        "line": 15,
+        "changes": {},
+        "output": "兔爱吃萝卜 [0.0316 0.7352 0.2333]\n"
+      }
+    ]
+  },
+  "21": {
+    "sha256": "1860571a86ef95c56e78920bf546d03c778c0bd2ddda91be0d26848faf8ebdc2",
+    "steps": [
+      {
+        "line": 1,
+        "changes": {
+          "d": "2560",
+          "layers": "36"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "kv": "8",
+          "tie": "True"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "embedding": "388956160"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "attention": "26214400"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "ffn": "74711040"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "norms": "196096"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {
+          "total": "4022468096"
+        },
+        "output": ""
+      },
+      {
+        "line": 8,
+        "changes": {},
+        "output": "4,022,468,096 个参数，bf16 约 7.49 GiB\n"
+      }
+    ]
+  },
+  "22": {
+    "sha256": "01e290f0f8cd200bef6ebcfe975dceffccc498351572714f5d0f267d8550dd1b",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "s": "行者来"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "s": "行者走"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "s": "八戒"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "words": "[['行', '者', '来'], ['行', '者', '来'], ['行', '者', '走'], ['八', '戒'], ['八', '戒']]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "pairs": "Counter({('行', '者'): 3, ('者', '来'): 2, ('八', '戒'): 2, ('者', '走'): 1})"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "a": "行",
+          "b": "者",
+          "count": "3"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {},
+        "output": "行者 3\n"
+      }
+    ]
+  },
+  "23": {
+    "sha256": "0c193c3d9c31bc47fec9283e416f9f7f480c637ba78870e60e48622de0895e64",
+    "steps": [
+      {
+        "line": 4,
+        "changes": {
+          "w": "2",
+          "h": "1e-05"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "return": "9.00024"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "return": "8.99976"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "numeric": "24"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "backward": "24"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "9.565859215854289e-10\n"
+      }
+    ]
+  },
+  "24": {
+    "sha256": "07519d2fc08fa4ef3a526fdf773f3e4f337f1cb7f4470722608a84f2f4e44aee",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "w": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.5"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "q": "0.6538462"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6931472"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "0 0.6931471805599453\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "0.2709338"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "1"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.5673221"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6606128"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "1 0.6606127737335613\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "0.4745454"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "2"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.616459"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6480291"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "2 0.6480291367052229\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "0.6290201"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "3"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.6522672"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6450387"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "3 0.6450386511315507\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "0.7476866"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "4"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.6786744"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6464284"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "4 0.6464283708300096\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "0.839946"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "5"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.6984538"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6496367"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "5 0.6496367207253734\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "0.9124259"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "6"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.7134963"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6534177"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "6 0.6534177344495178\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "0.9698633"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "7"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.7250923"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6571783"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "7 0.6571783061869989\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "1.015705"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "8"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.7341351"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6606523"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "8 0.6606523309565241\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "1.052504"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "9"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.7412554"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6637382"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "9 0.6637382457307848\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "1.082182"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "10"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.7469067"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6664165"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "10 0.6664164754136543\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "1.106209"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "11"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.7514217"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6687068"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "11 0.6687067986595571\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "1.125721"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "12"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.7550484"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6706461"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "12 0.6706461410061398\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "1.141606"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "13"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.7579745"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.672277"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "13 0.6722770498478479\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "1.154566"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "14"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.7603439"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6736418"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "14 0.6736418494804508\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "1.165156"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "step": "15"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "p": "0.7622683"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "val": "0.6747798"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "15 0.6747798461927312\n"
+      },
+      {
+        "line": 8,
+        "changes": {
+          "w": "1.173821"
+        },
+        "output": ""
+      }
+    ]
+  },
+  "25": {
+    "sha256": "e529592de7b6de9714228315319a6cb12ae7b240ec052b16ce219711a133c946",
+    "steps": [
+      {
+        "line": 1,
+        "changes": {
+          "ids": "['用户', '复读', '行', '者', '助手', '行', '者', '结束']"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "mask": "[0, 0, 0, 0, 0, 1, 1, 1]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "x": "['用户', '复读', '行', '者', '助手', '行', '者']",
+          "y": "['复读', '行', '者', '助手', '行', '者', '结束']"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "src": "用户",
+          "target": "复读",
+          "keep": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "src": "复读",
+          "target": "行"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "src": "行",
+          "target": "者"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "src": "者",
+          "target": "助手"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "src": "助手",
+          "target": "行",
+          "keep": "1"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {},
+        "output": "助手 → 行\n"
+      },
+      {
+        "line": 4,
+        "changes": {
+          "src": "行",
+          "target": "者"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {},
+        "output": "行 → 者\n"
+      },
+      {
+        "line": 4,
+        "changes": {
+          "src": "者",
+          "target": "结束"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {},
+        "output": "者 → 结束\n"
+      }
+    ]
+  },
+  "26": {
+    "sha256": "ef52899fb8a639345f4bd8ded45a24cd6eee7a68124a8cf3d78f87988e34b08a",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "r": "3"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "target": "[[4 0 ... 0 0]\n [0 3 ... 0 0]\n ...\n [0 0 ... 0 0]\n [0 0 ... 0 0]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "B": "[[4 0 0]\n [0 3 0]\n ...\n [0 0 0]\n [0 0 0]]",
+          "A": "[[1. 0. ... 0. 0.]\n [0. 1. ... 0. 0.]\n [0. 0. ... 0. 0.]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {},
+        "output": "96\n"
+      },
+      {
+        "line": 6,
+        "changes": {},
+        "output": "1.0\n"
+      }
+    ]
+  },
+  "27": {
+    "sha256": "06899a166ccf24d6e5aa406dc7aa712b0dedeb2ff79895c79922bf590161be9b",
+    "steps": [
+      {
+        "line": 3,
+        "changes": {
+          "odds": "2.333333"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "delta": "-0.5389965"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "return": "0.9985288"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "odds": "9"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "delta": "0.8109302"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "return": "0.3677248"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "0.9985288301111274 0.36772478012531734\n"
+      }
+    ]
+  },
+  "28": {
+    "sha256": "9a74b75c452cb1ccea28ba6c36fed46cac281cb51131f53acf3463209e675c61",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "bonus": "0.25"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "r": "[1.25 0.25 0.   0.  ]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "adv": "[ 1.69775 -0.24254 -0.72761 -0.72761]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {},
+        "output": "[ 1.7  -0.24 -0.73 -0.73]\n"
+      }
+    ]
+  },
+  "29": {
+    "sha256": "a1794592ef638ee14d7d96ca4e329a58a7a7bb8e9296f9a0c6457d0b160851ff",
+    "steps": [
+      {
+        "line": 1,
+        "changes": {
+          "prefill": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "static": "8"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "continuous": "6"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {},
+        "output": "0 8 6\n"
+      },
+      {
+        "line": 1,
+        "changes": {
+          "prefill": "1"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "static": "10"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "continuous": "9"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {},
+        "output": "1 10 9\n"
+      },
+      {
+        "line": 1,
+        "changes": {
+          "prefill": "2"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "static": "12"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "continuous": "12"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {},
+        "output": "2 12 12\n"
+      },
+      {
+        "line": 1,
+        "changes": {
+          "prefill": "3"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "static": "14"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "continuous": "15"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {},
+        "output": "3 14 15\n"
+      },
+      {
+        "line": 1,
+        "changes": {
+          "prefill": "4"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "static": "16"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "continuous": "18"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {},
+        "output": "4 16 18\n"
+      }
+    ]
+  },
+  "30": {
+    "sha256": "4a0a7ff69daf7aaae2f006a0a3bfd4d94cd7d7d1f2a999099487ade7fe46f3ec",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "size": "4"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "prefix": "8",
+          "tails": "[1, 4, 6]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "whole": "2",
+          "rest": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "blocks": "6"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "used": "19"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "6 5\n"
+      }
+    ]
+  },
+  "31": {
+    "sha256": "7d52ead0578a2ae22e813481779fc149e47f13ec1ea126dbcc99ed20963d398c",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "x": "[ 0.09  0.02 -0.04  0.06  1.   -0.57  0.85 -0.29]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "groups": "[[ 0.09  0.02 -0.04  0.06]\n [ 1.   -0.57  0.85 -0.29]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "scale": "[[0.01286]\n [0.14286]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "q": "[[ 7.  2. -3.  5.]\n [ 7. -4.  6. -2.]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "restored": "[ 0.09     0.02571 -0.03857  0.06429  1.      -0.57143  0.85714 -0.28571]"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "0.005714285714285713\n"
+      }
+    ]
+  },
+  "32": {
+    "sha256": "c69a08c9af7f17a86262b93c400be942a15c50907d30158d58306944f61211c0",
+    "steps": [
+      {
+        "line": 1,
+        "changes": {
+          "draft": "大闹天庭去偷桃",
+          "target": "大闹天宫"
+        },
+        "output": ""
+      },
+      {
+        "line": 2,
+        "changes": {
+          "k": "1"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "n": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "1"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "text": "大闹"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "1 大闹 1.4285714285714286\n"
+      },
+      {
+        "line": 2,
+        "changes": {
+          "k": "2"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "n": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "1"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "2"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "text": "大闹天"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "2 大闹天 1.6666666666666665\n"
+      },
+      {
+        "line": 2,
+        "changes": {
+          "k": "3"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "n": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "1"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "2"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "3"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {
+          "text": "大闹天宫"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "3 大闹天宫 1.8181818181818181\n"
+      },
+      {
+        "line": 2,
+        "changes": {
+          "k": "4"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "n": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "1"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "2"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "3"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "4 大闹天宫 1.5384615384615383\n"
+      },
+      {
+        "line": 2,
+        "changes": {
+          "k": "5"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "n": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "1"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "2"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "3"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "5 大闹天宫 1.3333333333333333\n"
+      },
+      {
+        "line": 2,
+        "changes": {
+          "k": "6"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "n": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "1"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "2"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "3"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "6 大闹天宫 1.176470588235294\n"
+      },
+      {
+        "line": 2,
+        "changes": {
+          "k": "7"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "n": "0"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "1"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "2"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "n": "3"
+        },
+        "output": ""
+      },
+      {
+        "line": 7,
+        "changes": {},
+        "output": "7 大闹天宫 1.0526315789473684\n"
+      }
+    ]
+  },
+  "33": {
+    "sha256": "55f3c07a77adb4ca0974ea8dfbba65b8fb4f1a9912734be476ec1f1e4a4e7095",
+    "steps": [
+      {
+        "line": 2,
+        "changes": {
+          "q": "[[1 2 3 4]\n [2 1 0 1]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 3,
+        "changes": {
+          "a": "[[1 2]\n [2 1]]",
+          "b": "[[3 4]\n [0 1]]"
+        },
+        "output": ""
+      },
+      {
+        "line": 4,
+        "changes": {
+          "angle": "[8.     0.0253]"
+        },
+        "output": ""
+      },
+      {
+        "line": 5,
+        "changes": {
+          "c": "[-0.1455   0.99968]",
+          "s": "[0.98936 0.0253 ]"
+        },
+        "output": ""
+      },
+      {
+        "line": 6,
+        "changes": {},
+        "output": "[[-3.11357477  1.89817794  0.55285815  4.04931111]\n [-0.29100007  0.97438449  1.97871649  1.02497554]]\n"
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 # 第二十一课(案例):解剖一台真实的大语言模型
 
-> 毕业设计(第 20 课)是 5 万参数的麻雀。这一课,我们把手术刀对准**一台 40 亿参数的真实生产模型**:
-> **Qwen3-4B-Instruct-2507**(bf16,7.5GB,就在你磁盘 `/Volumes/Sam-APFS/huggingface/hub/` 里),用它的**真实文件**做逐字段、逐张量的解剖,再对照 DeepSeek-R1(671B)看工业前沿。
+> 毕业设计(第 20 课)是 33,792 个参数的麻雀。这一课,我们把手术刀对准**一台 40 亿参数的真实生产模型**:
+> **Qwen3-4B-Instruct-2507**（bf16，约 7.5 GB）。我们逐个查看模型配置和权重文件，再对照 DeepSeek-R1（671B）。要跟着做，先把 Notebook 中的 `HUB` 改成自己的 Hugging Face 缓存目录。
 >
 > **本课所有数字均来自本机真实文件的读取**(config.json、safetensors 张量表、tokenizer.json、generation_config.json),不是文档抄写。
 
@@ -9,7 +9,7 @@
 
 ## 1. 一台生产模型 = 几个 JSON + 权重文件
 
-快照目录真实内容(`/Volumes/Sam-APFS/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-bf16/snapshots/f9e77d42…/`):
+这份快照在缓存目录下的相对路径是 `models--mlx-community--Qwen3-4B-Instruct-2507-bf16/snapshots/f9e77d42…/`，其中有以下文件。
 
 ```text
 chat_template.jinja              聊天模板(角色标记怎么拼)
@@ -163,7 +163,7 @@ config.vocab_size:     151,936  = 对齐到 128 倍数的容量(硬件友好)
 | 归一化 | RMSNorm | RMSNorm(+QK-norm) | RMSNorm |
 | 位置 | RoPE | RoPE θ=5e6, 256K | RoPE(融入 MLA) |
 | 参数 | 3.4 万 | **4.02B(逐张量对账)** | 671B / 激活 37B |
-| 训练 | 未训练 | 预训练+SFT+RL | V3 底座 + **GRPO** 四阶段 |
+| 训练 | 未训练 | 预训练+SFT+RL | V3 底座 + 两轮 SFT 和 RL（见第 28 课） |
 
 R1 的三个新构件一句话版(详见文末来源):
 

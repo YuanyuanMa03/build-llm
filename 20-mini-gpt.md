@@ -15,7 +15,7 @@
 ├──────────────────────────────────────────────────┤
 │  forward(ids, cache=None) → logits, cache          │  ← 内部缝(第18课)
 │  block(x, pos, cache)     → x, cache               │  ← 形状不变 [n,d]→[n,d](第9课)
-│    ├ attn  = RoPE + 多头因果注意力 + 残差 + RMSNorm │  ← 6/7/8/19 课
+│    ├ attn  = RoPE + 多头因果注意力 + 残差           │  ← 6/7/19 课
 │    └ ffn   = SwiGLU + 残差 + RMSNorm               │  ← 8/10 课
 └──────────────────────────────────────────────────┘
 ```
@@ -71,9 +71,12 @@ class MiniGPT:
             k, v = np.concatenate([cache[0], k]), np.concatenate([cache[1], v])
         T = k.shape[0]
         mask = np.triu(np.ones((n, T), bool), T - n + 1)       # 差一教训
-        outs = [softmax(np.where(mask, -np.inf, q[:, h*self.dh:(h+1)*self.dh]
-                    @ k[:, h*self.dh:(h+1)*self.dh].T / math.sqrt(self.dh))
-                    @ v[:, h*self.dh:(h+1)*self.dh]) for h in range(self.H)]
+        outs = []
+        for h in range(self.H):
+            sl = slice(h*self.dh, (h+1)*self.dh)
+            scores = q[:, sl] @ k[:, sl].T / math.sqrt(self.dh)
+            weights = softmax(np.where(mask, -np.inf, scores))
+            outs.append(weights @ v[:, sl])
         return np.concatenate(outs, -1) @ W['Wo'], (k, v)
 
     def _ffn(self, x, W):                                      # 第10课 SwiGLU
@@ -83,33 +86,45 @@ class MiniGPT:
         pos0 = cache[0][0].shape[0] if cache else 0
         x = self.E[list(ids)]
         new_cache = []
-        for W in self.layers:
+        for i, W in enumerate(self.layers):
             a, kv = self._attn(x, np.arange(pos0, pos0+len(ids)), W,
-                               cache[self.layers.index(W)] if cache else None)
-            x = x + a                                          # 残差 1(pre-LN)
+                               cache[i] if cache else None)
+            x = x + a                                          # 残差 1
             x = x + self._ffn(self.rms(x), W)                  # 残差 2
             new_cache.append(kv)
-        logits = self.rms(x) @ self.head                       # 最终 LN + 输出头
+        logits = self.rms(x) @ self.head                       # 最终 RMSNorm + 输出头
         assert np.isfinite(logits).all(), 'NaN!查掩码/精度/ε'
         return logits, new_cache
 
     def generate(self, ids, n, T=1.0, top_p=1.0, rng=None):
+        if T < 0 or not 0 < top_p <= 1:
+            raise ValueError('需要 T ≥ 0 且 0 < top_p ≤ 1')
         rng = rng or np.random.default_rng()
         logits, cache = self.forward(ids)                      # prefill
         out = []
-        for _ in range(n):
-            p = softmax(logits[-1] / T)                        # 第15课
-            if top_p < 1.0:                                    # 第17课
-                order = np.argsort(-p); cum = np.cumsum(p[order])
-                keep = order[:np.searchsorted(cum, top_p)+1]
-                m = np.zeros_like(p); m[keep] = p[keep]; p = m/m.sum()
-            nxt = int(rng.choice(len(p), p=p/p.sum()))         # 第14课
+        for step in range(n):
+            if T == 0:
+                nxt = int(np.argmax(logits[-1]))               # 贪心,避免除零
+            else:
+                p = softmax(logits[-1] / T)                    # 第15课
+                if top_p < 1.0:                                # 第17课
+                    order = np.argsort(-p)
+                    keep = order[:np.searchsorted(np.cumsum(p[order]), top_p)+1]
+                    m = np.zeros_like(p)
+                    m[keep] = p[keep]
+                    p = m/m.sum()
+                nxt = int(rng.choice(len(p), p=p/p.sum()))     # 第14课
             out.append(nxt)
-            logits, cache = self.forward([nxt], cache)         # decode(第18课)
+            if step + 1 < n:                                   # 最后一个词无需再预测
+                logits, cache = self.forward([nxt], cache)     # decode(第18课)
         return list(ids) + out
 ```
 
-配置:词表 16、d=32、4 头、2 层——麻雀虽小,**结构与现代 GPT 同构**(就差规模和训练)。
+这台 MiniGPT 的词表大小为 16，d=32，4 头，2 层。本课先用随机权重跑通生成，第 24 课再训练。
+
+**留意旋转和分头的顺序。** 为了简化代码，这里先对全部 32 维做 RoPE，再切成 4 个头。第 0 维会和第 16 维配对，它们分属两个头。这样一来，即使 Q、K 的位置一起平移，单个头的点积也可能改变。第 33 课移植 SmolLM2 时要先分头，再在各头内部旋转。
+
+讲义把贪心和采样合进同一个 `generate`。配套 Notebook 将贪心解码单独写成 `argmax` 循环,其中的 `generate` 只接受正温度。
 
 ---
 
@@ -117,7 +132,8 @@ class MiniGPT:
 
 ```python
 gpt = MiniGPT()
-print(gpt.generate([1, 2, 3], n=8, T=0.0 取 greedy 路径))
+print('greedy:', gpt.generate([1, 2, 3], n=8, T=0.0))
+print('T=0.8 采样:', gpt.generate([1, 2, 3], n=8, T=0.8, rng=np.random.default_rng(7)))
 ```
 
 真实输出(权重固定 seed,可复现):
@@ -133,7 +149,7 @@ T=0.8 采样:   [1, 2, 3, 9, 12, 12, 4, 3, 10, 0, 11]
 next-token loss = 3.2169       瞎猜基线 ln(16) = 2.7726
 ```
 
-注意 loss **高于**瞎猜基线,这不是 bug,是数学:交叉熵 $E[-\log p]$ 在"均匀分布"处取得最小值(凸性/詹森不等式),随机权重产生的 logits 波动只会**抬高** loss。**训练(第 11–13 课的 loss + 反向 + AdamW)就是把它压到基线以下、再一路压低的过程**——那是训练篇的内容,本课程的零件在这里全部闭环。
+这次 loss **高于**瞎猜基线。想象反复随机初始化,每个词被预测的平均概率都是 $1/16$。由于 $-\log$ 是凸函数,正确词概率的波动会让平均损失 $E[-\log p] \ge -\log E[p] = \log 16$。单次实验可能碰巧猜对。训练时,模型要学会利用上下文,把更高的概率给真正的下一个词。
 
 ---
 
@@ -144,7 +160,7 @@ next-token loss = 3.2169       瞎猜基线 ln(16) = 2.7726
 1. **缓存等价**:cache 版与全量重算版,逐 token logits 最大误差 `5.6e-16`(浮点噪声级);
 2. **有限性断言**:forward 内建 `isfinite` 检查,NaN 当场爆炸(第 18 课血泪);
 3. **可复现**:固定 seed 的权重 + 固定 seed 的采样 = 逐 bit 相同输出;
-4. **形状不变**:任意层数、任意 batch 前向,shape 全程 `[n, d]`。
+4. **形状检查**:单条序列在每个 Block 内保持 `[n, d]`,最后由输出头投影到 `[n, vocab]`。本例 10 个输入位置得到 `[10, 16]`。
 
 把这套清单背下来——**任何"我实现了一个 Transformer"的声明,都要附上这四条的证据**。
 
@@ -157,11 +173,11 @@ next-token loss = 3.2169       瞎猜基线 ln(16) = 2.7726
 | 层数 | 2 | 32 | 61 |
 | 维度 | 32 | 4096 | 7168 |
 | 词表 | 16 | 128,256 | 129,280 |
-| 参数 | ~5 万 | 8B | 671B(激活 37B) |
-| 注意力 | 标准多头 | GQA | MLA |
+| 参数 | 33,792 | 8B | 671B(激活 37B) |
+| 注意力 | 多头（先旋转再分头） | GQA | MLA |
 | FFN | SwiGLU | SwiGLU | SwiGLU + MoE |
 
-结构上你已经全部认识;规模差 10 万倍,还有三样新东西:GQA/MLA(第 7/21 课)、MoE(第 10/21 课)、训练。下一课(案例)走进真实工业代码。
+下一课会对照真实模型的配置和权重形状，看看 GQA、MLA 与 MoE 给这些零件带来了哪些变化。
 
 ---
 
@@ -174,7 +190,12 @@ next-token loss = 3.2169       瞎猜基线 ln(16) = 2.7726
 **数学:**
 
 $$
-logits = LN\big(E_{ids} + \textstyle\sum_l Block\big)\,W_{head},\qquad Block = x + Attn_{RoPE}(LN(x)) + FFN(LN(\cdot))
+\begin{aligned}
+x_0 &= E_{ids} \\
+u_l &= x_l + \mathrm{Attn}_{\mathrm{RoPE},l}(x_l) \\
+x_{l+1} &= u_l + \mathrm{FFN}_l(\mathrm{RMSNorm}(u_l)) \\
+\mathrm{logits} &= \mathrm{RMSNorm}(x_N)\,W_{head}
+\end{aligned}
 $$
 
 **工程:**
