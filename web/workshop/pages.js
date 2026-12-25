@@ -44,8 +44,9 @@ export function startPage(data, save) {
     <div id="starter"></div><div class="tail"></div>
     <h2>接下来怎么学？</h2>
     <p>每课先自己判断，跟着推一遍，再做实验。写代码时先跑一遍有问题的版本，读懂「预期」和「实际」差在哪。最后换个场景，试着把原因讲给同学听。</p>
-    <p>网页版和离线包都能运行 Python，足够你独立训练一个按字接龙的小模型。想用《西游记》训练更大的 Transformer，再到本机准备 Python 和 NumPy。</p>
-    <p><a href="#/model" class="build-entry">从空白写小模型 →</a>学完第 2 课就能开始。先亲手给字编号，再写训练和续写循环。最后只给接口，自己写出整个程序。</p>
+    <p>「夜猫赢了！」「橘猫跑了！」两队的名字都以「猫」结尾。要接对下一字，你得让模型想起前面是哪支队。下面两个项目都能在网页和离线包里用 Python 完成。</p>
+    <p><a href="#/model" class="build-entry">预备练习 · 一字模型 →</a>第 2 课后就能开始。用一张表给下一个字打分，试试只看「猫」能猜对几队。</p>
+    <p><a href="#/gpt" class="build-entry">结课项目 · 从零写小型 GPT →</a>你也可以直接挑战七关，写出能读前文的模型。用自己的句子训练，看看换一个队名，续写会不会跟着变。</p>
     <div class="further"><a href="#/map">查看七章路线</a><a href="#/project">看综合项目</a>
     <a href="https://github.com/YuanyuanMa03/build-llm/blob/main/docs/学习与环境准备.md" target="_blank" rel="noopener">准备本机环境 ↗</a></div></div>`
   function update() {
@@ -63,7 +64,7 @@ export function projectPage(index, records, data, save) {
   if (record.dependencies !== helpers) record.passed = false
   $('#main').innerHTML = `<div class="content project">
     <div class="mini-title">项目实战</div><h1>${task.title}</h1>
-    <nav class="project-links">${projects.map(({title},i) => `<a href="#/project/${i+1}" ${i===index?'aria-current="page"':''}>${number(i+1)} · ${title}</a>`).join('')}<a href="#/model">04 · 从空白写小模型 →</a></nav>
+    <nav class="project-links">${projects.map(({title},i) => `<a href="#/project/${i+1}" ${i===index?'aria-current="page"':''}>${number(i+1)} · ${title}</a>`).join('')}<a href="#/model">04 · 一字模型预备练习</a><a href="#/gpt">结课 · 从零写小型 GPT →</a></nav>
     <p>${task.intro}</p>
     <div id="playground"></div>
     <div class="dependencies">复用函数来自 ${task.needs.map(n=>`<a href="${lessonHref(n)}/code">第 ${number(n)} 课 · ${escape(storyOf(n).task.fn)}</a>`).join('')}
@@ -85,7 +86,7 @@ export function projectPage(index, records, data, save) {
   function update() {
     refresh()
     $('.tail').innerHTML = record.passed ? `<span class="good">项目测试通过 · 记得下载自己的版本</span>
-      ${index===2 ? nextLink('#/model','从空白写自己的模型') : nextLink('#/project/' + (index+2),'下一项实战')}` : ''
+      ${index===2 ? `<a href="#/model" class="text-button">练习一字模型</a>${nextLink('#/gpt','从零写小型 GPT')}` : nextLink('#/project/' + (index+2),'下一项实战')}` : ''
   }
   lab($('#project-code'), task,record,() => {
     record.dependencies = helpers

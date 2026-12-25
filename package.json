@@ -3,13 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/gpt-runtime.js",
     "dev": "vite --host 127.0.0.1",
+    "prebuild": "node scripts/gpt-runtime.js",
     "build": "vite build --base=./",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test",
+    "preoffline": "node scripts/gpt-runtime.js",
     "offline": "vite build --mode offline && node scripts/offline.js"
   },
   "devDependencies": {
+    "pyodide": "314.0.8",
     "vite": "^8.4.6",
     "vite-plugin-singlefile": "^2.3.4"
   },

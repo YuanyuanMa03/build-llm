@@ -18,6 +18,7 @@ execFileSync(process.execPath, ['--input-type=module', '--check'], {input:script
 const expected = readdirSync('.').filter(f => /^\d\d-.*\.ipynb$/.test(f))
 assert.equal(expected.length, course.length)
 const embedded = new Set(Array.from(html.matchAll(/data:application\/octet-stream;base64,([\w+/=]+)/g), m => m[1]))
+assert.ok(embedded.has(readFileSync('web/gpt/runtime/numpy.bin','base64')), '离线包缺少 GPT 运行环境')
 for (const name of expected) {
   assert.ok(embedded.has(readFileSync(name, 'base64')), `${name} 缺失或与源文件不同`)
 }

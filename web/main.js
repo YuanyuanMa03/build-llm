@@ -2,6 +2,7 @@ import './style.css'
 import './lab.css'
 import './reading.css'
 import './workshop/classroom.css'
+import {gptCourse} from './gpt/page.js'
 import {storyOf, achievements} from './workshop/stories.js'
 import {modelPage} from './workshop/build.js'
 import {exam,modelState,modelStages} from './workshop/model.js'
@@ -16,6 +17,8 @@ import {noteId, readStore, syncNote, writeField} from './storage.js'
 
 let storage
 try { storage = window.localStorage } catch { /* 仍可在本页学习 */ }
+const gpt = gptCourse(storage)
+let activity
 const store = readStore(storage)
 const {records} = store
 function save(field, id) {
@@ -47,7 +50,7 @@ function header() {
     <button class="icon-button" id="menu" aria-label="打开课程目录">${icon('Menu',22)}</button>
     <a class="brand" href="${lessonHref(active)}"><img src="${logo}" alt="">Build <b>LLM</b></a>
     <nav>${links.map(([type, glyph, text, to]) =>
-      `<a href="${to}" ${page === type || (type === 'project' && page === 'model') || (type === 'lesson' && page === 'read') ? 'aria-current="page"' : ''}>${icon(glyph,19)}${text}</a>`).join('')}
+      `<a href="${to}" ${page === type || (type === 'project' && ['model','gpt'].includes(page)) || (type === 'lesson' && page === 'read') ? 'aria-current="page"' : ''}>${icon(glyph,19)}${text}</a>`).join('')}
     </nav>
     <a class="repo-link" href="https://github.com/YuanyuanMa03/build-llm" target="_blank" rel="noopener" aria-label="查看 GitHub 仓库">GitHub ${icon('ArrowUpRight',16)}</a>`
   $('#menu').onclick = () => toggleDrawer(true)
@@ -110,7 +113,7 @@ function directory() {
     <button class="icon-button" id="search-toggle" aria-label="搜索课程" title="搜索课程">${icon('Search')}</button>
     <button class="icon-button" id="collapse" aria-label="收起目录" title="收起目录">${icon('PanelLeftClose')}</button></div>
     <div id="meter"></div>
-    <a class="build-entry" href="#/model">${icon('CodeXml')} 从空白写小模型 ${icon('ChevronRight')}</a>
+    <a class="build-entry" href="#/gpt">${icon('CodeXml')} 结课项目 · 从零写 GPT ${icon('ChevronRight')}</a>
     <input type="search" id="search" hidden aria-label="搜索课程" placeholder="输入课名、问题或编号">
     <div id="list"></div>`
   search = ''
@@ -153,8 +156,10 @@ function mapPage() {
     <p>七章 33 课，从一个词的概率到模型训练与推理。每课经过判断、手算、实验、编程和迁移题五步。</p>
     <a class="primary" href="${lessonHref(active)}">${count() || active > 1 ? '继续学习' : '开始学习'} · 第 ${number(active)} 课 ${icon('ArrowRight')}</a></div>
     <img src="${robot}" alt=""></div>
-    <div class="further"><a href="#/start">第 00 课 · 学前准备</a><a href="#/project">项目实战</a><a href="#/model">造模型 · ${steps} / 8 步</a>
-      <a href="#/model/exam">${passed(exam.index) ? '✓ 独立验收已通过' : '独立验收 · 待完成 →'}</a></div>
+    <div class="further"><a href="#/start">第 00 课 · 学前准备</a><a href="#/project">项目实战</a><a href="#/model">一字模型 · ${steps} / 8 步</a>
+      <a href="#/model/exam">${passed(exam.index) ? '✓ 阶段验收已通过' : '阶段验收 · 待完成 →'}</a></div>
+    <div class="g-map"><a href="#/gpt">${icon('Rocket')} 结课项目 · 从零写 GPT　${gpt.state.through} / 7 关</a>
+      <a href="#/gpt/exam">${gpt.state.trained?'✓ 已独立训练并生成':gpt.state.passed?'代码通过 · 去训练并生成':'从空白开始独立验收 →'}</a></div>
     ${groups.map((g,i) => {
       const lessons = course.slice(g.start-1, g.end)
       return `${g.start === 1 || g.start === 22 ? `<h2 class="volume">${g.start === 1 ? '第一卷　零件与组装' : '第二卷　训练与推理工程'}</h2>` : ''}
@@ -190,21 +195,24 @@ function notesPage() {
 }
 
 async function render() {
+  activity?.abort()
+  activity = new AbortController()
   const [,type, rawId] = location.hash.split('/')
-  page = ['read','map','notes','project','start','model'].includes(type) ? type : 'lesson'
+  page = ['read','map','notes','project','start','model','gpt'].includes(type) ? type : 'lesson'
   const lesson = (['read','lesson'].includes(page) && course[Number(rawId) - 1]) || course[store.last - 1] || course[0]
   active = store.last = lesson.id
   const record = records[active]
   if (!location.hash) history.replaceState(null, '', lessonHref(active))
   save('last')
   document.body.dataset.page = page
-  document.title = (page === 'model' ? '从空白写小模型' : page === 'map' ? '学习地图' : page === 'notes' ? '我的笔记' : page === 'project' ? '项目实战' : page === 'start' ? '从零造语言模型' : storyOf(active).short) + ' · Build LLM'
+  document.title = (page === 'gpt' ? '从零写小型 GPT' : page === 'model' ? '一字模型' : page === 'map' ? '学习地图' : page === 'notes' ? '我的笔记' : page === 'project' ? '项目实战' : page === 'start' ? '从零造语言模型' : storyOf(active).short) + ' · Build LLM'
   header()
   toggleDrawer(false)
   directory()
   window.scrollTo(0,0)
   main.focus({preventScroll:true})
-  if (page === 'model') modelPage(rawId, store.work.models, i => save('work','model-' + i))
+  if (page === 'gpt') gpt.open(main, rawId, activity.signal)
+  else if (page === 'model') modelPage(rawId, store.work.models, i => save('work','model-' + i))
   else if (page === 'start') startPage(store.work, () => save('work','primer'))
   else if (page === 'project') {
     const index = ['1','2','3'].includes(rawId) ? Number(rawId)-1 : 0

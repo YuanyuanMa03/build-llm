@@ -35,13 +35,21 @@ export function expectedModel(text, valid, seed, n, epochs, rate) {
 
 const check = (label,args,expected) => ({label,args,expected})
 const trial = (label,...args) => check(label,args,expectedModel(...args))
+export const teamText = '夜猫赢了！橘猫跑了！'
+export function demoInputs(text, valid, seed, epochs) {
+  const other = seed === '夜' ? '橘' : seed === '橘' ? '夜' : ''
+  const seeds = text === teamText && other ? [seed,other] : [seed]
+  return seeds.map(s=>[text,valid,s,4,epochs,.5])
+}
+
 const finalCases = [
   trial('冲接啊，啊再接冲。输出包含起始字。','冲啊冲','冲啊冲啊','冲',3,4,.5),
   trial('只换验证文本，训练和生成都不应改变。','冲啊冲','冲冲冲冲','冲',3,4,.5),
   trial('零轮，按词表顺序打破平局。','夜猫赢','猫赢','猫',4,0,.3),
   trial('同一行连续遇到不同目标，不能先平均再更新。','约约走约','约走约','约',2,2,.2),
   trial('一个字的词表，零个续写字。','哈哈','哈哈哈','哈',0,3,.5),
-  trial('换个队名与学习率，找对起始行。','夜猫冲啊夜猫赢','夜猫赢夜','猫',7,3,.7)
+  trial('换个队名与学习率，找对起始行。','夜猫冲啊夜猫赢','夜猫赢夜','猫',7,3,.7),
+  ...demoInputs(teamText,'夜猫跑了！','夜',4).map(args=>trial('从「' + args[2] + '」写起，读到「猫」时会接什么？',...args))
 ]
 
 export function examCases() {
@@ -115,7 +123,7 @@ function trainTraceRow(row,target,rate) {
 }
 
 export const exam = {
-  fn:'model', index:8, title:'独立验收', needs:[], starter:'',
+  fn:'model', index:8, title:'阶段验收', needs:[], starter:'',
   goal:'从空白写出 model(text, valid, seed, n, epochs, rate)。对 text 按字首次出现的顺序建词表，零分起步，按原序逐字对做 epochs 轮交叉熵梯度下降，每次只用当前字预测下一字，学习率为 rate。返回 [含 seed 的贪心续写字符串, valid 上的平均交叉熵, seed 行的下一个字概率列表]。从词表里的单字开始，续写 n 个字，同分取最早编号。n 和 epochs 是非负整数，rate 可以是 0。验证文本至少两个字，所有字都在训练词表内。',
   hint:'手算一次「冲啊冲」。会有几行，第一行何时改变？换成「冲冲冲冲」验证时，哪些输出不能变？'
 }

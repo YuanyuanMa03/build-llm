@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import {loadMicroPython} from '@micropython/micropython-webassembly-pyscript'
 import {readStore,writeField} from '../web/storage.js'
 import {assemble,executePython,matches} from '../web/workshop/evaluate.js'
-import {dependencies,exam,examCases,modelStages,modelState,expectedModel,trainTrace} from '../web/workshop/model.js'
+import {demoInputs,dependencies,exam,examCases,modelStages,modelState,expectedModel,teamText,trainTrace} from '../web/workshop/model.js'
 
 const src = readFileSync(new URL('../mini_lm/reference.py',import.meta.url),'utf8').split('\nif __name__')[0].trim()
 const functions = src.slice(src.indexOf('def vocab')).split(/\n+(?=def )/)
@@ -46,7 +46,15 @@ test('前一步粘贴过全套函数，当前步也必须亲自完成',async () 
   assert.deepEqual(await grade(assemble(codeFor(fn),fn,src),fn,cases),[])
 })
 
-test('独立验收从空白开始，换词表、验证集和学习率，能发现误用验证数据',async () => {
+test('一字模型的对照题从不同队名开始，读到「猫」后的续写相同',async () => {
+  const inputs = demoInputs(teamText,'夜猫跑了！','夜',4)
+  const mp = await loadMicroPython({heapsize:2**21})
+  const result = executePython(mp,src,'model',inputs)
+  assert.deepEqual(result.map(row=>row.actual[0]),['夜猫跑了！','橘猫跑了！'])
+  assert.deepEqual(demoInputs('夜猫赢夜','夜猫','夜',2),[['夜猫赢夜','夜猫','夜',4,2,.5]])
+})
+
+test('一字模型阶段验收从空白开始，换词表、验证集和学习率，能发现误用验证数据',async () => {
   const {work:{models}} = readStore(null)
   assert.equal(exam.starter,'')
   assert.equal(exam.solution,undefined)
@@ -73,7 +81,7 @@ test('慢放显示每个时间点的真实分数，换验证集时续写和概�
   assert.ok(loss < Math.LN2 && changed[1] > Math.LN2)
 })
 
-test('分步项目与独立验收分开存档，旧标签页的通过结果不会覆盖新稿',() => {
+test('分步项目与阶段验收分开存档，旧标签页的通过结果不会覆盖新稿',() => {
   const map = new Map()
   const storage = {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)}
   const store = readStore(storage)

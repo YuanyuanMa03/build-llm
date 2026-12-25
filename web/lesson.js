@@ -12,6 +12,7 @@ import {mountTokens} from './workshop/tokens.js'
 import {mountOperations} from './workshop/operations.js'
 import {projects} from './workshop/projects.js'
 import {modelStages} from './workshop/model.js'
+import {stages as gptStages} from './gpt/project.js'
 import pear from './art/pear.svg'
 import controller from './art/controller.svg'
 import headphones from './art/live.svg'
@@ -34,7 +35,7 @@ function notebook(id) {
 
 const readLink = id => `<a class="text-button" href="#/read/${number(id)}">${icon('BookOpen', 17)} 完整讲义</a>`
 const next = id => id === course.length
-  ? `<a class="primary" href="#/map">查看学习地图 ${icon('Map')}</a>`
+  ? `<a class="primary" href="#/gpt">结课项目 · 小型 GPT ${icon('ArrowRight')}</a>`
   : `<a class="primary" href="${lessonHref(id+1)}">下一课 · ${escape(storyOf(id+1).short)} ${icon('ArrowRight')}</a>`
 
 export async function readerPage(lesson) {
@@ -247,14 +248,26 @@ function practice(root, lesson, record, save, passed) {
   })
 }
 
+function projectsForLesson(id) {
+  if (id === course.length) return `<h2>结课项目 · 让两支队伍去不同的地方</h2>
+    <p>「夜猫集合去」接「北桥！」，「橘猫集合去」接「风龙！」。开头只差一个字，只看「去」就没法区分。写一层 Transformer，训练它从前文找到队名，再换成没练过的「夜猫快守」试试。</p>
+    <div class="milestone-links"><a href="#/gpt/1">分七关写小型 GPT →</a>
+      <a href="#/gpt/exam">已经会写了？从空白开始结课验收 →</a></div>`
+
+  const practice = modelStages.filter(t=>t.after === id)
+  const step = gptStages.findIndex(stage=>stage.lessons.includes(id))
+  if (!practice.length && step < 0) return ''
+  return `<div class="milestone-links"><strong>选做 · 把这一课写进模型</strong>
+    ${step >= 0 ? `<a href="#/gpt/${step+1}">GPT 第 ${step+1} 关 · ${escape(gptStages[step].title)} →</a>` : ''}
+    ${practice.map(t=>`<a href="#/model/${t.index+1}">一字模型 · ${t.title} →</a>`).join('')}</div>`
+}
+
 function challenge(root, lesson, record, passed) {
   const index = [3,13,24].indexOf(lesson.id)
-  const build = modelStages.filter(t=>t.after === lesson.id)
   root.innerHTML = quiz(lesson) + `<section class="review">
     <h2>${icon('BookOpen',20)} 带到下一次练习</h2>
     <p>${escape(lesson.takeaway)}</p>
-    ${build.length ? `<div class="milestone-links"><strong>把这一课写进自己的模型</strong>
-      ${build.map(t=>`<a href="#/model/${t.index+1}">${t.title} · ${t.fn} →</a>`).join('')}</div>` : ''}
+    ${projectsForLesson(lesson.id)}
     ${index < 0 ? '' : `<p>到这里就能挑战项目 ${number(index+1)} 了。把课上写过的函数用起来！</p>
       <a class="primary" href="#/project/${index+1}">${projects[index].title} ${icon('ArrowRight')}</a>`}
     <div class="further">${readLink(lesson.id)} ${notebook(lesson.id)}</div>${resources(lesson.id)}</section>`
@@ -326,7 +339,7 @@ export function lessonPage(lesson, record, save, updateProgress) {
     const last = current === stages.length-1
     footer.innerHTML = `<button class="text-button back">${icon('ChevronLeft',17)} ${current ? '上一步' : '入门指南'}</button>
       <span class="status ${done ? 'done':''}">${done ? icon('CircleCheck',17) + (finished(record) ? '本课已完成' : '这一步已通过') : tips[current]}</span>
-      ${last && finished(record) ? (id === 33 ? '<a href="#/model/exam" class="primary">从空白独立验收</a>' : next(id)) :
+      ${last && finished(record) ? next(id) :
         `<button class="primary ahead" ${done ? '' : 'disabled'}>${last ? '补完「' + stages[missing] + '」' : first && current===0 ? '要是出现负分呢？' : stages[current+1]} ${icon('ArrowRight',17)}</button>`}`
     footer.querySelector('.back').onclick = () => current ? go(current-1) : location.hash = '#/start'
     const ahead = footer.querySelector('.ahead')

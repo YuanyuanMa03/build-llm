@@ -1,6 +1,6 @@
 import './build.css'
 import {editor} from './editor.js'
-import {dependencies, exam, examCases, modelStages, modelState, trainTrace} from './model.js'
+import {demoInputs, dependencies, exam, examCases, modelStages, modelState, teamText, trainTrace} from './model.js'
 import {number,lessonHref} from '../course.js'
 import {softmax} from '../lessons/softmax.js'
 import {escape, icon, $} from '../ui.js'
@@ -8,7 +8,7 @@ import {assemble,explainError} from './evaluate.js'
 
 const home = 'https://github.com/YuanyuanMa03/build-llm/tree/main/mini_lm'
 const path = i => i === exam.index ? '#/model/exam' : '#/model/' + (i+1)
-const label = i => i === exam.index ? '独立验收' : modelStages[i].title
+const label = i => i === exam.index ? exam.title : modelStages[i].title
 const decimals = a => '[' + a.map(n=>+n.toFixed(3)).join(', ') + ']'
 
 function navigator(records, active) {
@@ -86,11 +86,11 @@ function trace(root) {
 
 function demo(root, source) {
   root.innerHTML = `<form class="tryout mine">
-    <h2>换一批弹幕，试试你写的模型</h2>
-    <p>训练弹幕定词表，验证弹幕只打分。改动其中一个，看看续写和损失分别怎么变。</p>
-    <div><label>训练弹幕<input name="text" value="夜猫冲啊夜猫赢" maxlength="64" required></label>
-      <label>验证弹幕<input name="valid" value="夜猫赢夜" maxlength="64" required></label>
-      <label>开头<input name="seed" value="猫" maxlength="2" required></label>
+    <h2>夜猫赢了，橘猫跑了。模型分得清吗？</h2>
+    <p>先猜两队会接什么动作。用默认输入训练，你的程序会分别从「夜」和「橘」写起。改成 10 轮，能同时猜对吗？也可以换一批弹幕单独续写。</p>
+    <div><label>训练弹幕<input name="text" value="${teamText}" maxlength="64" required></label>
+      <label>验证弹幕<input name="valid" value="夜猫跑了！" maxlength="64" required></label>
+      <label>开头<input name="seed" value="夜" maxlength="2" required></label>
       <label>轮数<select name="epochs"><option>4</option><option>0</option><option>1</option><option>10</option></select></label>
       <button class="primary">训练并续写</button></div><div role="status"></div>
     </form>`
@@ -116,15 +116,22 @@ function demo(root, source) {
     output.textContent = '正在运行你的程序…'
     try {
       const {runPython} = await import('./runner.js')
-      const {results,error} = await runPython(source,'model',[[text,valid,seed,10,+epochs,.5]])
+      const inputs = demoInputs(text,valid,seed,+epochs)
+      const {results,error} = await runPython(source,'model',inputs)
       if (revision !== version || !root.isConnected) return
-      if (error || results[0].error) {
-        output.textContent = explainError(error || results[0].error)
+      const failure = error || results.find(row=>row.error)?.error
+      if (failure) {
+        output.textContent = explainError(failure)
         return
       }
-      const [written,loss,p] = results[0].actual
-      if (typeof written !== 'string' || !Number.isFinite(loss) || !Array.isArray(p) || p.length!==chars.length || !p.every(Number.isFinite)) throw Error()
-      output.innerHTML = `<strong>${escape(written)}</strong><p>验证损失 ${loss.toFixed(4)}　·　均匀猜测 ${Math.log(chars.length).toFixed(4)}</p>
+      const [,loss,p] = results[0].actual
+      const written = results.map(row=>row.actual[0])
+      if (written.some(s=>typeof s !== 'string') || !Number.isFinite(loss) || !Array.isArray(p) || p.length!==chars.length || !p.every(Number.isFinite)) throw Error()
+      output.innerHTML = `<strong>${written.map(escape).join('　')}</strong>
+        ${written.length === 2 ? `<p>${written.every(s=>s[1]==='猫')
+          ? '读到「猫」后，两队都查同一行，贪心续写只能选同一个字。要让答案随队名变，就得让模型读到更早的字。'
+          : '看看队名里的第二个字。模型能写出「猫」了吗？试着多训练几轮。'}</p>` : ''}
+        <p>验证损失 ${loss.toFixed(4)}　·　均匀猜测 ${Math.log(chars.length).toFixed(4)}</p>
         <p>「${escape(seed)}」后面的机会　${chars.map((c,i)=>escape(c)+' '+(p[i]*100).toFixed(1)+'%').join('　')}</p>`
     } catch {
       if (revision === version) output.textContent = '没有拿到完整输出。用同样的参数在「自己换一组输入」中检查返回值。'
@@ -137,18 +144,18 @@ export function modelPage(raw, records, save) {
   const tested = i=>modelState(i,records).passed
   const progress = modelStages.filter(t=>tested(t.index)).length
   const next = modelStages.find(t=>!tested(t.index))?.index ?? exam.index
-  const nav = `<nav aria-label="造模型步骤" class="model-nav">${navigator(records,index)}</nav>`
+  const nav = `<nav aria-label="一字模型预备练习" class="model-nav">${navigator(records,index)}</nav>`
   const main = $('#main')
   if (index<0) {
     main.innerHTML = `<div class="content builder">
       <a href="#/map" class="text-button">${icon('Map')} 学习地图</a>
-      <div class="lesson-head"><h1>从空白写一个小语言模型</h1>
-      <p class="intro">你给它几条弹幕，它学着接下一字。用八个函数建词表、训练、续写、验证。最后另开一个空文件，换一组文字再写一遍。</p></div>
+      <div class="lesson-head"><h1>预备练习 · 一字模型</h1>
+      <p class="intro">只给模型看一个字，它能把弹幕接下去吗？用八个函数建词表、训练、续写、验证。想让它读到更早的字，也可以直接去写 <a href="#/gpt">结课项目 · 小型 GPT →</a></p></div>
       <section class="slow"></section>
-      <div class="model-start"><h2>我的程序 · ${progress} / 8</h2>
-      <a class="primary" href="${path(next)}">${progress===0?'开始写代码':progress===8?'独立验收':'继续写'} ${icon('ArrowRight')}</a></div>
-      <p>每步只给函数头，可以看思路。后面的程序只会调用你自己写过并通过测试的函数。会写 Python 的同学可以直接挑战最末一项。</p>${nav}
-      <p>学完第 02 课就能开始。第 13 课后能训练，第 14 课后能续写，第 24 课后能做独立验证。第 25–33 课继续练习如何调整和运行更大的模型。</p>
+      <div class="model-start"><h2>一字模型 · ${progress} / 8</h2>
+      <a class="primary" href="${path(next)}">${progress===0?'开始写代码':progress===8?exam.title:'继续写'} ${icon('ArrowRight')}</a></div>
+      <p>每步只给函数头，可以看思路。后面的程序只会调用你自己写过并通过测试的函数。也可以直接挑战阶段验收，在空白编辑器里从头写一遍。</p>${nav}
+      <p>学完第 02 课就能开始。第 13 课后能训练，第 14 课后能续写，第 24 课后能用新句子验证模型。</p>
       <div class="further"><a href="#/project">回到项目实战</a><a href="${home}" target="_blank" rel="noopener">在自己的电脑上验收 ↗</a></div></div>`
     trace($('.slow'))
     return
@@ -158,15 +165,15 @@ export function modelPage(raw, records, save) {
   const record = records[index]
   const {helpers,missing,passed} = modelState(index,records)
   main.innerHTML = `<div class="content builder">
-    <a href="#/model" class="text-button">${icon('ArrowLeft')} 造模型路线</a>
-    <div class="lesson-head"><h1>${independent ? '独立验收 · 从空白写到能续写' : number(index+1)+'　'+task.title}</h1>
+    <a href="#/model" class="text-button">${icon('ArrowLeft')} 一字模型预备练习</a>
+    <div class="lesson-head"><h1>${independent ? '阶段验收 · 独立写一字模型' : number(index+1)+'　'+task.title}</h1>
     <p class="intro">${independent?'这是一份独立草稿。编辑器不会放入之前的代码或参考实现。首次打开是空白，之后可以接着写。':'把 pass 换成你的代码。提交后会用多组输入检查。'}
     ${!independent ? `<a href="${lessonHref(task.after)}">回看第 ${number(task.after)} 课 ↗</a>` : ''}</p></div>
     ${independent ? '' : nav}
     <section class="build-work"></section><div class="tail" role="status"></div>
     <div id="demo"></div>
     <div class="further"><a href="${home}" target="_blank" rel="noopener">本机验收指南 ↗</a>
-      ${independent?'<a href="#/model">回到分步练习</a>':'<a href="#/model/exam">跳到独立验收 →</a>'}</div>
+      ${independent?'<a href="#/model">回到分步练习</a>':'<a href="#/model/exam">跳到阶段验收 →</a>'}<a href="#/gpt">结课项目 · 小型 GPT →</a></div>
     </div>`
   const area = $('.build-work')
   if (missing!==undefined) {
@@ -185,8 +192,8 @@ export function modelPage(raw, records, save) {
     box.innerHTML = ''
     if (!record.passed) return
     const finish = index>=7
-    tail.innerHTML = `<span class="good">${independent?'独立验收通过，记得下载 my_model.py':'这一步已通过'}</span>
-      ${independent ? `<a href="${home}" target="_blank" rel="noopener">进阶 · 让神经网络看两个字 ↗</a>` :
+    tail.innerHTML = `<span class="good">${independent?'一字模型通过阶段验收，记得下载 my_model.py':'这一步已通过'}</span>
+      ${independent ? `<a class="primary" href="#/gpt">从零写小型 GPT ${icon('ArrowRight')}</a>` :
         `<a class="primary" href="${path(index+1)}">${label(index+1)} ${icon('ArrowRight')}</a>`}`
     if (finish) demo(box,assemble(record.draft,task.fn,helpers))
   }
