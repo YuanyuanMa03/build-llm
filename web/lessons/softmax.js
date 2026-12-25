@@ -1,4 +1,4 @@
-export const foods = ['披萨', '汉堡', '冰淇淋']
+export const candidates = ['看电影', '逛展', '散步']
 
 export function softmax(scores) {
   const max = Math.max(...scores)
@@ -25,11 +25,11 @@ export default {
   id: 1,
   name: 'Softmax',
   title: '分数怎么变成概率？',
-  intro: '小 T 正在写「我最喜欢吃……」。它给三个候选词打了分，分数越高就越想选。可要按概率抽出下一个词，光有分数还不够。直接除以总分，行得通吗？',
+  intro: '你正在写「一起去……」。它给三个候选词打了分，分数越高就越想选。可要按概率抽出下一个词，光有分数还不够。直接除以总分，行得通吗？',
   lab: '预测下一个词',
-  goal: '把冰淇淋的分数拖到 −1，看看它的概率会怎样。',
+  goal: '把散步的分数拖到 −1，看看它的概率会怎样。',
   controls: [
-    ...foods.map((label, i) => ({
+    ...candidates.map((label, i) => ({
       label, key: 's' + i, min: -3, max: 6, step: 1, value: 3 - i
     })),
     { key: 'mode', label: '计算方式', options: ['直接相除', 'Softmax'], value: 0 }
@@ -42,8 +42,8 @@ export default {
     let feedback
     if (mode) {
       feedback = s2 < 0
-        ? '修好了！即使冰淇淋得了负分，它也有机会被选中。现在抽几次试试。'
-        : '分数先取指数，再除以指数的总和。把冰淇淋调成负分，再和直接相除比一比。'
+        ? '修好了！即使散步得了负分，它也有机会被选中。现在抽几次试试。'
+        : '分数先取指数，再除以指数的总和。把散步调成负分，再和直接相除比一比。'
     } else if (total === 0) {
       feedback = '总分是 0，不能做除法。试试切到 Softmax，看它能不能处理这组分数。'
     } else if (!valid) {
@@ -65,11 +65,11 @@ def softmax(x):
 
 print(softmax([3, 2, -1]).round(4))`,
   quiz: {
-    question: '换一家店，老板给每个候选词都加了 10 分。经过 Softmax，披萨的概率会怎样？',
+    question: '新版输入法给每个候选词都加了 10 分。经过 Softmax，看电影的概率会怎样？',
     choices: ['变大了', '保持不变', '更接近三分之一'],
     answer: 1,
     explain: [
-      '披萨的权重确实变大了，但其他词的权重也都乘上了同一个数。想想做除法时会怎样。',
+      '看电影的权重确实变大了，但其他词的权重也都乘上了同一个数。想想做除法时会怎样。',
       '所有权重都乘上了 e¹⁰，分子和分母约掉了同一个因子。只要分差没变，概率就不变。',
       '直接除以总分时会有这种趋势。Softmax 先取指数，整体加分会让所有权重乘上同一个数。'
     ]

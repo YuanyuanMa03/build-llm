@@ -2,7 +2,19 @@ import {course, groupOf, number, lessonHref, defaults, finished} from './course.
 import {escape, icon, $, toast, celebrate} from './ui.js'
 import {snippet, mountReplay} from './replay.js'
 import {experiment, mountExperiment} from './experiment.js'
-import {softmax, foods} from './lessons/softmax.js'
+import {softmax, candidates} from './lessons/softmax.js'
+
+import {storyOf, stages, achievements, stageDone, parseNumber} from './workshop/stories.js'
+import {mountChat} from './workshop/chat.js'
+import {editor} from './workshop/editor.js'
+import {mountMasking} from './workshop/masking.js'
+import {mountTokens} from './workshop/tokens.js'
+import {mountOperations} from './workshop/operations.js'
+import {projects} from './workshop/projects.js'
+import pear from './art/pear.svg'
+import controller from './art/controller.svg'
+import headphones from './art/live.svg'
+import trophy from './art/trophy.svg'
 
 const notebooks = import.meta.glob('../[0-9]*.ipynb', {query: '?url', import: 'default', eager: true})
 const fileNames = Object.keys(notebooks).sort().map(key => key.slice(3, -6))
@@ -22,7 +34,7 @@ function notebook(id) {
 const readLink = id => `<a class="text-button" href="#/read/${number(id)}">${icon('BookOpen', 17)} 完整讲义</a>`
 const next = id => id === course.length
   ? `<a class="primary" href="#/map">查看学习地图 ${icon('Map')}</a>`
-  : `<a class="primary" href="${lessonHref(id+1)}">下一课 · ${escape(course[id].name)} ${icon('ArrowRight')}</a>`
+  : `<a class="primary" href="${lessonHref(id+1)}">下一课 · ${escape(storyOf(id+1).short)} ${icon('ArrowRight')}</a>`
 
 export async function readerPage(lesson) {
   const {id} = lesson
@@ -38,7 +50,7 @@ export async function readerPage(lesson) {
     target.innerHTML = await read(fileNames[id-1])
   } catch (error) {
     console.error(error)
-    target.innerHTML = `加载讲义失败。<a href="https://github.com/YuanyuanMa03/handrolled-llm/blob/main/${fileNames[id-1]}.md">在 GitHub 查看原文</a>`
+    target.innerHTML = `加载讲义失败。<a href="https://github.com/YuanyuanMa03/build-llm/blob/main/${fileNames[id-1]}.md">在 GitHub 查看原文</a>`
   }
 }
 
@@ -49,7 +61,7 @@ function breakdown({scores}, shifted, stable) {
   const p = softmax(logits)
   const overflow = !Number.isFinite(Math.max(...weights))
   return `<table><thead><tr><th>候选词</th><th>分数</th><th>取指数</th><th>除以总和</th></tr></thead>
-    <tbody>${foods.map((food,i) => `<tr><td>${food}</td><td>${logits[i]}</td>
+    <tbody>${candidates.map((candidate,i) => `<tr><td>${candidate}</td><td>${logits[i]}</td>
     <td>e<sup>${logits[i]-offset}</sup> ≈ ${overflow ? '∞' : weights[i].toPrecision(4)}</td>
     <td>${overflow ? '无效' : (100*p[i]).toFixed(2) + '%'}</td></tr>`).join('')}</tbody></table>
     <p>${overflow ? '指数太大，超过了浮点数的范围。试试先减去这组数里的最大值。'
@@ -111,6 +123,9 @@ function notes(lesson, record, save) {
     mark()
     if (save('star')) toast(record.star ? '已加入我的笔记' : '已取消收藏')
   }
+}
+
+function enableCopy(lesson) {
   $('#copy').onclick = async () => {
     try {
       await navigator.clipboard.writeText(lesson.code)
@@ -125,47 +140,148 @@ function notes(lesson, record, save) {
   }
 }
 
-function progress(record, id) {
-  const done = finished(record)
-  $('#completion').innerHTML = `<div class="status ${done ? 'done' : ''}">
-    ${done ? icon('CircleCheck') + ' 本课已完成' :
-      (!record.lab ? '<a href="#experiment">完成动手实验</a>' : '<a href="#quiz">答对随堂挑战</a>') + '，点亮本课'}
-    </div>${next(id)}`
-  const jump = $('#completion a[href^="#"]:not([class])')
-  if (jump) jump.onclick = e => {
-    e.preventDefault()
-    $(jump.hash).scrollIntoView({block: 'center'})
+function decision(root, story, passed) {
+  const {id, ask, options, why, answer} = story
+  const [series, art, label] = id <= 5 ? ['date',pear,'周末约会']
+    : id <= 13 ? ['game',controller,'夜猫队开黑']
+    : id <= 23 ? ['live',headphones,'两张演出票']
+    : ['cup',trophy,'星桥杯联赛']
+  root.innerHTML = `<section class="decision">
+    <div class="scenario ${series}"><img src="${art}" alt=""><p><b>${label}</b>${escape(story.story)}</p></div>
+    <div class="reasoning"><h2>${escape(ask)}</h2>
+      <div class="choices">${options.map((option,i)=>`<button><b>${'ABC'[i]}</b>${escape(option)}</button>`).join('')}</div>
+      <div class="explain" role="status">先做个决定，看看会发生什么。</div>
+    </div></section>`
+  const feedback = root.querySelector('.explain')
+  const buttons = root.querySelectorAll('.choices button')
+  buttons.forEach((button,i) => {
+    button.onclick = () => {
+      const correct = answer === i
+      buttons.forEach(b => { b.className = ''; b.setAttribute('aria-pressed',b === button) })
+      button.className = correct ? 'correct' : 'wrong'
+      feedback.textContent = why[i]
+      if (correct) passed()
+    }
+  })
+}
+
+function walkthrough(root, story, passed) {
+  const {steps,check} = story
+  root.innerHTML = `<div class="walk">
+    <div class="working">${steps.map(([title,reason,formula],i) => `<div class="part">
+      <b>${i+1}</b><div><h3>${escape(title)}</h3><p>${escape(reason)}</p><code>${escape(formula)}</code></div>
+      </div>`).join('')}</div>
+    <form class="reckon"><h2>${icon('NotebookPen',20)} 这次你来算</h2>
+      <label for="estimate">${escape(check.ask)}</label>
+      <div class="response"><input id="estimate" autocomplete="off" placeholder="输入数字" required>${escape(check.unit)}</div>
+      <button class="primary">检查答案 ${icon('ArrowRight',16)}</button>
+      <button type="button" class="text-button">${icon('Lightbulb',16)}  给点提示</button>
+      <p role="status"></p>
+      <details hidden><summary>看看怎么算</summary><p>${escape(check.reason)}</p></details>
+    </form></div>`
+  const feedback = root.querySelector('[role=status]')
+  const answer = root.querySelector('input')
+  const hint = () => { feedback.className = ''; feedback.textContent = check.hint }
+  root.querySelector('button[type=button]').onclick = hint
+  root.querySelector('form').onsubmit = event => {
+    event.preventDefault()
+    const n = parseNumber(answer.value)
+    const solution = root.querySelector('details')
+    if (n == null) {
+      feedback.className = ''
+      feedback.textContent = '请填一个数字，单位不用填。'
+    } else if (Math.abs(n - check.value) < 1e-7) {
+      feedback.className = 'good'
+      feedback.textContent = '算对了！' + check.reason
+      solution.hidden = true
+      passed()
+    } else {
+      feedback.className = 'retry'
+      feedback.textContent = '再试一次。' + check.hint
+      solution.hidden = false
+    }
   }
 }
 
-export function lessonPage(lesson, record, save, updateProgress) {
-  const {id, name, title, intro, takeaway, code, quiz: test} = lesson
+function practice(root, lesson, record, save, passed) {
+  const first = lesson.id === 1
   const state = record.state ??= defaults(lesson)
-  $('#main').innerHTML = `<div class="content">
-    <div class="lesson-meta">
-      <span class="tag">第 ${number(id)} 课</span><span class="category">${groupOf(id).name}</span>
-      ${id === 1 ? '' : `<span class="category">${escape(name)}</span>`}
-      <div class="lesson-actions">${readLink(id)}<button id="favorite" class="icon-button">${icon('Bookmark',19)}</button></div>
-    </div>
-    <h1>${id === 1 ? '<span class="marker">Softmax</span>：' : ''}${escape(title)}</h1>
-    <p class="intro">${escape(intro)}</p>
-    ${experiment(lesson)}
-    <section class="block discovery">
-      <h2>${icon('Lightbulb', 24)} ${id === 1 ? '为什么要先取指数？' : '拆开看 · ' + escape(name)}</h2>
-      <p>${escape(takeaway)}</p>
-      ${id === 1 ? `<div class="math-demo">
-        <div class="toggles"><strong>Softmax 计算过程</strong><label><input id="shift" type="checkbox"> 全体 +1000</label>
+  const manual = {6:mountMasking, 7:mountMasking, 19:mountTokens, 22:mountTokens, 24:mountOperations, 29:mountOperations}[lesson.id]
+  root.innerHTML = `${manual ? '<div class="extra"></div><details class="extension"><summary>对照实验 · 换一组条件再试试（选做）</summary>' : ''}
+    <p class="context">${escape(first ? '把「散步」的分数改成 −1，再切换计算方式。原来的 3、2、1 是签数，这次它们是模型给的分数。两种算法会给出相同的机会吗？' : lesson.intro)}</p>
+    ${experiment(lesson)}${manual ? '</details>' : ''}
+    <section class="review"><h2>${icon('Lightbulb',22)} ${escape(lesson.name)} 用在了哪里？</h2>
+      <p>${escape(lesson.takeaway)}</p>
+      ${first ? `<div class="math-demo">
+        <div class="toggles"><strong>只加分，不改变名次</strong><label><input id="shift" type="checkbox"> 全体 +1000</label>
         <label><input id="stable" type="checkbox"> 先减最大值</label></div>
         <div id="math" aria-live="polite"></div>
-      </div>` : ''}
-    </section>
-    <section class="block">
-      <h2>${icon('CodeXml', 24)} 用 Python 写出来</h2>
-      ${snippet(code)}
-      <div class="further">${readLink(id)} ${notebook(id)}</div>
-      ${resources(id)}
-    </section>
-    ${quiz(lesson)}
+      </div><p>每个分数都减去同一个数，所有份额会一起缩小相同的倍数，比例不变。试试同时勾选两项。下一步写代码时会用到这个技巧。</p>` : ''}
+    </section>`
+  if (manual) {
+    const extra = root.querySelector('.extra')
+    manual(extra,lesson.id,() => { if (passed()) celebrate(extra) })
+  }
+  function updateMath() {
+    $('#math').innerHTML = breakdown(lesson.compute(state), $('#shift').checked, $('#stable').checked)
+  }
+  if (first) {
+    $('#shift').onchange = updateMath
+    $('#stable').onchange = updateMath
+  }
+  mountExperiment($('#experiment'), lesson, state, (result, changed) => {
+    if (first) updateMath()
+    if (changed) save('state')
+    return !manual && changed && result.solved && passed()
+  })
+}
+
+function challenge(root, lesson, record, passed) {
+  const index = [3,13,24].indexOf(lesson.id)
+  root.innerHTML = quiz(lesson) + `<section class="review">
+    <h2>${icon('BookOpen',20)} 带到下一次练习</h2>
+    <p>${escape(lesson.takeaway)}</p>
+    ${index < 0 ? '' : `<p>到这里就能挑战项目 ${number(index+1)} 了。把课上写过的函数用起来！</p>
+      <a class="primary" href="#/project/${index+1}">${projects[index].title} ${icon('ArrowRight')}</a>`}
+    <div class="further">${readLink(lesson.id)} ${notebook(lesson.id)}</div>${resources(lesson.id)}</section>`
+  const test = lesson.quiz
+  const buttons = root.querySelectorAll('[data-answer]')
+  function respond(i) {
+    const correct = i === test.answer
+    for (const el of buttons) {
+      const selected = +el.dataset.answer === i
+      el.className = selected ? correct ? 'correct' : 'wrong' : ''
+      el.setAttribute('aria-pressed',selected)
+    }
+    const reason = $('#reason')
+    reason.hidden = false
+    reason.className = correct ? 'correct' : 'wrong'
+    reason.innerHTML = icon(correct ? 'CircleCheck' : 'CircleAlert') + escape(test.explain[i])
+    if (correct && passed()) celebrate(reason)
+  }
+  for (const el of buttons) el.onclick = () => respond(+el.dataset.answer)
+  if (record.quiz) respond(test.answer)
+}
+
+export function lessonPage(lesson, record, save, updateProgress) {
+  const {id, name, title, code} = lesson
+  const story = storyOf(id)
+  const {task} = story
+  const first = id === 1
+  const labTitle = {24:'决赛该用哪份训练存档？', 29:'你来调度弹幕开黑车'}[id] ?? lesson.lab
+  const labels = [first ? '喜欢的人发来消息，怎么接？' : title, first ? '负一张签，怎么抽？' : story.short + ' · 一步步算', labTitle, '把思路写成 Python', '换个场景，还会用吗？']
+  const explicit = ['story','math','lab','code','quiz'].indexOf(location.hash.split('/')[3])
+  let current = explicit >= 0 ? explicit : record.stage ?? 0
+  const courseTitle = groupOf(id).name
+  $('#main').innerHTML = `<div class="content classroom">
+    <div class="lesson-meta"><button id="toc" class="text-button">${icon('BookOpen',17)} 课程目录</button>
+      ${icon('ChevronRight',15)} <span>第 ${number(id)} 课</span>
+      <span class="category">${escape(courseTitle)}</span>
+      <div class="lesson-actions">${readLink(id)}<button id="favorite" class="icon-button">${icon('Bookmark',19)}</button></div>
+    </div>
+    <nav class="steps" aria-label="本课五步">${stages.map((step,i) => `<button data-stage="${i}"><i></i>${step}</button>`).join('')}</nav>
+    <div class="lesson-head"><h1 tabindex="-1"></h1><p class="intro" hidden></p></div>
+    <div id="workspace"></div><footer id="completion"></footer>
     <details id="notes"><summary>${icon('NotebookPen')} 课堂笔记 ${icon('ChevronDown')}</summary>
       <textarea id="note" rows="4" maxlength="8000" aria-label="课堂笔记" placeholder="用自己的话，讲讲这次实验里最意外的发现。"></textarea>
       <small id="save-note" role="status"></small>
@@ -176,45 +292,90 @@ export function lessonPage(lesson, record, save, updateProgress) {
         <button class="text-button" id="keep-draft">用当前草稿覆盖另一版</button>
       </div>
     </details>
-    <footer id="completion"></footer>
-  </div>`
-  function passed(key) {
+    </div>`
+  const workspace = $('#workspace')
+  const footer = $('#completion')
+  const buttons = document.querySelectorAll('[data-stage]')
+  $('#toc').onclick = () => $('#menu').click()
+  function status() {
+    buttons.forEach((b,i) => {
+      const done = stageDone(record,i)
+      b.classList.toggle('complete-step',done)
+      if (current === i) b.setAttribute('aria-current','step')
+      else b.removeAttribute('aria-current')
+      b.querySelector('i').innerHTML = done ? icon('Check',16) : i+1
+      b.setAttribute('aria-label',stages[i] + (done ? '，已通过' : ''))
+    })
+    const done = stageDone(record,current)
+    const missing = achievements.findIndex((_,i) => !stageDone(record,i))
+    const tips = [first ? '按比例分好再抽一次' : '先做一次正确的判断', '独立算出这道新题', '完成上面的实验目标', '通过所有代码测试', '答对随堂挑战']
+    const last = current === stages.length-1
+    footer.innerHTML = `<button class="text-button back">${icon('ChevronLeft',17)} ${current ? '上一步' : '入门指南'}</button>
+      <span class="status ${done ? 'done':''}">${done ? icon('CircleCheck',17) + (finished(record) ? '本课已完成' : '这一步已通过') : tips[current]}</span>
+      ${last && finished(record) ? (id === 33 ? '<a href="#/project" class="primary">交付我的项目</a>' : next(id)) :
+        `<button class="primary ahead" ${done ? '' : 'disabled'}>${last ? '补完「' + stages[missing] + '」' : first && current===0 ? '要是出现负分呢？' : stages[current+1]} ${icon('ArrowRight',17)}</button>`}`
+    footer.querySelector('.back').onclick = () => current ? go(current-1) : location.hash = '#/start'
+    const ahead = footer.querySelector('.ahead')
+    if (ahead) ahead.onclick = () => go(last ? missing : current+1)
+  }
+  function passed() {
+    const key = achievements[current]
     if (record[key]) return false
     record[key] = true
     save(key)
-    progress(record, id)
     updateProgress()
+    status()
     return true
   }
-  function updateMath() {
-    $('#math').innerHTML = breakdown(lesson.compute(state), $('#shift').checked, $('#stable').checked)
-  }
-  if (id === 1) {
-    $('#shift').onchange = updateMath
-    $('#stable').onchange = updateMath
-  }
-  mountExperiment($('#experiment'), lesson, state, (result, changed) => {
-    if (id === 1) updateMath()
-    if (changed) save('state')
-    return changed && result.solved && passed('lab')
-  })
-  const buttons = document.querySelectorAll('[data-answer]')
-  const respond = i => {
-    const correct = i === test.answer
-    for (const el of buttons) {
-      const selected = +el.dataset.answer === i
-      el.className = selected ? correct ? 'correct' : 'wrong' : ''
-      el.setAttribute('aria-pressed', selected)
+  function go(index, initial = false) {
+    current = index
+    record.stage = index
+    save('stage')
+    if (!initial && location.hash !== lessonHref(id)) history.replaceState(null,'',lessonHref(id))
+    const heading = $('.lesson-head h1')
+    heading.textContent = labels[index]
+    const subtitle = $('.lesson-head p')
+    subtitle.hidden = !(first && index===0 || index===1 || index===3)
+    subtitle.textContent = index===0 ? story.story : index===1 ? '把问题拆成几个小步骤，再独立算一道新题。'
+      : first ? '刚才把所有分数减去最大值，程序就能处理很大的数。现在还差最后一步。' : name + ' · 先运行一次，找到没通过的用例，再修改代码。'
+    workspace.innerHTML = ''
+    const panel = document.createElement('div')
+    panel.className = 'stage stage-' + index
+    workspace.append(panel)
+    if (index === 0) {
+      if (first) mountChat(panel,passed)
+      else decision(panel, story, passed)
+    } else if (index === 1) walkthrough(panel, story, passed)
+    else if (index === 2) practice(panel,lesson,record,save,passed)
+    else if (index === 3) {
+      panel.innerHTML = `<div class="workbench"></div>
+        <details class="extension"><summary>${icon('CodeXml',19)} 进阶 · 看看 NumPy 版本如何运行 ${icon('ChevronDown',16)}</summary>
+        <p>逐步查看固定示例的运行记录。NumPy 是用来批量计算数组的 Python 库，可以在本机 Notebook 里试用。</p>
+        ${snippet(code)}<div class="further">${readLink(id)} ${notebook(id)}</div>${resources(id)}</details>`
+      mountReplay(id)
+      enableCopy(lesson)
+      editor(panel.querySelector('.workbench'),task,{
+        draft:record.draft, passed:record.program, filename:number(id) + '_' + task.fn + '.py',
+        onChange(draft) {
+          record.draft = draft
+          save('draft')
+          if (record.program) {
+            record.program = false
+            save('program')
+            updateProgress()
+            status()
+          }
+        },
+        onPass: passed
+      })
+    } else challenge(panel,lesson,record,passed)
+    status()
+    if (!initial) {
+      window.scrollTo(0,0)
+      heading.focus({preventScroll:true})
     }
-    const reason = $('#reason')
-    reason.hidden = false
-    reason.className = correct ? 'correct' : 'wrong'
-    reason.innerHTML = icon(correct ? 'CircleCheck' : 'CircleAlert') + escape(test.explain[i])
-    if (correct && passed('quiz')) celebrate(reason)
   }
-  for (const el of buttons) el.onclick = () => respond(+el.dataset.answer)
-  if (record.quiz) respond(test.answer)
-  mountReplay(id)
+  buttons.forEach((b,i) => { b.onclick = () => go(i) })
+  go(current,true)
   notes(lesson, record, save)
-  progress(record, id)
 }

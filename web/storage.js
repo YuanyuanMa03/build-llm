@@ -1,9 +1,11 @@
 import {course} from './course.js'
 
+// 沿用改名前的存储键，保留老用户的笔记、收藏和实验记录。
 // 课号、实验、笔记分键写入，滑动滑块不会覆盖另一个标签页刚写的笔记。
 const prefix = 'handrolled-llm:v1:'
 const key = (field, id) => prefix + (id ? id + ':' : '') + field
-const fields = ['note', 'lab', 'quiz', 'star', 'state']
+const fields = ['note', 'lab', 'quiz', 'star', 'state', 'stage', 'predict', 'calculate', 'program', 'draft']
+const workField = id => 'work:' + id
 
 export const noteId = storageKey => course.find(l => key('note', l.id) === storageKey)?.id
 
@@ -55,13 +57,41 @@ export function readStore(storage) {
     const record = {}
     for (const field of fields) record[field] = read(field, lesson.id)
     record.state = restoreState(lesson, record.state)
+    if (!Number.isInteger(record.stage) || record.stage < 0 || record.stage > 4) record.stage = 0
+    if (typeof record.draft !== 'string') record.draft = undefined
+    // 旧存档只有布尔标记。新标记绑定实际通过的代码，null 表示从未编辑过。
+    record.program = record.program === true || record.program?.draft === (record.draft ?? null)
+    for (const flag of ['lab','quiz','star','predict','calculate']) record[flag] = record[flag] === true
     record.savedNote = record.note = noteText(record.note)
     records[lesson.id] = record
   }
-  return {records, last: course.some(l => l.id === last) ? last : 1, theme: read('theme') === 'dark' ? 'dark' : 'light'}
+  // 入门课和每个项目各写一个键，尚未单独保存的项目仍可从旧存档恢复。
+  const legacy = read('work')
+  function codeRecord(id) {
+    const value = read(workField(id)) ?? (id === 'primer' ? legacy?.primer : legacy?.projects?.[id])
+    return {
+      draft:typeof value?.draft === 'string' ? value.draft : undefined,
+      dependencies:typeof value?.dependencies === 'string' ? value.dependencies : '',
+      passed:value?.passed === true,
+    }
+  }
+  const projects = [0,1,2].map(codeRecord)
+  return {records, work:{primer:codeRecord('primer'),projects}, last: course.some(l => l.id === last) ? last : 1, theme: read('theme') === 'dark' ? 'dark' : 'light'}
 }
 
 export function writeField(storage, store, field, id) {
+  if (field === 'work') {
+    const record = id === 'primer' ? store.work.primer : store.work.projects[id]
+    if (!record) return false
+    const storageKey = key(workField(id))
+    // 另一页已修改此项目时，旧测试结果不能把整份草稿写回去。
+    if (record.passed) {
+      const latest = decode(storage.getItem(storageKey))
+      if (latest && latest.draft !== record.draft) return false
+    }
+    storage.setItem(storageKey, JSON.stringify(record))
+    return true
+  }
   const record = id ? store.records[id] : store
   const storageKey = key(field, id)
   if (field === 'note') {
@@ -69,7 +99,19 @@ export function writeField(storage, store, field, id) {
     syncNote(record, storage.getItem(storageKey), true)
     if (record.conflict != null) return false
   }
-  storage.setItem(storageKey, JSON.stringify(record[field]))
+  let value = record[field]
+  if (field === 'program') {
+    const draft = record.draft ?? null
+    // 测试结束前另一页可能已经改稿，旧页也不能撤销新版的通过标记。
+    if (decode(storage.getItem(key('draft', id))) !== draft) return false
+    value = record.program === true ? {draft} : false
+  }
+  if (field === 'draft') {
+    // 旧标签页未必知道别处已通过，不能依赖它再调用一次 writeField('program')。
+    const passed = key('program', id)
+    if (decode(storage.getItem(passed))) storage.setItem(passed, 'false')
+  }
+  storage.setItem(storageKey, JSON.stringify(value))
   if (field === 'note') record.savedNote = record.note
   return true
 }

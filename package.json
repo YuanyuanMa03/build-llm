@@ -1,5 +1,5 @@
 {
-  "name": "handrolled-llm",
+  "name": "build-llm",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "@mdit/plugin-katex": "^1.2.1",
+    "@micropython/micropython-webassembly-pyscript": "1.29.0-6",
     "highlight.js": "^11.13.0",
     "katex": "^0.19.1",
     "lucide": "^1.96.0",

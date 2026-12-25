@@ -1,0 +1,71 @@
+.tk-lab {
+  container-type:inline-size;
+  margin-bottom:18px;
+  background:var(--canvas);
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+.tk-lab p { font-size:14px; line-height:1.6; color:var(--body) }
+.tk-top, .tk-actions, .tk-values { display:flex; gap:10px; align-items:center; flex-wrap:wrap }
+.tk-top strong { font-size:17px; color:var(--ink) }
+.tk-reset { min-height:34px; padding:0 5px; margin-left:auto; color:var(--muted); font-size:14px }
+.tk-reset:hover { color:var(--violet) }
+.tk-lab .tk-feedback { color:var(--violet); font-weight:550 }
+.tk-lab .tk-done { color:var(--green) }
+.tk-dial {
+  display:grid; grid-template-columns:minmax(205px, 35%) 1fr;
+  align-items:center; gap:4%; padding:15px 4%;
+}
+.tk-dial svg {
+  display:block; width:min(100%, 228px); margin:auto; aspect-ratio:1;
+  text-anchor:middle; touch-action:none; user-select:none; cursor:grab;
+}
+.tk-dial svg:active { cursor:grabbing }
+.tk-dial .tk-face { fill:var(--paper); stroke:var(--border); stroke-width:2 }
+.tk-dial .tk-track { fill:none; stroke:var(--grid); stroke-width:1.5 }
+.tk-dial .tk-ticks { fill:var(--body); font:600 13px var(--mono) }
+.tk-angle { fill:var(--lavender); stroke:var(--violet) }
+.tk-q { color:var(--violet) }
+.tk-k { color:var(--green) }
+.tk-hand path { stroke:currentColor; stroke-width:4; stroke-linecap:round }
+.tk-hand .tk-beam { fill:currentColor; stroke:none; opacity:.24 }
+.tk-hand circle {
+  fill:currentColor; stroke:var(--paper); stroke-width:1.5;
+  filter:drop-shadow(0 0 4px color-mix(in srgb, currentColor 60%, transparent));
+}
+.tk-hand text { fill:var(--paper); font:800 14px var(--mono) }
+.tk-info { display:grid; gap:10px }
+.tk-values, .tk-count { font-size:14px; font-weight:600; font-variant-numeric:tabular-nums }
+.tk-values span, .tk-count { padding:5px 9px; border-radius:8px; color:var(--violet); background:var(--lavender) }
+.tk-values span + span { color:var(--green); background:var(--mint) }
+.tk-actions button, .tk-orders button {
+  font-size:14px; font-weight:600; border:1px solid var(--border); border-radius:10px;
+  background:var(--paper); min-height:38px; padding:5px 12px; box-shadow:0 2px var(--border);
+}
+.tk-lab .tk-both, .tk-orders button[aria-pressed=true] {
+  color:white; background:#6954e7; border-color:#6049dd; box-shadow:0 2px #503cbe;
+}
+.tk-actions button:hover, .tk-orders button:enabled:hover { transform:translateY(-2px); border-color:var(--violet) }
+.tk-press { padding:14px 4% 18px; display:grid; gap:9px }
+.tk-orders { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px 4%; margin:5px 0 }
+.tk-orders > div {
+  display:flex; align-items:center; gap:7px; background:var(--soft); border-radius:18px 18px 18px 4px;
+  padding:5px 9px; width:fit-content; max-width:100%;
+}
+.tk-orders > div:nth-child(even) { background:var(--lavender); border-radius:18px 18px 4px }
+.tk-orders span { font:600 13px var(--mono); color:var(--muted); margin-right:3px }
+.tk-orders button { min-width:40px; padding:5px 10px; font-size:17px }
+.tk-orders button.tk-fresh[aria-pressed=false] { background:var(--mint); color:var(--green); border-color:var(--green) }
+@media (prefers-reduced-motion:no-preference) {
+  .tk-orders button.tk-fresh { animation:tk-stamp .3s ease-out }
+  @keyframes tk-stamp { 0% { transform:scale(1.18) rotate(-5deg) } 60% { transform:scale(.92) } }
+}
+@container (max-width:540px) {
+  .tk-dial, .tk-orders { grid-template-columns:1fr; gap:10px }
+  .tk-dial svg { width:min(100%, 195px) }
+  .tk-top, .tk-values { gap:6px }
+  .tk-top strong { font-size:16px }
+  .tk-count { font-size:12px; padding:5px }
+  .tk-orders > div { justify-content:center; gap:5px }
+  .tk-orders > div:nth-child(even) { justify-self:end }
+}

@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process'
 import {course} from '../web/course.js'
 
 // 单文件分发也必须保留第三方声明。只处理本次构建生成的两个文件。
-const path = 'offline/手撕LLM.html'
+const path = 'offline/Build-LLM.html'
 const notices = 'offline/THIRD_PARTY.md'
 const html = readFileSync(path, 'utf8')
 const licenses = readFileSync(notices, 'utf8').replaceAll('&', '&amp;').replaceAll('<', '&lt;')

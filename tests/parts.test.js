@@ -6,7 +6,7 @@ const lab = (id, settings) => lessons.find(l => l.id === id).compute(settings)
 const close = (actual, expected, eps = 1e-8) =>
   assert.ok(Math.abs(actual - expected) < eps, `${actual} ≠ ${expected}`)
 
-test('02–04 订单可重复查行，口味能扣分，复制广告只改变点积', () => {
+test('02–04 行程可重复选活动，偏好能扣分，刷屏只能抬高点积', () => {
   assert.deepEqual(lab(2, { first: 2, second: 2 }).matrix.values.at(-1), [6, 6])
   assert.deepEqual(lab(3, { spicy: 2, sweet: -1 }).bars.map(b => b.value), [8, -4, 3])
   assert.equal(lab(3, { spicy: 1, sweet: 3 }).solved, false) // 并列第一
@@ -16,17 +16,17 @@ test('02–04 订单可重复查行，口味能扣分，复制广告只改变点
   }
 })
 
-test('05 硬选择无法调出温茶，软选择的边界与显示一致', () => {
+test('05 只用一款滤镜无法调出傍晚色调，混合暖度的边界与显示一致', () => {
   assert.equal(lab(5, { hot: 1, mode: 0 }).solved, false)
   const { bars, solved } = lab(5, { hot: 1, mode: 1 })
   close(10 * bars[0].value + 90 * bars[1].value, 68.48468629)
   assert.ok(solved)
   const over = lab(5, { hot: 1.1, mode: 1 })
   assert.equal(over.solved, false)
-  assert.match(over.caption, /70\.02°C/)
+  assert.match(over.caption, /成片暖度 70\.02/)
 })
 
-test('06–07 掩码在归一化前生效，每个头独立分配权重', () => {
+test('06–07 队聊掩码在归一化前生效，回放时两个头各自分配权重', () => {
   const { values } = lab(6, { past: 2, future: 0 }).matrix
   assert.deepEqual(values[0], [1, null, null])
   assert.deepEqual(values[1], [0.5, 0.5, null])
@@ -37,7 +37,7 @@ test('06–07 掩码在归一化前生效，每个头独立分配权重', () => 
   close(heads[1][2], heads[0][0])
 })
 
-test('08–10 逐行归一化，残差经过六次更新，非线性实现绝对值', () => {
+test('08–10 战绩逐行归一化，护盾经过六次更新，偏差取绝对值', () => {
   const { values } = lab(8, { gain: 5, method: 2 }).matrix
   close(values[0][0], -1.34163542)
   close(values[1][0], -1.34164057)

@@ -1,0 +1,118 @@
+.ops-lab {
+  container-type:inline-size;
+  padding:13px clamp(12px,2.3vw,22px) 18px;
+  margin-bottom:20px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:var(--paper);
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+}
+.ops-title, .ops-actions, .ops-legend, .ops-grades {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+}
+.ops-title { justify-content:space-between; margin-bottom:10px }
+.ops-title h3 { margin:0; font-size:17px; line-height:1.4 }
+.ops-reset { min-height:34px; padding:0 6px; color:var(--muted) }
+.ops-reset:hover { color:var(--violet) }
+.ops-layout {
+  display:grid; grid-template-columns:minmax(0,1.4fr) minmax(245px,1fr);
+  align-items:center; gap:4%;
+}
+.ops-controls { display:grid; gap:11px; align-content:center }
+.ops-readout { font-size:16px; color:var(--ink) }
+.ops-note { color:var(--body); line-height:1.65; min-height:3.3em }
+.ops-note.ops-win { color:var(--green); font-weight:600 }
+.ops-actions button {
+  min-height:40px; padding:6px 13px; border-radius:10px; font-weight:600;
+  color:var(--violet); background:var(--lavender);
+}
+.ops-actions .ops-main { background:#6954e7; color:white; box-shadow:0 3px #503cbe }
+.ops-actions button:disabled { background:var(--soft); color:var(--muted); box-shadow:none }
+.ops-actions button:enabled:hover, .ops-tickets button:enabled:hover { transform:translateY(-2px) }
+.ops-actions button:enabled:active, .ops-tickets button:enabled:active { transform:translateY(1px) }
+.ops-grades { align-items:stretch; margin-bottom:7px }
+.ops-grades span { flex:1; padding:6px 10px; border-radius:10px; background:var(--soft) }
+.ops-grades span:first-child { background:var(--lavender); color:var(--violet) }
+.ops-grades b { display:block; font:700 18px/1.5 var(--mono) }
+.ops-board { min-width:0 }
+.ops-legend { justify-content:space-around; font-size:13px; margin-bottom:5px }
+.ops-legend span { color:var(--violet); font-weight:600 }
+.ops-legend span + span { color:var(--green) }
+.ops-legend b { font:700 14px var(--mono) }
+.ops-chart {
+  display:grid; position:relative; grid-template-columns:repeat(7,1fr); height:140px;
+  background:linear-gradient(var(--canvas) 95%,var(--grid) 95%) top/100% 25px repeat-y;
+  border-radius:12px;
+}
+.ops-chart svg { position:absolute; inset:0 0 auto; width:100%; height:100px }
+.ops-chart .ops-train { color:var(--violet) }
+.ops-chart .ops-valid { color:var(--green) }
+.ops-chart polyline {
+  fill:none; stroke:currentColor; stroke-width:3; stroke-linejoin:round; vector-effect:non-scaling-stroke;
+}
+.ops-chart circle { fill:currentColor; stroke:var(--paper); stroke-width:1.5; vector-effect:non-scaling-stroke }
+.ops-chart button {
+  position:relative; display:grid; align-items:end; justify-items:center; padding-bottom:4px;
+  background:linear-gradient(transparent 100px,var(--canvas) 100px); border-radius:10px;
+}
+.ops-chart button[aria-pressed=true] { background:color-mix(in srgb,var(--violet) 8%,transparent) }
+.ops-chart button span {
+  display:grid; place-items:center; border-radius:9px; width:min(35px,92%); height:32px;
+  font:650 14px var(--mono); background:var(--paper); color:var(--violet); border:1px solid var(--border);
+}
+.ops-chart button:disabled:not([aria-pressed=true]) span { background:var(--soft); color:var(--muted); border-style:dashed }
+.ops-chart button:enabled:hover span, .ops-chart button[aria-pressed=true] span {
+  color:white; background:#6954e7; border-color:#6954e7;
+}
+.ops-tickets { display:grid; grid-template-columns:repeat(4,1fr); gap:6px }
+.ops-tickets button {
+  background:var(--lavender); color:var(--violet); border:1px solid var(--violet);
+  border-radius:9px; min-height:59px; padding:4px 0; box-shadow:0 2px var(--violet);
+}
+.ops-tickets button:disabled { background:var(--side); color:var(--muted); border-color:var(--border); box-shadow:none }
+.ops-tickets b { font-size:14px; font-weight:650 }
+.ops-tickets span { display:block; font-size:12px; margin-top:4px; padding-top:3px; border-top:1px dashed var(--border) }
+.ops-tickets button:enabled span { border-color:var(--violet); font-weight:600 }
+.ops-bus {
+  position:relative; display:grid; grid-template-columns:1fr 1fr 42px; gap:6px; align-items:center;
+  margin:14px 7px 15px; padding:7px 6px 10px 9px; border-radius:14px 27px 11px 11px;
+  border:2px solid #37315b; background:#ffd361; box-shadow:inset 0 -6px #f2a451;
+}
+.ops-bus::before, .ops-bus::after {
+  content:""; display:block; position:absolute; bottom:-13px;
+  width:11px; height:11px; border-radius:50%; border:6px solid #37315b; background:#efedff;
+}
+.ops-bus::before { left:12% }
+.ops-bus::after { right:12% }
+.ops-bus svg { width:100%; height:auto }
+.ops-seat {
+  display:grid; justify-items:center; align-content:center; gap:5px; height:51px;
+  background:#effbff; color:#292347; border:2px solid #37315b; border-radius:8px;
+}
+.ops-seat span { color:#5c6278; font-size:13px }
+.ops-seat div { display:flex; gap:3px; width:min(80%,105px); justify-content:center }
+.ops-seat i { flex:1; max-width:15px; height:6px; background:#d9d8eb; border-radius:2px }
+.ops-seat .ops-written { background:#6852df }
+@container (max-width:590px) {
+  .ops-layout { grid-template-columns:1fr; gap:14px }
+  .ops-controls { gap:9px }
+  .ops-note { min-height:0 }
+  .ops-chart { height:123px }
+  .ops-chart svg { height:84px }
+  .ops-chart button { background:linear-gradient(transparent 84px,var(--canvas) 84px) }
+}
+@container (max-width:390px) {
+  .ops-tickets b { font-size:12px }
+}
+@container (max-width:310px) {
+  .ops-title h3 { font-size:15px }
+  .ops-legend { gap:3px; font-size:12px }
+  .ops-tickets { gap:4px }
+  .ops-tickets b { display:block; font-size:11px }
+  .ops-bus { grid-template-columns:1fr 1fr 30px; padding-left:5px; gap:4px }
+  .ops-seat { font-size:12px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ops-lab button { transition:none }
+}

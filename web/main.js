@@ -1,6 +1,9 @@
 import './style.css'
 import './lab.css'
 import './reading.css'
+import './workshop/classroom.css'
+import {storyOf, achievements} from './workshop/stories.js'
+import {startPage, projectPage} from './workshop/pages.js'
 import {course, groups, groupOf, number, lessonHref, finished} from './course.js'
 import {lessonPage, readerPage, showNote} from './lesson.js'
 import {icon, escape, $, toast} from './ui.js'
@@ -24,7 +27,7 @@ function save(field, id) {
 const dark = () => document.documentElement.dataset.theme === 'dark'
 document.documentElement.dataset.theme = store.theme || 'light'
 const count = () => course.filter(l => finished(records[l.id])).length
-const mobile = matchMedia('(max-width: 840px)')
+
 const sidebar = $('#sidebar')
 const main = $('#main')
 const expanded = new Set([1, 5])
@@ -34,18 +37,20 @@ let page
 
 function header() {
   const links = [
+    ['start', 'Lightbulb', '入门指南', '#/start'],
     ['lesson', 'BookOpen', '互动课堂', lessonHref(active)],
     ['map', 'Map', '学习地图', '#/map'],
+    ['project', 'CodeXml', '项目实战', '#/project'],
     ['notes', 'NotebookPen', '我的笔记', '#/notes']
   ]
   $('#top').innerHTML = `
     <button class="icon-button" id="menu" aria-label="打开课程目录">${icon('Menu',22)}</button>
-    <a class="brand" href="${lessonHref(active)}"><img src="${logo}" alt="">手撕 <b>LLM</b></a>
+    <a class="brand" href="${lessonHref(active)}"><img src="${logo}" alt="">Build <b>LLM</b></a>
     <nav>${links.map(([type, glyph, text, to]) =>
       `<a href="${to}" ${page === type || (type === 'lesson' && page === 'read') ? 'aria-current="page"' : ''}>${icon(glyph,19)}${text}</a>`).join('')}
     </nav>
     <div class="tools">
-      <a href="https://github.com/YuanyuanMa03/handrolled-llm" target="_blank" rel="noopener" aria-label="查看 GitHub 仓库">GitHub ${icon('ArrowUpRight',16)}</a>
+      <a href="https://github.com/YuanyuanMa03/build-llm" target="_blank" rel="noopener" aria-label="查看 GitHub 仓库">GitHub ${icon('ArrowUpRight',16)}</a>
       <button id="theme" class="icon-button"></button>
     </div>`
   const theme = $('#theme')
@@ -65,14 +70,14 @@ function header() {
 }
 
 function lessonList(lesson) {
-  const {id, name} = lesson
+  const {id} = lesson
   const record = records[id]
   const selected = ['lesson','read'].includes(page) && active === id
-  const partial = record?.lab || record?.quiz
+  const partial = achievements.some(key => record[key])
   return `<a class="side-lesson" href="${lessonHref(id)}" ${selected ? 'aria-current="page"' : ''}>
-    <span>${number(id)}</span>${escape(name)}
+    <span>${number(id)}</span>${escape(storyOf(id).short)}
     ${finished(record) ? `<i class="complete" aria-label="已完成">${icon('Check', 13)}</i>` :
-    `<i class="dot ${partial ? 'partial' : ''}" aria-label="${partial ? '已完成一项' : '未完成'}"></i>`}
+    `<i class="dot ${partial ? 'partial' : ''}" aria-label="${partial ? '进行中' : '未完成'}"></i>`}
   </a>`
 }
 
@@ -80,7 +85,7 @@ function list() {
   const term = search.trim().toLowerCase()
   $('#list').innerHTML = groups.map(g => {
     const items = course.slice(g.start-1, g.end).filter(l =>
-      !term || [number(l.id), l.name, l.title, g.name, l.lab].join(' ').toLowerCase().includes(term))
+      !term || [number(l.id), l.name, storyOf(l.id).short, l.title, g.name, l.lab].join(' ').toLowerCase().includes(term))
     if (!items.length) return ''
     const open = expanded.has(g.start) || term
     return `<div class="unit">
@@ -109,7 +114,7 @@ function updateProgress() {
 
 function revealCurrent() {
   const row = sidebar.querySelector('[aria-current]')
-  if (!row || mobile.matches && !document.body.classList.contains('open')) return
+  if (!row || !document.body.classList.contains('open')) return
   const {bottom, top} = row.getBoundingClientRect()
   if (bottom > innerHeight - 28 || top < sidebar.getBoundingClientRect().top) {
     sidebar.scrollTop += top - innerHeight * .45
@@ -128,8 +133,7 @@ function directory() {
   updateProgress()
   revealCurrent()
   $('#collapse').onclick = () => {
-    if (mobile.matches) toggleDrawer(false)
-    else document.body.classList.add('compact')
+    toggleDrawer(false)
   }
   const field = $('#search')
   $('#search-toggle').onclick = () => {
@@ -147,36 +151,32 @@ function directory() {
 
 function toggleDrawer(open) {
   document.body.classList.toggle('open', open)
-  if (open) document.body.classList.remove('compact')
-  $('#shade').hidden = !open || !mobile.matches
-  if (mobile.matches) {
-    sidebar.inert = !open
-    main.inert = open
-    $('#top').inert = open
-    if (open) $('#collapse').focus()
-    else if (sidebar.contains(document.activeElement)) $('#menu').focus()
-  } else {
-    sidebar.inert = main.inert = $('#top').inert = false
-  }
+  $('#shade').hidden = !open
+  sidebar.inert = !open
+  main.inert = open
+  $('#top').inert = open
+  if (open) $('#collapse').focus()
+  else if (sidebar.contains(document.activeElement)) $('#menu').focus()
   revealCurrent()
 }
 
 function mapPage() {
   main.innerHTML = `<div class="content overview">
     <div class="banner"><div><h1>学习<span class="marker">地图</span></h1>
-    <p>从第一个概率，到用 NumPy 跑通一个大模型。</p>
+    <p>七章 33 课，从一个词的概率到模型训练与推理。每课经过判断、手算、实验、编程和迁移题五步。</p>
     <a class="primary" href="${lessonHref(active)}">${count() || active > 1 ? '继续学习' : '开始学习'} · 第 ${number(active)} 课 ${icon('ArrowRight')}</a></div>
     <img src="${robot}" alt=""></div>
+    <div class="further"><a href="#/start">第 00 课 · 学前准备</a><a href="#/project">三个综合项目</a></div>
     ${groups.map((g,i) => {
       const lessons = course.slice(g.start-1, g.end)
       return `${g.start === 1 || g.start === 22 ? `<h2 class="volume">${g.start === 1 ? '第一卷　零件与组装' : '第二卷　训练与推理工程'}</h2>` : ''}
         <section class="path color-${i % 5}">
           <div class="milestone">${icon(g.icon,24)}</div>
-          <h3>${g.name}<small>${lessons.filter(l => finished(records[l.id])).length} / ${lessons.length} 课</small></h3>
+          <h3>第 ${i+1} 章 · ${g.name}<small>${lessons.filter(l => finished(records[l.id])).length} / ${lessons.length} 课</small></h3>
           <p>${g.intro}</p>
           ${lessons.map(l => `<a href="${lessonHref(l.id)}">
-            <b>${number(l.id)}</b><strong>${escape(l.name)}</strong>
-            <span>${escape(l.title)}</span>${finished(records[l.id]) ? icon('CircleCheck') : icon('ChevronRight')}</a>`).join('')}
+            <b>${number(l.id)}</b><strong>${escape(storyOf(l.id).short)}</strong>
+            <span>${escape(l.name)} · ${achievements.filter(k=>records[l.id][k]).length}/5 步</span>${finished(records[l.id]) ? icon('CircleCheck') : icon('ChevronRight')}</a>`).join('')}
         </section>`
     }).join('')}
   </div>`
@@ -203,20 +203,24 @@ function notesPage() {
 
 async function render() {
   const [,type, rawId] = location.hash.split('/')
-  page = ['read','map','notes'].includes(type) ? type : 'lesson'
-  const lesson = course[Number(rawId) - 1] || course[store.last - 1] || course[0]
+  page = ['read','map','notes','project','start'].includes(type) ? type : 'lesson'
+  const lesson = (['read','lesson'].includes(page) && course[Number(rawId) - 1]) || course[store.last - 1] || course[0]
   active = store.last = lesson.id
   const record = records[active]
   if (!location.hash) history.replaceState(null, '', lessonHref(active))
   save('last')
   document.body.dataset.page = page
-  document.title = (page === 'map' ? '学习地图' : page === 'notes' ? '我的笔记' : lesson.name) + ' · 手撕 LLM'
+  document.title = (page === 'map' ? '学习地图' : page === 'notes' ? '我的笔记' : page === 'project' ? '项目实战' : page === 'start' ? '从零造语言模型' : storyOf(active).short) + ' · Build LLM'
   header()
   toggleDrawer(false)
   directory()
   window.scrollTo(0,0)
   main.focus({preventScroll:true})
-  if (page === 'map') mapPage()
+  if (page === 'start') startPage(store.work, () => save('work','primer'))
+  else if (page === 'project') {
+    const index = ['1','2','3'].includes(rawId) ? Number(rawId)-1 : 0
+    projectPage(index, records, store.work, () => save('work', index))
+  } else if (page === 'map') mapPage()
   else if (page === 'notes') notesPage()
   else if (page === 'read') await readerPage(lesson)
   else lessonPage(lesson, record, field => save(field, lesson.id), updateProgress)
@@ -227,7 +231,7 @@ $('#shade').onclick = () => toggleDrawer(false)
 window.addEventListener('keydown', event => {
   if (event.key === 'Escape') toggleDrawer(false)
 })
-mobile.onchange = () => toggleDrawer(false)
+
 document.addEventListener('click', event => {
   const link = event.target.closest('a')
   if (link?.hash && link.href === location.href && !event.defaultPrevented) {

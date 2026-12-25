@@ -10,6 +10,7 @@ const near = (actual, expected, eps = 1e-10) => assert.ok(Math.abs(actual - expe
 test('14 · 贪心固定取第一名，采样可重放，换种子后结果变化', () => {
   const state = { mode: 1, size: 2, round: 0 }
   const draws = run(14, state)
+  assert.deepEqual(draws.bars.map(b => b.label), ['吗', '吧', '呀', '团建'])
   assert.deepEqual(values(run(14, { ...state, mode: 0 })), [1000, 0, 0, 0])
   assert.deepEqual(draws, run(14, state))
   assert.deepEqual(draws.tokens, run(14, { ...state, size: 0 }).tokens)
@@ -53,6 +54,18 @@ test('18 · 首轮算 3 个位置并产出首个预测，缓存版之后每轮�
   assert.deepEqual(values(run(18, { n: 1, cache: 1 })), [3, 3, 10])
   assert.deepEqual(values(run(18, { n: 8, cache: 1 })), [52, 10, 10])
   assert.equal(run(18, { n: 9, cache: 1 }).solved, false)
+  for (const cache of [0, 1]) {
+    for (let n = 1; n <= 12; n++) {
+      const { tokens, solved } = run(18, { cache, n })
+      let budget = 10, visible = 0
+      for (let i = 0; i < n; i++) {
+        budget -= cache && i ? 1 : 3 + i
+        if (budget >= 0) visible++
+      }
+      assert.equal(tokens[1].text, '想和你再看一场呀'.slice(0, visible))
+      assert.equal(solved, visible === 8 && budget === 0)
+    }
+  }
 })
 
 test('19 · 单位向量点积仅依赖位置差', () => {
@@ -69,6 +82,7 @@ test('20 · 更换前缀需接入注意力才能影响输出，前馈层再放�
   assert.deepEqual(p(0, 0), p(1, 0))
   const weight = Math.exp(2) / (Math.exp(2) + 2)
   for (const animal of [0, 1]) {
+    assert.equal(run(20, { animal, stage: 2 }).tokens.at(-1).text, animal ? '蓝灯' : '紫灯')
     const partial = p(animal, 1)
     const full = p(animal, 2)
     near(Math.log(partial[animal] / partial[2]), 2 * weight - 2)

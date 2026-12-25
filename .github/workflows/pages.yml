@@ -30,7 +30,7 @@ jobs:
       - run: npm run offline
       - name: 打包单文件离线课
         # 用 UTF-8 标记中文文件名，避免部分解压工具按旧编码显示。
-        run: python3 -m zipfile -c dist/handrolled-llm-offline.zip offline/手撕LLM.html
+        run: python3 -m zipfile -c dist/build-llm-offline.zip offline/Build-LLM.html
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist

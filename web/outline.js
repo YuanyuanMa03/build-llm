@@ -18,11 +18,10 @@ function highlightCurrent() {
 export function showOutline(page) {
   selectedAtBottom = undefined
   const reading = page === 'read'
-  const names = ['动手实验', '原理拆解', 'Python 回放', '随堂挑战', '课堂笔记']
-  targets = Array.from(document.querySelectorAll(reading ? '.markdown h2' : '#experiment, .block, #notes'))
+  targets = reading ? Array.from(document.querySelectorAll('.markdown h2')) : []
   outline.hidden = !targets.length
   outline.innerHTML = `<strong>${reading ? '讲义目录' : '本课内容'}</strong>` +
-    targets.map((el,i) => `<button>${escape(reading ? el.textContent : names[i])}</button>`).join('')
+    targets.map((el,i) => `<button>${escape(el.textContent)}</button>`).join('')
   outline.querySelectorAll('button').forEach((button,i) => {
     button.onclick = () => {
       if (targets[i].id === 'notes') targets[i].open = true

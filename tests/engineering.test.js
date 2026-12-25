@@ -10,12 +10,12 @@ test('22 · 频次合并不丢字，能再次合并已经成词的符号', () =>
   for (const rule of [0, 1]) {
     for (let rounds = 0; rounds <= 3; rounds++) {
       const { tokens } = run(22, { rule, rounds })
-      assert.equal(tokens.map(t => t.text).join(''), '行者来行者来行者走八戒八戒')
+      assert.equal(tokens.map(t => t.text).join(''), '再来呀再来呀再来嘛安可安可')
       if (rule) assert.equal(tokens.length, [13, 10, 8, 6][rounds])
     }
   }
   assert.deepEqual(run(22, { rule: 1, rounds: 3 }).tokens.map(t => t.text),
-    ['行者来', '行者来', '行者', '走', '八戒', '八戒'])
+    ['再来呀', '再来呀', '再来', '嘛', '安可', '安可'])
 })
 
 test('23 · 两条梯度相加才通过差分检查，幅度太小会丢失精度', () => {
@@ -51,8 +51,9 @@ test('24 · 按全书字符重算频次，验证集损失先降后升', () => {
   assert.ok(last.bars[0].value < best.bars[0].value && last.bars[1].value > best.bars[1].value)
 })
 
-test('25 · 监督对齐回答和结束符，题目留在上下文中', () => {
+test('25 · 只给助手喊出的北桥和结束符计分，队长的指令保留在上下文中', () => {
   const { tokens } = run(25, { start: 5, end: 1 })
+  assert.deepEqual(tokens.map(t => t.text), ['复读', '北', '桥', '助手', '北', '桥', '结束'])
   assert.deepEqual(tokens.map(t => t.active), [false, false, false, false, true, true, true])
   assert.equal(tokens[1].text, tokens[4].text)
 })
@@ -63,7 +64,7 @@ test('26 · 秩 3 可保留前三个正交方向，第四项仍有误差', () =>
   assert.equal(run(26, { rank: 4 }).solved, false)
 })
 
-test('27 · 优选与落选的赔率等于参考值时损失为 ln 2', () => {
+test('27 · 守桥和追人的概率比等于参考值时损失为 ln 2', () => {
   const { bars, caption } = run(27, { chosen: 80 })
   assert.equal(bars[0].value, bars[1].value)
   assert.ok(caption.endsWith(Math.log(2).toFixed(3)))
@@ -73,6 +74,7 @@ test('27 · 优选与落选的赔率等于参考值时损失为 ln 2', () => {
 
 test('28 · 同分无相对优势，格式奖励过大时错误答案的优势转正', () => {
   const adv = (group, bonus) => run(28, { group, bonus }).bars.map(b => b.value)
+  assert.deepEqual(run(28, {group: 0, bonus: 2}).bars.map(b => b.label), ['北桥', '南桥', '撤', '快跑啊'])
   assert.deepEqual(adv(1, 2), [0, 0, 0, 0])
   assert.ok(adv(0, 2)[1] > 0)
   assert.equal(adv(0, 0.5)[1], 0)
@@ -80,7 +82,7 @@ test('28 · 同分无相对优势，格式奖励过大时错误答案的优势�
   near(adv(0, 0.25).reduce((a, b) => a + b), 0)
 })
 
-test('29 · 解码步减少两步，读题成本到两步时刚好抵消', () => {
+test('29 · 解码步减少两步，读弹幕成本到两步时刚好抵消', () => {
   for (const mode of [0, 1]) {
     const grid = run(29, { mode, prefill: 2 }).matrix.values
     assert.equal(grid[0].length, mode ? 6 : 8)
@@ -107,7 +109,8 @@ test('32 · 贪心验证到首个错字为止，全部通过则补一字', () =>
   for (let length = 1; length <= 7; length++) {
     const { tokens, caption } = run(32, { length })
     assert.equal(tokens.filter(t => t.active).length, Math.min(length, 3))
-    assert.ok(caption.includes(`「${'大闹天宫'.slice(0, length + 1)}」`))
+    assert.equal(tokens.map(t => t.text).join(''), '夜猫抢桥扑了空'.slice(0, length))
+    assert.ok(caption.includes(`「${'夜猫抢星'.slice(0, length + 1)}」`))
   }
 })
 

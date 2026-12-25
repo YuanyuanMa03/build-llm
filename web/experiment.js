@@ -1,11 +1,11 @@
 import {icon, escape, celebrate} from './ui.js'
 import {charts} from './charts.js'
 import {defaults} from './course.js'
-import {foods, sample, percent} from './lessons/softmax.js'
+import {candidates, sample, percent} from './lessons/softmax.js'
 import robot from './art/toto.svg'
-import pizza from './art/pizza.svg'
-import burger from './art/burger.svg'
-import ice from './art/ice.svg'
+import cinema from './art/cinema.svg'
+import show from './art/show.svg'
+import walk from './art/walk.svg'
 
 function control(c) {
   if (c.options) return `<div class="switch" role="group" aria-label="${escape(c.label)}">
@@ -16,11 +16,11 @@ function control(c) {
     <output data-value="${c.key}"></output>`
 }
 
-function kitchen({controls}) {
-  const drawings = [pizza, burger, ice]
-  return `<div class="kitchen">
-    <div class="chef">
-      <div class="bubble">我最喜欢吃<span id="word" aria-live="polite">？</span></div>
+function predictor({controls}) {
+  const drawings = [cinema, show, walk]
+  return `<div class="predictor">
+    <div class="sampler">
+      <div class="bubble">一起去<span id="word" aria-live="polite">？</span></div>
       <img class="robot" src="${robot}" alt="小 T">
       <button id="draw" class="primary">${icon('Dices', 19)} 抽一个词</button>
     </div>
@@ -30,11 +30,11 @@ function kitchen({controls}) {
       </g>
       <path d="m77 17 7 6-7 6m0 65 7 6-7 6m0 65 7 6-7 6" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round"/>
     </svg>
-    <div class="food-table">
+    <div class="candidate-table">
       <div class="columns"><span>候选词</span><span>原始分数 <small>logits</small></span><span>选中概率</span></div>
-      ${foods.map((name, i) => `<div class="food color-${i}">
-        <div class="food-label"><img src="${drawings[i]}" alt="">${name}</div>
-        <div class="food-control">${control(controls[i])}</div>
+      ${candidates.map((name, i) => `<div class="candidate color-${i}">
+        <div class="candidate-label"><img src="${drawings[i]}" alt="">${name}</div>
+        <div class="candidate-control">${control(controls[i])}</div>
         <div class="chance"><div class="track"><i></i></div><b></b></div>
       </div>`).join('')}
     </div>
@@ -59,21 +59,21 @@ export function experiment(lesson) {
       <button class="text-button" id="reset">${icon('RotateCcw',16)} 重置</button>
     </div>
     ${first ? '' : `<p class="lab-goal">${escape(lesson.goal)}</p>`}
-    <div class="canvas">${first ? kitchen(lesson) : lab(lesson)}</div>
+    <div class="canvas">${first ? predictor(lesson) : lab(lesson)}</div>
     <div class="mission" aria-live="polite"></div>
   </section>`
 }
 
-function updateFood(root, result, draw) {
+function updatePick(root, result, draw) {
   const {probabilities, valid} = result
   const picked = draw && valid ? sample(probabilities, Math.random()) : -1
   const button = root.querySelector('#draw')
   button.disabled = !valid
   button.title = valid ? '按当前概率抽一个词' : '概率无效，请调整分数或计算方式'
   const word = root.querySelector('#word')
-  word.textContent = foods[picked] ?? '？'
+  word.textContent = candidates[picked] ?? '？'
   word.className = picked < 0 ? '' : 'color-' + picked
-  root.querySelectorAll('.food').forEach((row, i) => {
+  root.querySelectorAll('.candidate').forEach((row, i) => {
     const p = probabilities[i]
     const bad = p === null || p < 0 || p > 1
     row.classList.toggle('picked', i === picked)
@@ -93,7 +93,7 @@ function mission(lesson, result) {
   }
   let task = lesson.goal
   if (result.scores[2] < 0 && !result.solved) task = '保留负分，切换到 Softmax。'
-  else if (!result.valid || result.scores.some(v => v < 0)) task = '试试让冰淇淋得负分，再切到 Softmax。'
+  else if (!result.valid || result.scores.some(v => v < 0)) task = '试试让散步得负分，再切到 Softmax。'
   return `<div class="hint-icon">${icon(result.solved ? 'CircleCheck' : 'Lightbulb', 21)}</div>
     <div><strong>${result.solved ? '实验成功' : '试一试'}</strong>
     ${escape(result.solved ? result.feedback : task)}
@@ -117,7 +117,7 @@ export function mountExperiment(root, lesson, state, onUpdate) {
       }
     }
     const result = lesson.compute(state)
-    if (lesson.id === 1) updateFood(root, result)
+    if (lesson.id === 1) updatePick(root, result)
     else root.querySelector('.visual').innerHTML = charts(result)
     tip.innerHTML = mission(lesson, result)
     tip.classList.toggle('success', result.solved)
@@ -135,6 +135,6 @@ export function mountExperiment(root, lesson, state, onUpdate) {
     Object.assign(state, defaults(lesson))
     update()
   }
-  if (lesson.id === 1) root.querySelector('#draw').onclick = () => updateFood(root, lesson.compute(state), true)
+  if (lesson.id === 1) root.querySelector('#draw').onclick = () => updatePick(root, lesson.compute(state), true)
   update(false)
 }

@@ -1,9 +1,9 @@
 import { softmax } from './softmax.js'
 
-// 第 2–5 课共用一家小店，后续用一桩偷鱼案串起注意力和训练。
-const dishes = ['麻辣面', '桂花糕', '甜辣鸡']
+// 第 2–5 课从第一次约会讲到合照，第 6–13 课跟夜猫队复盘一局游戏。
+const activities = ['看电影', '散步', '逛展']
 const menu = [[4, 0], [0, 4], [3, 3]]
-const sentence = ['小猫', '偷吃', '鲜鱼']
+const sentence = ['阿焰', '标记', '风龙']
 const sum = xs => xs.reduce((total, x) => total + x, 0)
 const dot = (a, b) => sum(a.map((x, i) => x * b[i]))
 
@@ -17,7 +17,7 @@ function normalize(row, method) {
 }
 
 // 三个候选词的顺序在第 11、12 课保持不变。下标 0 是训练文本给出的答案。
-const candidates = ['鲜鱼', '面包', '牛奶']
+const candidates = ['风龙', '箭塔', '石怪']
 const loss = scores => -Math.log(softmax(scores)[0])
 
 function train(rate, adam) {
@@ -42,23 +42,23 @@ function train(rate, adam) {
 export default [
   {
     id: 2, name: '向量与矩阵',
-    title: '怎么让机器看懂一张菜单？',
-    intro: '小店把麻辣面编成 0 号，桂花糕编成 1 号。光看编号，后厨怎么知道要备多少调料？试着给每道菜配一张卡，记下辣酱和糖各要几勺。',
-    lab: '凑一份双人餐',
-    goal: '点两份餐，让后厨刚好用掉 4 勺辣酱和 4 勺糖。',
+    title: '两个编号，怎么变成约会行程？',
+    intro: '阿梨想看故事，也想有时间聊天。你们约好每站用两个数记录这两项体验。0 号看电影，1 号散步，2 号逛剧情展。点两站，看看整天的分数。',
+    lab: '给周末约会排两站',
+    goal: '选两个活动，让剧情和聊天的总分刚好各为 4。',
     controls: [
-      { key: 'first', label: '第一份', options: dishes, value: 0 },
-      { key: 'second', label: '第二份', options: dishes, value: 2 },
+      { key: 'first', label: '第一站', options: activities, value: 0 },
+      { key: 'second', label: '第二站', options: activities, value: 2 },
     ],
     compute({ first, second }) {
-      const [chili, sugar] = menu[first].map((x, i) => x + menu[second][i])
-      const solved = chili === 4 && sugar === 4
+      const [plot, chat] = menu[first].map((x, i) => x + menu[second][i])
+      const solved = plot === 4 && chat === 4
       return {
-        matrix: { rows: [...dishes, '两份合计'], cols: ['辣酱', '糖'], values: [...menu, [chili, sugar]] },
-        caption: `取第 ${first + 1}、${second + 1} 行相加 → [${chili}, ${sugar}]`,
-        feedback: solved ? '正好清空！你刚才按编号查了两行，再把同一列的数字相加。'
-          : chili > 4 ? `辣酱超了 ${chili - 4} 勺。看看表里哪道菜完全不用辣酱？`
-          : `糖超了 ${sugar - 4} 勺。换掉一份甜的，留意第一列也会跟着变。`,
+        matrix: { rows: [...activities, '两站合计'], cols: ['剧情', '聊天'], values: [...menu, [plot, chat]] },
+        caption: `按编号 ${first}、${second} 查表，两行相加 → [${plot}, ${chat}]`,
+        feedback: solved ? '安排好了！电影里看故事，散步时聊结局。每项总分都来自对应的那一列。'
+          : plot > 4 ? `剧情多了 ${plot - 4} 分。换成哪项活动，能留点时间聊聊天？`
+          : `聊天多了 ${chat - 4} 分。试着把其中一站换成剧情满分的活动。`,
         solved,
       }
     },
@@ -68,53 +68,53 @@ E = np.array([[4, 0], [0, 4], [3, 3]])
 order = E[[0, 1]]         # 编号从 0 开始
 print(order.sum(axis=0))  # 每一列分别求和`,
     quiz: {
-      question: '词表有 500 行，每行 8 个数。查出「我、爱、我」三个位置的向量，结果多大？',
-      choices: ['2 行 8 列', '3 行 8 列', '3 行 500 列'], answer: 1,
-      explain: ['两个「我」会查到相同的向量，但两个位置都要保留。', '每个位置取一行，行里仍有 8 个数。重复查同一行也没问题。', '500 是可选行数。每次查到的向量只有 8 个数。'],
+      question: '阿梨回了「好 好 好」。输入法的词表有 500 行，每行 8 个数。按三个位置查表，结果多大？',
+      choices: ['1 行 8 列', '3 行 8 列', '3 行 500 列'], answer: 1,
+      explain: ['三个「好」都查同一行。查表结果里三个位置都要保留。', '每个位置取一行，行里仍有 8 个数。重复查同一行也没问题。', '500 是可选行数。每次查到的向量只有 8 个数。'],
     },
   },
   {
     id: 3, name: '点积',
-    title: '怎样让甜辣鸡冲上推荐榜？',
-    intro: '麻辣面只放 4 勺辣酱，桂花糕只放 4 勺糖，甜辣鸡两样各放 3 勺。直接比总勺数，推荐榜就永远不变。给每种口味加个权重，负数表示讨厌。',
-    lab: '调整点单助手',
-    goal: '调两项偏好，让甜辣鸡单独拿第一，不能并列。',
+    title: '怎样让约会助手听懂「想边逛边聊」？',
+    intro: '电影散场，阿梨想去逛展。你们既想接着看故事，也想聊聊刚才的结局。助手沿用开场前的偏好，还在推荐电影。看看改哪一项会让榜首易主。',
+    lab: '让逛展排到第一',
+    goal: '调整你们的共同偏好，让逛展得分超过看电影和散步，不能并列。',
     controls: [
-      { key: 'spicy', label: '爱辣程度', min: -3, max: 3, step: 1, value: 2 },
-      { key: 'sweet', label: '爱甜程度', min: -3, max: 3, step: 1, value: -1 },
+      { key: 'spicy', label: '想看剧情', min: -3, max: 3, step: 1, value: 2 },
+      { key: 'sweet', label: '想聊天', min: -3, max: 3, step: 1, value: -1 },
     ],
     compute({ spicy, sweet }) {
       const scores = menu.map(row => dot(row, [spicy, sweet]))
-      const [noodles, cake, chicken] = scores
-      const solved = chicken > Math.max(noodles, cake)
+      const [movie, walk, exhibit] = scores
+      const solved = exhibit > Math.max(movie, walk)
       return {
-        bars: scores.map((value, i) => ({ label: dishes[i], value })),
-        caption: `甜辣鸡得分 = 3 × (${spicy}) + 3 × (${sweet}) = ${chicken}`,
-        feedback: solved ? '两项偏好都贡献了正分。面只有辣，糕只有甜，这回它俩都落后了。'
-          : spicy <= 0 || sweet <= 0 ? '甜辣鸡的辣酱和糖各有 3 勺。只要讨厌其中一种，这道菜就会被扣分。先把两项都调成正数。'
-          : '甜辣鸡还没甩开对手。试着拉高较低的那项，让两种口味都派上用场。',
+        bars: scores.map((value, i) => ({ label: activities[i], value })),
+        caption: `逛展得分 = 3 × (${spicy}) + 3 × (${sweet}) = ${exhibit}`,
+        feedback: solved ? '逛展的两项体验都在加分。电影不能出声聊，散步又没有现成的故事，这回逛展赢了。'
+          : spicy <= 0 || sweet <= 0 ? '逛展的剧情和聊天各有 3 分。偏好为负会扣分，偏好为零时不加分。先把两项都调成正数。'
+          : '单项满分的活动还在前面或并列。拉高较低的那项偏好，让逛展两边都拿到分。',
         solved,
       }
     },
-    takeaway: '每一项用量乘上你对它的偏好，把乘积加起来，就是两个向量的点积。让菜单的每一行和你做一次点积，一次矩阵乘法就能排好分数。后面给词和词打分也会用到它。',
+    takeaway: '把每一项体验分乘上你对它的偏好，把乘积加起来，就是两个向量的点积。让活动表的每一行和偏好向量做点积，一次矩阵乘法就能算出所有分数。后面给词和词打分也会用到它。',
     code: `import numpy as np
 menu = np.array([[4, 0], [0, 4], [3, 3]])
 taste = np.array([2, 2])
 print(menu @ taste)`,
     quiz: {
-      question: '现在给电影打分。你爱悬疑、怕惊吓，偏好为 [2, −1]。一部电影的两项强度是 [3, 4]，得几分？',
+      question: '下次约会要选片。你爱悬疑、怕惊吓，偏好为 [2, −1]。一部电影的两项强度是 [3, 4]，得几分？',
       choices: ['10 分', '8 分', '2 分'], answer: 2,
       explain: ['惊吓这一项的权重是负的，不能把 4 分也加进去。', '先让同一维度配对，最后只加两个乘积。', '悬疑贡献 6 分，惊吓扣 4 分，合计 2 分。'],
     },
   },
   {
     id: 4, name: '余弦相似度',
-    title: '复制粘贴也能刷到榜首？',
-    intro: '你想搜一篇兼谈口感和火候的食评，查询向量是 [1, 1]。短评两项各提两次，广告只写「口感好」。有人发现，把广告多贴几遍就能冲到前面。',
-    lab: '拦住刷屏广告',
-    goal: '先把广告重复到点积超过短评，再换一种算法让短评重回第一。',
+    title: '室友刷屏，怎么找回合照攻略？',
+    intro: '你在班群搜「看展 合照」，查询向量是 [1, 1]。攻略两个词各提两次，室友的消息却只会重复「看展」。看看哪种算法会把室友刷屏当成好消息。',
+    lab: '把约会攻略捞回来',
+    goal: '先重复「看展」，让刷屏消息的点积超过攻略。保持重复次数，换个算法让攻略回到第一。',
     controls: [
-      { key: 'copies', label: '广告重复', min: 1, max: 10, step: 1, value: 2, unit: '次' },
+      { key: 'copies', label: '重复看展', min: 1, max: 10, step: 1, value: 2, unit: '次' },
       { key: 'mode', label: '排名依据', options: ['点积', '余弦相似度'], value: 0 },
     ],
     compute({ copies, mode }) {
@@ -122,17 +122,17 @@ print(menu @ taste)`,
       const raw = reviews.map(r => dot(q, r))
       const bars = reviews.map((r, i) => {
         const value = mode ? raw[i] / (Math.hypot(...q) * Math.hypot(...r)) : raw[i]
-        return { label: ['短评', '广告'][i], value, text: value.toFixed(2) }
+        return { label: ['攻略', '刷屏'][i], value, text: value.toFixed(2) }
       })
       const solved = mode === 1 && raw[1] > raw[0]
       return {
         vectorLimit: 10,
         vectors: reviews.map(([x, y], i) => ({ label: bars[i].label, x, y })),
         bars,
-        caption: `横轴口感，纵轴火候 · 原始点积 ${raw[0]} 对 ${raw[1]}`,
-        feedback: solved ? '短评和查询同向，得到了满分 1。再多贴几遍广告，看看它的余弦分还涨不涨。'
-          : raw[1] <= raw[0] ? '短评的点积是 4。继续增加广告次数，直到广告的原始点积比 4 大。'
-          : '广告没提过火候，居然赢了！复制只把箭头拉长了，试试只比方向。',
+        caption: `横轴看展，纵轴合照 · 原始点积 ${raw[0]} 对 ${raw[1]}`,
+        feedback: solved ? '攻略和查询同向，得到了满分 1。让室友再刷几遍，看看余弦分还涨不涨。'
+          : raw[1] <= raw[0] ? '攻略的点积是 4。继续重复「看展」，让刷屏消息的原始点积超过 4。'
+          : '室友一次也没提合照，居然赢了！复制只把箭头拉长了，试试只比方向。',
         solved,
       }
     },
@@ -143,57 +143,57 @@ reviews = np.array([[2, 2], [7, 0]])
 lengths = np.linalg.norm(reviews, axis=1)
 print((reviews @ q) / (lengths * np.linalg.norm(q)))`,
     quiz: {
-      question: '把非零向量 v 乘以 −3，新向量和 v 的余弦相似度是多少？',
+      question: '阿梨的电影偏好是非零向量 v。室友的偏好处处相反，是 −3v。两人的余弦相似度是多少？',
       choices: ['−1', '1', '−3'], answer: 0,
       explain: ['长度变成三倍，箭头反向。两个向量正好相差 180°。', '乘正数才保留原方向。这里的负号把箭头翻转了。', '余弦只在 −1 到 1 之间，三倍的长度已经被约掉。'],
     },
   },
   {
     id: 5, name: 'Attention',
-    title: '只有冰茶和热茶，怎么倒出温茶？',
-    intro: '店里只剩 10°C 的冰茶和 90°C 的热茶。按喜好挑得分最高的那壶，端出去永远非冰即烫。能不能把分数变成两壶各倒多少的比例？',
-    lab: '调一杯温茶',
-    goal: '调出 68–70°C 的茶。两壶茶的比热相同，混合时忽略热量损失。',
+    title: '第一张合照，能不能再暖一点？',
+    intro: '「月光」滤镜暖度 10，「落日」暖度 90。阿梨说「像傍晚，但别像着火」。只选得分最高的滤镜会怎样？试试让两款各出一份力。',
+    lab: '调出傍晚的合照',
+    goal: '把合照暖度调到 68–70。成片暖度是两款滤镜暖度的加权平均。',
     controls: [
-      { key: 'mode', label: '倒茶方式', options: ['只选最高分', '按 Softmax 混合'], value: 0 },
-      { key: 'hot', label: '热茶得分', min: -3, max: 3, step: 0.1, value: 2 },
+      { key: 'mode', label: '调色方式', options: ['只选最高分', '按 Softmax 混合'], value: 0 },
+      { key: 'hot', label: '落日得分', min: -3, max: 3, step: 0.1, value: 2 },
     ],
     compute({ mode, hot }) {
       const scores = [0, hot]
       const weights = mode ? softmax(scores) : hot > 0 ? [0, 1] : [1, 0]
-      const temp = dot(weights, [10, 90])
-      const solved = temp >= 68 && temp <= 70
+      const warmth = dot(weights, [10, 90])
+      const solved = warmth >= 68 && warmth <= 70
       return {
-        bars: weights.map((value, i) => ({ label: ['冰茶', '热茶'][i], value, text: (value * 100).toFixed(1) + '%' })),
+        bars: weights.map((value, i) => ({ label: ['月光', '落日'][i], value, text: (value * 100).toFixed(1) + '%' })),
         max: 1,
-        caption: `冰茶固定 0 分 · 混合后 ${temp.toFixed(2)}°C`,
-        feedback: solved ? '热茶占了大约七成。刚才调整的是匹配分数，两壶茶本身的温度一直没变。'
-          : !mode ? '分数再怎么调，整杯总来自一壶。同分时先选冰茶。试试让两壶都参与。'
-          : temp < 68 ? '还有点凉。提高热茶的得分，它在杯子里的占比就会上升。'
-          : '热茶占比太高了。把热茶分数往冰茶的 0 分靠近一点。',
+        caption: `月光固定 0 分 · 成片暖度 ${warmth.toFixed(2)}`,
+        feedback: solved ? '落日占了大约七成。你调的是匹配分，两款滤镜各自的暖度始终没变。'
+          : !mode ? '只选一款，暖度只能是 10 或 90。同分时先选月光。试试混合两款滤镜。'
+          : warmth < 68 ? '色调还有点冷。提高落日的得分，它在合照里的占比就会上升。'
+          : '落日占比太高。把分数往月光的 0 分靠近一点。',
         solved,
       }
     },
-    takeaway: '这就是一次简单的注意力计算。用你的喜好 Q 和两壶的标签 K 算匹配分，Softmax 把分数变成权重，再按权重混合实际内容 V。这里的 V 是温度，在模型里它往往是一整排数字。',
+    takeaway: '这就是一次简单的注意力计算。用你的喜好 Q 和滤镜的标签 K 算匹配分，Softmax 把分数变成权重，再按权重混合实际内容 V。这里的 V 是暖度，在模型里它往往是一整排数字。',
     code: `import numpy as np
 q = np.array([0., 1.])
-K = np.eye(2)  # 冰、热两种标签
+K = np.eye(2)  # 冷、暖两种标签
 V = np.array([10., 90.])
 scores = K @ q
 e = np.exp(scores - scores.max())
 print((e / e.sum()) @ V)`,
     quiz: {
-      question: '两位评委的权重固定为 0.25 和 0.75。第一位把打分提高 8 分，最终加权分怎么变？',
-      choices: ['提高 8 分', '提高 2 分', '两位的权重重新分配'], answer: 1,
-      explain: ['第一位只占四分之一，他的加分也要按比例计入。', '第一位的内容变了，贡献增加 0.25 × 8 = 2 分。', '这里改动的是 V。只要匹配分数不变，权重就不变。'],
+      question: '合照里两款滤镜的权重固定为 0.25 和 0.75。第一款的暖度提高 8，成片暖度怎么变？',
+      choices: ['提高 8', '提高 2', '两款的权重重新分配'], answer: 1,
+      explain: ['第一款只占四分之一，暖度增量也要按比例计入。', '第一款的暖度变了，贡献增加 0.25 × 8 = 2。', '这里改动的是 V。只要匹配分数不变，权重就不变。'],
     },
   },
   {
     id: 6, name: 'Self-Attention',
-    title: '预测下一个词，怎么防止偷看答案？',
-    intro: '训练文本是「小猫 偷吃 鲜鱼」。让每个词向同一句话里的词借信息，算起来很方便。可轮到「偷吃」预测下一个词时，右边的「鲜鱼」已经把答案送上门了。',
-    lab: '给词装上挡板',
-    goal: '让「鲜鱼」能看到「小猫」，同时任何位置都看不到自己的后文。',
+    title: '看回放全猜中，上场怎么就不灵了？',
+    intro: '刚才的格子都同分。这次用词向量的点积除以维度的平方根，算出每格的匹配分。用两个滑块一次调好所有行，让小 T 在「阿焰 标记」之后靠自己猜目标。',
+    lab: '封住队聊里的未来消息',
+    goal: '让「风龙」能看到「阿焰」，同时任何位置都看不到自己的后文。',
     controls: [
       { key: 'past', label: '往前能看', min: 0, max: 2, step: 1, value: 1, unit: '格' },
       { key: 'future', label: '往后能看', min: 0, max: 2, step: 1, value: 2, unit: '格' },
@@ -208,9 +208,9 @@ print((e / e.sum()) @ V)`,
       const solved = values[2][0] !== null && values[1][2] === null
       return {
         matrix: { rows: sentence, cols: sentence, values },
-        caption: `行看列 · 「偷吃」分给「鲜鱼」的权重 ${((values[1][2] ?? 0) * 100).toFixed(1)}%`,
+        caption: `行看列 · 「标记」分给「风龙」的权重 ${((values[1][2] ?? 0) * 100).toFixed(1)}%`,
         feedback: solved ? '右上角刚好全被挡住！每个词能看自己和前文，最后一行能回看整句。'
-          : future ? '第二行第三列还露着。「偷吃」拿到了答案的一部分。把向后的视野收窄。'
+          : future ? '第二行第三列还露着。「标记」拿到了答案的一部分。把向后的视野收窄。'
           : '后文藏好了。看看左下角，最后一个词要向前跨几格才能读到第一个词？',
         solved,
       }
@@ -225,17 +225,17 @@ W = e / e.sum(axis=1, keepdims=True)
 print(W)      # 对照实验中的权重
 print(W @ X)`,
     quiz: {
-      question: '假设一行原有权重 [0.2, 0.3, 0.5]，要屏蔽最后一格。正确处理后这一行变成什么？',
+      question: '读到「标记」时，三格原有权重 [0.2, 0.3, 0.5]。屏蔽最后的「风龙」后，这一行变成什么？',
       choices: ['[0.2, 0.3, 0]', '[0.5, 0.5, 0]', '[0.4, 0.6, 0]'], answer: 2,
       explain: ['直接抹掉最后一格后总和只剩 0.5。还得把留下的权重重新归一化。', '前两格的相对分数没变，它们仍应保持 2 比 3。', '保留 2 比 3 的比例，又让权重和回到 1。'],
     },
   },
   {
     id: 7, name: '多头注意力',
-    title: '能把八成注意力同时给两边吗？',
-    intro: '这回允许读完整句。我们想让「偷吃」看清谁干的，也想看清吃了什么。如果只用一排权重，分给小猫八成，留给鲜鱼的最多只有两成。',
-    lab: '调查偷鱼案',
-    goal: '让一排权重对「小猫」超过 80%，另一排对「鲜鱼」也超过 80%。',
+    title: '谁标记了谁，小 T 能同时看清吗？',
+    intro: '锅盖要复盘信号「阿焰 标记 风龙」。刚才手动分过份额，这次让 Softmax 来分。要同时抓住发信号的队友和信号指向的目标，靠一排权重够吗？',
+    lab: '复盘抢龙信号',
+    goal: '让一排权重对「阿焰」超过 80%，另一排对「风龙」也超过 80%。',
     controls: [
       { key: 'split', label: '怎么打分', options: ['合在一头', '分成两头'], value: 0 },
       { key: 'strength', label: '匹配强度', min: 0, max: 5, step: 1, value: 1 },
@@ -248,7 +248,7 @@ print(W @ X)`,
         : [softmax(keys.map(k => dot(q, k) / Math.sqrt(q.length)))]
       const solved = split === 1 && values[0][0] > 0.8 && values[1][2] > 0.8
       return {
-        matrix: { rows: split ? ['谁干的', '吃什么'] : ['一起看'], cols: sentence, values },
+        matrix: { rows: split ? ['找队友', '找目标'] : ['一起看'], cols: sentence, values },
         caption: `总共 2 维 · 每头 ${2 / values.length} 维 · 每行权重和为 1`,
         feedback: solved ? '两边都超过八成！每个头都有自己的一整份权重预算，总维度仍然是 2。'
           : !split ? '就算把强度拉满，两个线索也只能平分这一排。试试拆成两排，各自分配权重。'
@@ -264,19 +264,19 @@ scores = q[:, None] * K.T  # 两个头，每头一维
 e = np.exp(scores - scores.max(axis=1, keepdims=True))
 print(e / e.sum(axis=1, keepdims=True))`,
     quiz: {
-      question: '把投影后的 96 维平均切给 8 个注意力头，每头多少维？把 8 个头的结果拼回去呢？',
+      question: '夜猫队的复盘助手把投影后的 96 维平分给 8 个注意力头。每头多少维？把 8 个头的结果拼回去呢？',
       choices: ['每头 12，拼回 96', '每头 96，拼回 768', '每头 12，拼回 12'], answer: 0,
       explain: ['96 ÷ 8 = 12，拼接后恢复总宽度。', '这样做相当于复制了 8 份原宽度。题目要求平均切开。', '每头 12 维没错。拼接时要把 8 个头的通道排在一起。'],
     },
   },
   {
     id: 8, name: 'LayerNorm',
-    title: '同一段信号，放大十倍后还认得出吗？',
-    intro: '一支麦克风录下四个读数，另一支把它们放大后又各加了 10。两排数字相差悬殊，起伏的形状却一样。只把各自的平均值减掉，够吗？',
-    lab: '校准两支麦克风',
-    goal: '把第二支的放大倍数调到至少 5，再让两行对应读数相差不到 0.01。',
+    title: '伤害分翻了几倍，发挥也变强了吗？',
+    intro: '对比四波团战。阿焰的伤害分是 1、2、3、4，锅盖的分数每波都放大同样的倍数，再加 10。能不能让他俩只比每一波发挥的起伏？',
+    lab: '还原两人的团战曲线',
+    goal: '把锅盖的放大倍数调到至少 5，再让两人每一波的处理结果相差不到 0.01。',
     controls: [
-      { key: 'gain', label: '第二支放大', min: 1, max: 10, step: 1, value: 2, unit: '倍' },
+      { key: 'gain', label: '锅盖得分放大', min: 1, max: 10, step: 1, value: 2, unit: '倍' },
       { key: 'method', label: '逐行处理', options: ['原样', '减均值', '减均值再除标准差'], value: 1 },
     ],
     compute({ gain, method }) {
@@ -285,10 +285,10 @@ print(e / e.sum(axis=1, keepdims=True))`,
       const gap = Math.max(...values[0].map((v, i) => Math.abs(v - values[1][i])))
       const solved = gain >= 5 && gap < 0.01
       return {
-        matrix: { rows: ['第一支', '第二支'], cols: ['一', '二', '三', '四'], values },
+        matrix: { rows: ['阿焰', '锅盖'], cols: ['一', '二', '三', '四'], values },
         caption: `最大差值${gap < 0.001 ? '小于 0.001' : ' ' + gap.toFixed(2)}`,
-        feedback: solved ? '两行对齐了。试着改变第二支的放大倍数，第一支的结果会受影响吗？'
-          : gain < 5 ? '先把第二支放大到 5 倍以上。两支麦克风的数字能相差多少？'
+        feedback: solved ? '两行对齐了。试着改变锅盖的放大倍数，阿焰的结果会受影响吗？'
+          : gain < 5 ? '先把锅盖的系数调到 5 倍或更高。两人的伤害分能差多少？'
           : method === 0 ? '第二行整体偏大，先各自减掉自己的均值，把中心移回零。'
           : '两行都以零为中心了，第二行摆幅仍然更大。还需要把波动幅度也校准。',
         solved,
@@ -302,20 +302,20 @@ mean = X.mean(axis=-1, keepdims=True)
 var = X.var(axis=-1, keepdims=True)
 print((X - mean) / np.sqrt(var + 1e-5))`,
     quiz: {
-      question: '忽略可学习的缩放和平移，给 LayerNorm 一行 [7, 7, 7]，分母里保留 ε > 0。会得到什么？',
+      question: '锅盖三波得分都是 7。忽略可学习的缩放和平移，给 LayerNorm 输入 [7, 7, 7]，保留 ε > 0。会得到什么？',
       choices: ['[1, 1, 1]', '除零报错', '[0, 0, 0]'], answer: 2,
       explain: ['除以标准差之前，每项都减去了 7。', '方差是零，但分母里还有 ε，开方后仍为正数。', '每个分子都是零，分母是正数，输出也就全为零。'],
     },
   },
   {
     id: 9, name: 'Transformer Block',
-    title: '改了六次稿，原文还剩多少？',
-    intro: '每位编辑只交一张修改单，写着「删去当前篇幅的 10%」。如果下位编辑拿到的只有这张单子，会怎样？我们用一个数代表篇幅，负号表示删减。',
-    lab: '把原稿传下去',
-    goal: '让稿子经过至少 3 个模块，每个模块修改两次，最后还保留 50 页以上。',
+    title: '龙坑里扛六箭，护盾还能剩多少？',
+    intro: '锅盖带着 100 点护盾守龙坑，每波挨两箭。每箭扣掉当前护盾的 10%。面板拿到的是每箭造成的变化量，要怎么把它换成剩余护盾？',
+    lab: '帮锅盖扛过三波',
+    goal: '扛住至少 3 波箭雨，最后还保留至少 50 点护盾。',
     controls: [
-      { key: 'blocks', label: '模块数量', min: 1, max: 6, step: 1, value: 1 },
-      { key: 'add', label: '交接方式', options: ['只传修改量', '原稿加上修改量'], value: 0 },
+      { key: 'blocks', label: '箭雨波数', min: 1, max: 6, step: 1, value: 1 },
+      { key: 'add', label: '护盾结算', options: ['只传变化量', '当前护盾加变化量'], value: 0 },
     ],
     compute({ blocks, add }) {
       const series = [100]
@@ -324,19 +324,19 @@ print((X - mean) / np.sqrt(var + 1e-5))`,
         const delta = -0.1 * x
         series.push(add ? x + delta : delta)
       }
-      const pages = series.at(-1)
-      const solved = blocks >= 3 && pages >= 50
+      const shield = series.at(-1)
+      const solved = blocks >= 3 && shield >= 50
       return {
         series,
-        caption: `100 页 → 修改 ${2 * blocks} 次 → ${pages < 0.01 ? '不足 0.01' : pages.toFixed(2)} 页`,
-        feedback: solved ? '改了六遍还剩一半多。每位编辑沿用上次的稿子，只补上自己的修改量。'
-          : !add ? '第一次交接就从 100 变成了 −10。那是删减量！要算剩下的篇幅，还差一个数。'
-          : blocks < 3 ? '这次每一步都剩下九成。继续增加模块数，看看能撑过几层。'
-          : '带上原稿也会逐渐变短。少用一个模块，找出能保留一半的边界。',
+        caption: `100 点 → 挨 ${2 * blocks} 箭 → 剩 ${shield < 0.01 ? '不足 0.01' : shield.toFixed(2)} 点`,
+        feedback: solved ? '扛过六箭还剩一半多！每次都从上次剩下的护盾出发，再加上这一箭的变化量。'
+          : !add ? '第一箭就从 100 变成了 −10。那是变化量！要算剩下的护盾，还差一个数。'
+          : blocks < 3 ? '每箭过后都剩下九成。增加箭雨波数，看看能撑过几波。'
+          : '护盾越来越薄了。调低一波，找出能保留一半护盾的边界。',
         solved,
       }
     },
-    takeaway: '把输入 x 直接加到子层给出的修改量 f(x) 上，得到 x + f(x)，这条直路就是残差连接。常见的 Pre-LN 模块会先后在注意力和前馈网络处各加一次。这里用固定删减比例代替它们，实际修改量由网络计算。',
+    takeaway: '把输入 x 直接加到子层给出的修改量 f(x) 上，得到 x + f(x)，这条直路就是残差连接。常见的 Pre-LN 模块会先后在注意力和前馈网络处各加一次。这里用固定扣盾比例代替它们，实际修改量由网络计算。',
     code: `def edit(x):
     return -0.1 * x
 
@@ -346,19 +346,19 @@ for _ in range(3):
     x = x + edit(x)  # 模拟前馈子层
 print(x)`,
     quiz: {
-      question: '一层写成 y = x + f(x)。输入 [2, 5]，如果这次 f(x) 输出全零，y 是多少？',
+      question: '两名队友的护盾为 x = [2, 5]。按 y = x + f(x) 更新，若这波变化量 f(x) 全为零，y 是多少？',
       choices: ['[0, 0]', '[2, 5]', '[4, 10]'], answer: 1,
       explain: ['只看修改量会漏掉输入直通的那条路。', '没有改动时，原输入完整地传给下一层。', '要翻倍，修改量得恰好等于输入。这里修改量为零。'],
     },
   },
   {
     id: 10, name: 'MLP / FFN',
-    title: '两条相反的信号，怎么才不抵消？',
-    intro: '后厨想知道烤箱偏离目标温度多少，偏冷偏热都得报警。把温差 x 展开成 x 和 −x 两路，再相加，结果永远是零。能在中间加一道开关吗？',
-    lab: '修好温差报警器',
-    goal: '把烤箱调到偏冷 5°C，让报警器给出正的 5°C 偏差。',
+    title: '箭射偏了，回放怎么还说正中？',
+    intro: '阿焰想复盘射偏了多少格。向右为正，向左为负。把落点与目标的横坐标差 x 展开成 x 和 −x 两路，怎么才能让它们不互相抵消？',
+    lab: '修好射箭回放',
+    goal: '让箭落在目标左侧 5 格，回放要显示偏差大小为 5 格。',
     controls: [
-      { key: 'x', label: '实际温差', min: -8, max: 8, step: 1, value: 3, unit: '°C' },
+      { key: 'x', label: '落点偏移', min: -8, max: 8, step: 1, value: 3, unit: '格' },
       { key: 'activate', label: '中间开关', options: ['直接通过', '负值归零'], value: 0 },
     ],
     compute({ x, activate }) {
@@ -366,12 +366,12 @@ print(x)`,
       const output = a + b
       const solved = x === -5 && output === 5
       return {
-        bars: [{ label: '热端', value: a }, { label: '冷端', value: b }, { label: '报警值', value: output }],
+        bars: [{ label: '偏右', value: a }, { label: '偏左', value: b }, { label: '偏差', value: output }],
         max: 8,
         caption: `输入 ${x} → 展开为 [${x}, ${-x}] → 开关后相加得 ${output}`,
-        feedback: solved ? '冷端保留了 5，热端被置零。再把温差改成 +5，哪一路会亮起来？'
-          : x !== -5 ? '温差用实际温度减去目标温度。偏冷 5°C 对应哪个带符号的数？'
-          : '冷端已经有 5 了，可热端的 −5 恰好把它抵消。想办法让负的那一路停下来。',
+        feedback: solved ? '偏左这路保留了 5，偏右这路被置零。再把偏移改成 +5，哪一路会亮起来？'
+          : x !== -5 ? '向右为正。落点在目标左侧 5 格，对应哪个带符号的数？'
+          : '偏左这路已经有 5 了，可偏右这路的 −5 恰好把它抵消。想办法让负的那一路停下来。',
         solved,
       }
     },
@@ -383,19 +383,19 @@ W2 = np.array([[1], [1]])
 hidden = np.maximum(x @ W1, 0)
 print(hidden @ W2)`,
     quiz: {
-      question: '把隐藏层扩到 1000 维，只做两次矩阵乘法，中间没有激活函数。能学出对所有实数都成立的绝对值吗？',
+      question: '把射箭回放的隐藏层扩到 1000 维，只做两次矩阵乘法，中间没有激活函数。能对任意左右偏移算出绝对值吗？',
       choices: ['能，维度足够高', '能，训练时间够长就行', '不能，需要非线性'], answer: 2,
       explain: ['矩阵再宽，两次连乘仍可以合成一个矩阵。', '训练会改变矩阵里的数，却不会改变线性映射的性质。', '线性映射在输入变号时输出也变号，绝对值却要求两次都输出正数或零。'],
     },
   },
   {
     id: 11, name: '交叉熵',
-    title: '同样答对了，为什么还要扣分？',
-    intro: '「小猫偷吃了___」，原文写的是鲜鱼。两个模型都把鲜鱼排第一，一个只给它五成把握，另一个给了九成。只数答对几题，分得出谁更有把握吗？',
-    lab: '给填空题打分',
-    goal: '只改鲜鱼的原始分数，让这次预测的交叉熵小于 0.1。',
+    title: '都猜中风龙，为什么还扣分？',
+    intro: '「阿焰 标记 ___」，回放里写的是风龙。小 T 把风龙排到了箭塔和石怪前面。锅盖说第一就够了，你想让它再多几分把握。',
+    lab: '给队聊助手打分',
+    goal: '只改风龙的原始分数，让这次预测的交叉熵小于 0.1。',
     controls: [
-      { key: 'fish', label: '鲜鱼得分', min: -3, max: 6, step: 0.1, value: 2 },
+      { key: 'fish', label: '风龙得分', min: -3, max: 6, step: 0.1, value: 2 },
     ],
     compute({ fish }) {
       const scores = [fish, 1, 0.1]
@@ -406,9 +406,9 @@ print(hidden @ W2)`,
         bars: p.map((value, i) => ({ label: candidates[i], value, text: (value * 100).toFixed(1) + '%' })),
         max: 1,
         caption: `交叉熵 = −ln(${p[0].toFixed(4)}) ≈ ${penalty.toFixed(4)}`,
-        feedback: solved ? '鲜鱼的概率已经超过九成。反过来把它的得分拉到最低，看看一次自信的错误有多贵。'
-          : fish <= 1 ? '鲜鱼没能单独排第一。它分到的概率越小，扣分就越多。试着往右拉。'
-          : '已经猜对了，可训练还没结束。让鲜鱼的概率达到 90.5%，看看扣分还会降多少。',
+        feedback: solved ? '风龙的概率已经超过九成。反过来把它的得分拉到最低，看看一次自信的错误有多贵。'
+          : fish <= 1 ? '风龙没能单独排第一。它分到的概率越小，扣分就越多。试着往右拉。'
+          : '已经猜对了，可训练还没结束。让风龙的概率达到 90.5%，看看扣分还会降多少。',
         solved,
       }
     },
@@ -419,17 +419,17 @@ z = scores - scores.max()
 loss = np.log(np.exp(z).sum()) - z[0]
 print(loss)`,
     quiz: {
-      question: '目标词在两次预测里都分到 60% 的概率，剩下的 40% 分给了不同的词。只看这一步的单目标交叉熵，哪次更低？',
+      question: '两版助手都给风龙 60% 的概率，剩下的 40% 在箭塔、石怪之间分法不同。实际标记的是风龙，哪版交叉熵更低？',
       choices: ['两次一样', '其他词分得更平均的那次', '其他词更集中的那次'], answer: 0,
       explain: ['两次都等于 −ln(0.6)。目标词得到的概率相同，损失也相同。', '这里的标准答案只有一个词，其他词的均匀程度不直接计入损失。', '只要目标词的概率没变，剩余概率集中给谁都不影响这一次扣分。'],
     },
   },
   {
     id: 12, name: '反向传播',
-    title: '鲜鱼少拿的分，该往哪边补？',
-    intro: '上一题的损失告诉我们错了多少。想知道每个分数该增还是减，可以把它往两边各挪一点，量出损失的斜率。拿这把尺子，检查手推公式有没有写反。',
-    lab: '给梯度验个算',
-    goal: '选择正确的公式和试探步长，让三个词的斜率最大误差小于 0.000001。',
+    title: '训练一晚，怎么连风龙都猜错了？',
+    intro: '固定同一条标记记录。试着把风龙、箭塔、石怪的分数分别向两边挪一点，用实测的损失变化，检查锅盖到底有没有把公式写反。',
+    lab: '给夜猫队查错',
+    goal: '选择正确的公式和试探步长，让三个候选目标的斜率最大误差小于 0.000001。',
     controls: [
       { key: 'rule', label: '手推公式', options: ['目标 − 概率', '概率 − 目标'], value: 0 },
       { key: 'step', label: '试探步长', options: ['1', '0.1', '0.0001'], value: 0 },
@@ -449,8 +449,8 @@ print(loss)`,
       return {
         matrix: { cols: candidates, rows: ['手推', '实测'], values: [analytic, numeric] },
         caption: `目标 [1, 0, 0] · 最大误差${solved ? '小于 0.000001' : ' ' + error.toFixed(6)}`,
-        feedback: solved ? '方向和大小都对上了。鲜鱼这格的梯度为负，沿反方向走就会提高它的得分。'
-          : !rule ? '实测中，鲜鱼得分增加会让损失下降，所以第一格斜率该是负的。再看看减法的顺序。'
+        feedback: solved ? '方向和大小都对上了。风龙这格的梯度为负，沿反方向走就会提高它的得分。'
+          : !rule ? '实测中，风龙得分增加会让损失下降，所以第一格斜率该是负的。再看看减法的顺序。'
           : '符号对了，末位仍有误差。步子迈得太大，量到的是一段路的平均坡度。再靠近一点。',
         solved,
       }
@@ -463,17 +463,17 @@ p = e / e.sum()
 gradient = p - np.array([1, 0, 0])
 print(gradient)`,
     quiz: {
-      question: '模型预测 [0.2, 0.7, 0.1]，标准答案是第二个词。交叉熵对第二个原始分数的梯度是多少？',
+      question: '助手给 [风龙, 箭塔, 石怪] 的概率是 [0.2, 0.7, 0.1]，队友实际标记了箭塔。交叉熵对箭塔原始分数的梯度是多少？',
       choices: ['0.7', '0.3', '−0.3'], answer: 2,
-      explain: ['第二个词是真词，要从预测概率中减去 1。', '大小对了，方向反了。提高真词的得分会降低损失。', '0.7 − 1 = −0.3。更新时减去这个负数，就会把真词的得分推高。'],
+      explain: ['箭塔是实际目标，要从预测概率中减去 1。', '大小对了，方向反了。提高箭塔的得分会降低损失。', '0.7 − 1 = −0.3。更新时减去这个负数，就会把箭塔的得分推高。'],
     },
   },
   {
     id: 13, name: 'SGD 与 Adam',
-    title: '知道下坡方向，怎么还越走越高？',
-    intro: '给模型一个任务，把参数 w 从 5 调到 3。离目标越远，损失就越大。两名选手 SGD 和 Adam 都知道下坡方向，却不一定适合同样的步幅。',
-    lab: '八步下山赛',
-    goal: '找到一个共用的学习率，让两位选手走完 8 步后的损失都小于 0.03。',
+    title: '准星来回跳，怎么抢到风龙？',
+    intro: '抢龙训练场里，准星从 5 出发，风龙在 3。两套瞄准程序用同一个学习率调整位置。切换观察 SGD 和 Adam，看看谁先靠近风龙，谁又冲过头。',
+    lab: '八步瞄准风龙',
+    goal: '找到一个共用的学习率，让两套程序各调整 8 次后的损失都小于 0.03。',
     controls: [
       { key: 'rate', label: '学习率', min: 0.05, max: 1.2, step: 0.05, value: 1 },
       { key: 'track', label: '查看损失曲线', options: ['SGD', 'Adam'], value: 0 },
@@ -485,21 +485,21 @@ print(gradient)`,
       return {
         series: paths[track],
         caption: `第 8 步损失 · SGD ${sgd.toFixed(4)} · Adam ${adam.toFixed(4)}`,
-        feedback: solved ? '两位都进了目标区！切换曲线看看，同样的学习率，它们走过的路却不同。'
-          : rate >= 1 ? 'SGD 一步跨过谷底，距离没有缩短。把步幅调小些，看看损失能否落下来。'
-          : rate < 0.25 ? '步子有点小。Adam 的前八步还没走到谷底附近，稍微调高学习率。'
+        feedback: solved ? '两个准星都盯住风龙了！切换曲线看看，同样的学习率，它们走过的路却不同。'
+          : rate >= 1 ? 'SGD 一步跨过风龙，距离没有缩短。把步幅调小些，看看损失能否落下来。'
+          : rate < 0.25 ? '步子有点小。Adam 前八步还没瞄准风龙，稍微调高学习率。'
           : 'Adam 带着前几步的惯性冲过了头。往 0.3 附近试，两条曲线都要留意。',
         solved,
       }
     },
-    takeaway: '这里的损失是 (w − 3)²，梯度是 2(w − 3)。SGD 每步减去学习率乘梯度，Adam 还会累计梯度及其平方的滑动平均，校正初始偏差后调整步幅。这个小山谷里合适的学习率，换个任务就要重新试。',
+    takeaway: '这里的损失是 (w − 3)²，梯度是 2(w − 3)。SGD 每步减去学习率乘梯度，Adam 还会累计梯度及其平方的滑动平均，校正初始偏差后调整步幅。这次抢龙训练里合适的学习率，换个任务就要重新试。',
     code: `w, lr = 5., 0.25
 for _ in range(8):
     gradient = 2 * (w - 3)
     w -= lr * gradient  # SGD
 print((w - 3) ** 2)`,
     quiz: {
-      question: '换成损失 (w − 7)²，从 w = 5 出发。SGD 的学习率是 0.5，一步后 w 在哪里？',
+      question: '风龙飞到 7，损失变成 (w − 7)²，准星从 w = 5 出发。SGD 的学习率是 0.5，一步后准星在哪里？',
       choices: ['7', '3', '6'], answer: 0,
       explain: ['梯度是 2 × (5 − 7) = −4，更新后 w = 5 − 0.5 × (−4) = 7。', '下降要减去梯度乘学习率。这里梯度为负，参数应增加。', '求平方的导数时记得乘 2，梯度是 −4，实际前进 2 个单位。'],
     },

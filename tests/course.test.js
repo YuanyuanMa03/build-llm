@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { readdirSync, readFileSync, statSync } from 'node:fs'
 import test from 'node:test'
 import { charts } from '../web/charts.js'
 import { course, defaults, finished, groups, lessonHref, number } from '../web/course.js'
-import { foods, sample, softmax } from '../web/lessons/softmax.js'
+import { candidates, sample, softmax } from '../web/lessons/softmax.js'
 import { renderMarkdown } from '../web/markdown.js'
 import { restoreState } from '../web/storage.js'
 
@@ -19,12 +19,13 @@ test('课程编号、分组、路由与实验和小测的完成条件保持一�
   assert.equal(lessonHref(33), '#/lesson/33')
   assert.equal(finished({ lab: true }), false)
   assert.equal(finished({ quiz: true }), false)
-  assert.equal(finished({ lab: true, quiz: true }), true)
+  assert.equal(finished({ lab: true, quiz: true }), false)
+  assert.equal(finished({ predict:true, calculate:true, lab:true, program:true, quiz:true }), true)
 })
 
 test('README 的在线入口和逐课实验链接与 Pages 路由一致', () => {
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8')
-  const base = 'https://yuanyuanma03.github.io/handrolled-llm/'
+  const base = 'https://yuanyuanma03.github.io/build-llm/'
   assert.ok(readme.includes(`[在线体验互动课堂](${base})`))
   assert.ok(readme.includes(`[学习地图](${base}#/map)`))
   const links = [...readme.matchAll(/\[动手实验\]\(([^)]+)\)/g)].map(m => m[1])
@@ -90,9 +91,9 @@ function verifyChart(result) {
   assert.doesNotMatch(charts(result), /NaN|Infinity|undefined/)
 }
 
-function verifyFood({ probabilities, scores, valid }, mode) {
-  assert.equal(scores.length, foods.length)
-  assert.equal(probabilities.length, foods.length)
+function verifyCandidates({ probabilities, scores, valid }, mode) {
+  assert.equal(scores.length, candidates.length)
+  assert.equal(probabilities.length, candidates.length)
   scores.forEach(finite)
   if (!mode && scores.reduce((a, b) => a + b) === 0) {
     assert.ok(probabilities.every(x => x === null))
@@ -133,7 +134,7 @@ for (const lesson of course) {
       const result = compute(state)
       assert.equal(typeof result.solved, 'boolean')
       text(result.feedback)
-      if (lesson.id === 1) verifyFood(result, state.mode)
+      if (lesson.id === 1) verifyCandidates(result, state.mode)
       else verifyChart(result)
       if (result.solved) reachable = true
     }
@@ -190,5 +191,21 @@ test('讲义、Notebook 与课号一一对应，公式能渲染，站内链接�
     })
     const hrefs = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map(([, href]) => href)
     assert.deepEqual(hrefs.filter(href => !href.startsWith('https://')), local, file)
+  }
+})
+
+test('课程首页和实践指南的相对链接能打开，README 覆盖入门和三个项目', () => {
+  for (const file of ['README.md', 'docs/学习与环境准备.md', 'docs/项目实践.md', 'web/lessons/README.md']) {
+    const url = new URL('../' + file, import.meta.url)
+    const source = readFileSync(url, 'utf8')
+    assert.doesNotMatch(source, /handrolled-llm/)
+    for (const [,href] of source.matchAll(/\]\(([^()\s]+)\)/g)) {
+      if (!href.startsWith('https:')) assert.ok(statSync(new URL(href,url)), file + ' ' + href)
+    }
+    if (file === 'README.md') {
+      for (const page of ['#/start','#/project/1','#/project/2','#/project/3','build-llm-offline.zip']) {
+        assert.ok(source.includes('https://yuanyuanma03.github.io/build-llm/' + page + ')'))
+      }
+    }
   }
 })

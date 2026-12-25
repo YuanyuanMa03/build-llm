@@ -25,11 +25,11 @@
   background-size:17px 17px;
 }
 .canvas { border-top:1px solid var(--line); border-bottom:1px solid var(--line); container-type:inline-size }
-.kitchen {
+.predictor {
   display:grid; align-items:center; grid-template-columns:21% 9% 1fr;
   gap:1%; padding:32px 4.2% 35px 3.5%; min-height:316px;
 }
-.chef { display:grid; justify-items:center; align-content:center; gap:4px }
+.sampler { display:grid; justify-items:center; align-content:center; gap:4px }
 .bubble {
   position:relative; background:var(--paper); border:1.8px solid var(--ink);
   padding:9px 13px; border-radius:16px; box-shadow:0 3px 0 var(--ink);
@@ -48,8 +48,8 @@
 @keyframes float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-4px) } }
 #draw { margin-top:5px; min-height:38px; padding:0 16px; font-size:14px; border-radius:10px }
 .branches { width:100%; height:200px; color:#afabda; transform:translateY(12px) }
-.food-table { min-width:0 }
-.food, .columns {
+.candidate-table { min-width:0 }
+.candidate, .columns {
   display:grid; grid-template-columns:23% 36% 1fr; column-gap:4.5%; align-items:center;
 }
 .columns {
@@ -57,12 +57,12 @@
 }
 .columns span:first-child { padding-left:7px }
 .columns small { font-size:13px; font-weight:400; margin-left:3px }
-.food { min-height:77px; transition:transform .2s }
-.food-label, .food-control, .chance { display:flex; align-items:center; min-width:0; gap:12px }
-.food-label { font-size:clamp(14px,1.74cqw,17px); font-weight:630; gap:9px; white-space:nowrap }
-.food-label img { width:clamp(36px,5.3cqw,49px); filter:drop-shadow(0 2px 0 #40334114); transition:transform .25s }
-.food.picked img { transform:rotate(-8deg) scale(1.23) }
-.food.picked .food-label { text-decoration:underline 4px var(--color); text-underline-offset:5px }
+.candidate { min-height:77px; transition:transform .2s }
+.candidate-label, .candidate-control, .chance { display:flex; align-items:center; min-width:0; gap:12px }
+.candidate-label { font-size:clamp(14px,1.74cqw,17px); font-weight:630; gap:9px; white-space:nowrap }
+.candidate-label img { width:clamp(36px,5.3cqw,49px); filter:drop-shadow(0 2px 0 #40334114); transition:transform .25s }
+.candidate.picked img { transform:rotate(-8deg) scale(1.23) }
+.candidate.picked .candidate-label { text-decoration:underline 4px var(--color); text-underline-offset:5px }
 output {
   display:inline-grid; place-items:center; min-width:40px; height:33px;
   padding:0 7px; background:var(--paper); box-shadow:0 1px 2px #2727500c;
@@ -131,36 +131,36 @@ input[type=range]::-moz-range-thumb {
 .legend { gap:10px; font-size:13px; margin-top:5px }
 .legend span::before { content:''; width:9px; height:9px; display:inline-block; border-radius:50%; margin-right:5px; background:var(--color) }
 @container (max-width:770px) {
-  .kitchen { grid-template-columns:23% 6% 1fr; padding:27px 3%; min-height:280px }
-  .chef { min-width:0 }
+  .predictor { grid-template-columns:23% 6% 1fr; padding:27px 3%; min-height:280px }
+  .sampler { min-width:0 }
   .robot { max-width:147px }
-  .food, .columns { column-gap:3%; grid-template-columns:23% 36% 1fr }
-  .food-control, .chance, .food-label { gap:7px }
+  .candidate, .columns { column-gap:3%; grid-template-columns:23% 36% 1fr }
+  .candidate-control, .chance, .candidate-label { gap:7px }
   output { min-width:34px }
   .simulation { gap:4%; padding:24px 3% }
   .bars { gap:12px }
   .matrix td, .matrix th { padding:8px 6px; min-width:26px; font-size:12px }
 }
 @container (max-width:635px) {
-  .kitchen { display:block; padding:16px 4% 12px; min-height:0 }
-  .chef { display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin:0 0 10px }
-  .chef .robot { width:21%; max-width:101px; order:-1; margin:0 }
+  .predictor { display:block; padding:16px 4% 12px; min-height:0 }
+  .sampler { display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin:0 0 10px }
+  .sampler .robot { width:21%; max-width:101px; order:-1; margin:0 }
   .bubble { font-size:14px; padding:7px 9px; border-radius:12px; box-shadow:0 2px 0 var(--ink) }
   .bubble::before { left:-6px; top:35%; width:8px; height:8px; transform:rotate(135deg); box-shadow:none }
   #draw { margin:0 0 0 auto; padding:0 10px; font-size:13px; min-height:34px; gap:5px }
   .branches { display:none }
-  .food { min-height:56px }
-  .food, .columns { grid-template-columns:25% 36% 1fr; column-gap:3% }
+  .candidate { min-height:56px }
+  .candidate, .columns { grid-template-columns:25% 36% 1fr; column-gap:3% }
   .columns { font-size:12px }
   .columns small { display:none }
   .columns span:last-child { text-align:right }
-  .food-label { font-size:14px; gap:3px }
-  .food-label img { width:32px }
+  .candidate-label { font-size:14px; gap:3px }
+  .candidate-label img { width:32px }
   .chance { gap:4px }
   .chance b { font-size:14px }
   .track { height:11px }
-  .food-control { gap:5px }
-  .food-control output { min-width:26px; padding:0 4px; font-size:13px; height:28px }
+  .candidate-control { gap:5px }
+  .candidate-control output { min-width:26px; padding:0 4px; font-size:13px; height:28px }
   .simulation { grid-template-columns:100%; gap:22px; padding:22px 4% 16px }
   .controls { padding:16px; gap:14px }
   .knob { gap:7px }
@@ -168,11 +168,11 @@ input[type=range]::-moz-range-thumb {
   .matrix table { border-spacing:3px }
 }
 @container (max-width:370px) {
-  .food-label img { width:25px }
-  .food-label, .chance b { font-size:12px }
-  .food, .columns { grid-template-columns:24% 39% 1fr; column-gap:2.5% }
-  .chef { gap:5px }
-  .chef .robot { width:18% }
+  .candidate-label img { width:25px }
+  .candidate-label, .chance b { font-size:12px }
+  .candidate, .columns { grid-template-columns:24% 39% 1fr; column-gap:2.5% }
+  .sampler { gap:5px }
+  .sampler .robot { width:18% }
   .bubble { padding:6px; font-size:12px }
   #draw { font-size:12px; padding:0 7px }
   .bars { gap:10px }
