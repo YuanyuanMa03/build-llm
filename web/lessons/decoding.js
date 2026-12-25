@@ -248,7 +248,7 @@ for scores in [[4, 2, 1, 0], [1, 0.9, 0.8, 0.7]]:
       }
       return {
         tokens: [
-          '阿梨，我',
+          '阿梨我',
           { text: line.slice(0, visible), active: true },
           ...(visible < line.length ? ['…'] : [])
         ],
@@ -261,7 +261,7 @@ for scores in [[4, 2, 1, 0], [1, 0.9, 0.8, 0.7]]:
         feedback: !cache ? `每轮重算，前 ${n} 轮一共要 ${cost} 张。旧字看不到未来，算过的 K、V 还会变吗？`
           : cost > budget ? `留言写完啦，再接着写会超支 ${cost - budget} 张。把轮数调到刚好够写完。`
             : cost < budget ? `还有 ${budget - cost} 张券。首轮已经预测了一个新字，接下来每张券还能多预测一个。`
-              : `赶上了！「阿梨，我想和你再看一场呀」。首轮花 3 张，之后 7 轮各花 1 张，比重算省 ${fresh - cached} 张。`,
+              : `赶上了！「阿梨我想和你再看一场呀」。首轮花 3 张，之后 7 轮各花 1 张，比重算省 ${fresh - cached} 张。`,
         solved: cache === 1 && cost === budget
       }
     },
@@ -394,7 +394,7 @@ for i, member in enumerate(["主唱", "鼓手"]):
     p = softmax(2 * h[[0, 1, 3]])
     print(member + "点亮" + choices[p.argmax()], p.round(4))`,
     quiz: {
-      question: '小 T 读完「主唱、点、亮、紫灯」后要续写舞台提示。完整模型给出 4 行分数，应当从哪一行采样？',
+      question: '现在换用输入输出共用词表的完整模型。读完「主唱｜点｜亮｜紫灯」四个词，得到 4 行分数。要再接一个词，应从哪行采样？',
       choices: ['「主唱」所在的第一行', '「紫灯」所在的最后一行', '先把四行取平均'],
       answer: 1,
       explain: [

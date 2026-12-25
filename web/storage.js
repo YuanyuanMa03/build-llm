@@ -6,6 +6,8 @@ const prefix = 'handrolled-llm:v1:'
 const key = (field, id) => prefix + (id ? id + ':' : '') + field
 const fields = ['note', 'lab', 'quiz', 'star', 'state', 'stage', 'predict', 'calculate', 'program', 'draft']
 const workField = id => 'work:' + id
+// 独立于可编辑的内存记录，记住本页最后读到或成功写入的版本。
+const modelVersions = new WeakMap()
 
 export const noteId = storageKey => course.find(l => key('note', l.id) === storageKey)?.id
 
@@ -76,20 +78,30 @@ export function readStore(storage) {
     }
   }
   const projects = [0,1,2].map(codeRecord)
-  return {records, work:{primer:codeRecord('primer'),projects}, last: course.some(l => l.id === last) ? last : 1, theme: read('theme') === 'dark' ? 'dark' : 'light'}
+  const models = Array.from({length:9},(_,i) => {
+    const record = codeRecord('model-' + i)
+    modelVersions.set(record,JSON.stringify(record))
+    return record
+  })
+  return {records, work:{primer:codeRecord('primer'),projects,models}, last: course.some(l => l.id === last) ? last : 1, theme: read('theme') === 'dark' ? 'dark' : 'light'}
 }
 
 export function writeField(storage, store, field, id) {
   if (field === 'work') {
-    const record = id === 'primer' ? store.work.primer : store.work.projects[id]
+    const record = id === 'primer' ? store.work.primer
+      : /^model-[0-8]$/.test(id) ? store.work.models[Number(id.at(-1))] : store.work.projects[id]
     if (!record) return false
     const storageKey = key(workField(id))
     // 另一页已修改此项目时，旧测试结果不能把整份草稿写回去。
-    if (record.passed) {
+    if (modelVersions.has(record)) {
+      const latest = decode(storage.getItem(storageKey)) ?? {dependencies:'',passed:false}
+      if (JSON.stringify(latest) !== modelVersions.get(record)) return false
+    } else if (record.passed) {
       const latest = decode(storage.getItem(storageKey))
       if (latest && latest.draft !== record.draft) return false
     }
     storage.setItem(storageKey, JSON.stringify(record))
+    if (modelVersions.has(record)) modelVersions.set(record,JSON.stringify(record))
     return true
   }
   const record = id ? store.records[id] : store

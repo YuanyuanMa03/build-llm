@@ -1,5 +1,5 @@
 import {escape, icon} from '../ui.js'
-import {matches, explainError} from './evaluate.js'
+import {assemble, matches, explainError} from './evaluate.js'
 import license from './MicroPython-LICENSE.txt?raw'
 
 export function download(name, source) {
@@ -15,33 +15,36 @@ const format = v => Array.isArray(v) ? '[' + v.map(format).join(', ') + ']'
   : v === null ? 'None' : JSON.stringify(v)
 const display = v => escape(format(v)?.slice(0,450) ?? '没有返回值')
 
-export function editor(root, task, {draft, passed, onChange, onPass, filename, primer = false, helpers = ''}) {
+export function editor(root, task, {draft, passed, onChange, onPass, filename, primer = false, helpers = '', onFail}) {
   const {fn,goal,starter,solution,cases,hint} = task
   const first = cases[0]
-  const program = source => source + (helpers ? '\n\n' + helpers : '')
+  const program = source => assemble(source,fn,helpers)
+  const offset = program('').split('\n').length - 1
+  const feedback = error => explainError(error,offset)
   root.innerHTML = `<div class="coding">
     <div class="brief">
       <h2>${icon('CodeXml',24)} ${primer ? '改一行，跑一次' : '实现 ' + escape(fn)}</h2>
       <p>${escape(goal)}</p>
       <div class="io"><small>调用示例</small><code>${escape(fn)}(${first.args.map(display).join(', ')})</code>
         <small>应该返回</small><code>${display(first.expected)}</code></div>
-      ${task.guide ? `<details><summary>逐行读懂起始代码</summary>${task.guide.map(text => `<p>${escape(text)}</p>`).join('')}</details>` : ''}
+      ${task.guide ? `<details><summary>${solution ? '逐行读懂起始代码' : '把任务拆成几步'}</summary>${task.guide.map(text => `<p>${escape(text)}</p>`).join('')}</details>` : ''}
       <details><summary>${icon('Lightbulb',17)} 给我一点提示</summary><p>${escape(hint)}</p></details>
-      <details class="solution" ${passed ? '' : 'hidden'}><summary>对照参考实现</summary>
+      ${solution ? `<details class="solution" ${passed ? '' : 'hidden'}><summary>对照参考实现</summary>
         <p>想想你的代码和它在哪一步不同，再关上这里自己写一遍。</p>
         <pre>${escape(solution)}</pre>
-      </details>
+      </details>` : ''}
       <details><summary>第一次用 Python？</summary><p>def 用来定义函数，括号里写输入的名字。缩进表示哪些行属于同一段。# 后面是注释，return 会把结果交回调用者。可在函数里加 print 打印中间量。</p>
         <a href="#/start">打开入门课 ${icon('ArrowRight',14)}</a></details>
     </div>
     <div class="machine">
       <div class="filebar"><b>${escape(filename)}</b>
+        ${solution && !primer ? '<button class="text-button blank">只留函数头</button>' : ''}
         <button class="text-button restore">${icon('RotateCcw',14)} 重置</button>
         <button class="text-button export">${icon('Download',14)} 下载</button>
       </div>
       <div class="editing"><pre aria-hidden="true"></pre>
         <textarea autocorrect="off" autocapitalize="off" spellcheck="false" wrap="off" maxlength="16000"
-          aria-label="Python 代码" rows="${Math.min(20,Math.max(7,starter.split('\n').length+2))}"></textarea></div>
+          aria-label="Python 代码" rows="${Math.min(25,Math.max(task.rows || 7,starter.split('\n').length+2))}"></textarea></div>
       <div class="runbar"><small>MicroPython · 已导入 math</small>
         <button class="primary run">${icon('Play',16)} 运行测试</button></div>
       <div class="report" role="status"></div>
@@ -84,6 +87,16 @@ export function editor(root, task, {draft, passed, onChange, onPass, filename, p
     }
   }
   let undo
+  const blank = find('.blank')
+  if (blank) blank.onclick = () => {
+    if (area.value === starter.split('\n')[0] + '\n    ') return
+    undo = area.value
+    area.value = starter.split('\n')[0] + '\n    '
+    find('.restore').innerHTML = icon('RotateCcw',14) + ' 撤销'
+    find('.solution').hidden = true
+    area.oninput()
+    area.focus()
+  }
   find('.restore').onclick = e => {
     const button = e.currentTarget
     const reset = undo === undefined
@@ -92,7 +105,7 @@ export function editor(root, task, {draft, passed, onChange, onPass, filename, p
     button.innerHTML = icon('RotateCcw',14) + (reset ? ' 撤销重置' : ' 重置')
     area.oninput()
   }
-  find('.export').onclick = () => download(filename, 'import math\n\n' + program(area.value) + '\n\nprint(' + fn + '(' + first.args.map(v => JSON.stringify(v).replace(/\btrue\b/g,'True').replace(/\bfalse\b/g,'False')).join(', ') + '))\n')
+  find('.export').onclick = () => download(filename, 'import math\n\n' + program(area.value) + '\n\nprint(' + fn + '(' + first.args.map(v => JSON.stringify(v)).join(', ') + '))\n')
   if (passed) report.textContent = '这版代码已通过全部测试。'
   async function execute(single) {
     const target = single ? ownReport : report
@@ -112,14 +125,15 @@ export function editor(root, task, {draft, passed, onChange, onPass, filename, p
       const {results, error, output} = await runPython(program(area.value), fn, inputs)
       if (version !== revision || !root.isConnected) return
       const logs = output ? `<pre>${escape(output)}</pre>` : ''
-      if (!single) find('.solution').hidden = false
+      if (!single && solution) find('.solution').hidden = false
       if (error) {
-        target.innerHTML = `<p>${escape(explainError(error))}</p>${logs}`
+        if (!single) onFail?.()
+        target.innerHTML = `<p>${escape(feedback(error))}</p>${logs}`
         return
       }
       if (single) {
         const {error,actual} = results[0]
-        target.innerHTML = `<pre>${error ? escape(explainError(error)) : '返回 ' + display(actual)}</pre>${logs}`
+        target.innerHTML = `<pre>${error ? escape(feedback(error)) : '返回 ' + display(actual)}</pre>${logs}`
         return
       }
       let count = 0
@@ -130,11 +144,12 @@ export function editor(root, task, {draft, passed, onChange, onPass, filename, p
         return `<details ${ok ? '' : 'open'}><summary class="${ok ? 'ok' : 'miss'}">
           ${icon(ok ? 'CircleCheck':'CircleAlert',17)} ${escape(label)}</summary>
           <code>${escape(fn)}(${args.map(display).join(', ')})</code>
-          <p>预期 ${display(expected)}<br>${error ? escape(explainError(error)) : '实际 ' + display(actual)}</p></details>`
+          <p>预期 ${display(expected)}<br>${error ? escape(feedback(error)) : '实际 ' + display(actual)}</p></details>`
       }).join('')
       const all = count === cases.length
       target.innerHTML = `<b>通过 ${count} / ${cases.length} 个测试</b>${rows}${logs}`
       if (all) onPass(area.value)
+      else onFail?.()
     } catch (e) {
       target.textContent = '运行环境加载失败，请刷新重试。' + e.message
     } finally {

@@ -1,3 +1,10 @@
+// 先载入依赖，避免上一关粘贴的同名函数替本关作答。
+export function assemble(source, fn, helpers = '') {
+  if (!helpers) return source
+  const clear = helpers.includes(fn) ? `if '${fn}' in globals(): del ${fn}\n` : ''
+  return helpers + '\n\n' + clear + source
+}
+
 // 与浏览器 Worker 共用。只传参数给学生函数，期望值由页面独立比对。
 export function executePython(mp, code, fn, inputs) {
   mp.runPython('import math')
@@ -23,7 +30,7 @@ export function matches(actual, expected) {
   return actual === expected
 }
 
-export function explainError(msg) {
+export function explainError(msg, offset = 0) {
   const tips = {
     IndentationError:'检查缩进。函数体和循环体通常缩进 4 个空格。',
     SyntaxError:'检查冒号、括号和英文符号。把待填的空白换成表达式。',
@@ -36,7 +43,8 @@ export function explainError(msg) {
     ValueError:'检查输入的取值范围。例如，对数的输入必须大于 0。'
   }
   const name = Object.keys(tips).find(n => msg.includes(n))
-  const line = [...msg.matchAll(/line (\d+)/g)].at(-1)?.[1]
+  const line = Number([...msg.matchAll(/line (\d+)/g)].at(-1)?.[1])
+  const where = line > offset ? '第 ' + (line - offset) + ' 行' : line ? '辅助函数第 ' + line + ' 行' : ''
   const brief = msg.trim().split('\n').at(-1).slice(0,250)
-  return [line ? '第 ' + line + ' 行' : '', tips[name], brief].filter(Boolean).join(' · ')
+  return [where, tips[name], brief].filter(Boolean).join(' · ')
 }

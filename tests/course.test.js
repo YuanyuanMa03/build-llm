@@ -194,8 +194,8 @@ test('讲义、Notebook 与课号一一对应，公式能渲染，站内链接�
   }
 })
 
-test('课程首页和实践指南的相对链接能打开，README 覆盖入门和三个项目', () => {
-  for (const file of ['README.md', 'docs/学习与环境准备.md', 'docs/项目实践.md', 'web/lessons/README.md']) {
+test('课程和实践指南的相对链接能打开，README 覆盖入门、项目与独立验收', () => {
+  for (const file of ['README.md', 'docs/学习与环境准备.md', 'docs/项目实践.md', 'web/lessons/README.md', 'mini_lm/README.md','mini_lm/从一个字到两个字.md']) {
     const url = new URL('../' + file, import.meta.url)
     const source = readFileSync(url, 'utf8')
     assert.doesNotMatch(source, /handrolled-llm/)
@@ -203,7 +203,7 @@ test('课程首页和实践指南的相对链接能打开，README 覆盖入门�
       if (!href.startsWith('https:')) assert.ok(statSync(new URL(href,url)), file + ' ' + href)
     }
     if (file === 'README.md') {
-      for (const page of ['#/start','#/project/1','#/project/2','#/project/3','build-llm-offline.zip']) {
+      for (const page of ['#/start','#/project/1','#/project/2','#/project/3','#/model','#/model/exam','build-llm-offline.zip']) {
         assert.ok(source.includes('https://yuanyuanma03.github.io/build-llm/' + page + ')'))
       }
     }

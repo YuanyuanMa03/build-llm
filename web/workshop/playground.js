@@ -1,5 +1,5 @@
 import {softmax} from '../lessons/softmax.js'
-import {explainError} from './evaluate.js'
+import {assemble,explainError} from './evaluate.js'
 
 const dates = ['看电影', '散步', '逛展']
 const menu = [[4,0], [0,4], [3,3]]
@@ -88,7 +88,7 @@ export function mountPreview(root, index, task, record, helpers) {
     const version = revision
     try {
       const {args, describe} = example(index, Object.fromEntries(new FormData(e.currentTarget)))
-      const code = (record.passed ? record.draft : task.solution) + '\n\n' + helpers
+      const code = assemble(record.passed ? record.draft : task.solution,task.fn,helpers)
       button.disabled = true
       status.textContent = '正在本机运行…'
       const {runPython} = await import('./runner.js')

@@ -8,7 +8,11 @@
 
 [从第 1 课开始](https://yuanyuanma03.github.io/build-llm/#/lesson/01/story)。先分 6 张签，抽出一条回复。再试着连抽 100 次。如果「看电影」占了一半的签，它一定会出现 50 次吗？等模型给「散步」打了负分，抽签箱就装不下了。你要给它换一套算法，算出三个词各自的机会，再亲手写出这段 Python。
 
-这是一门面向本科生的中文互动课。你可以从第一行 Python 开始，逐步写出给词打分、读取上下文、根据错误调整分数的函数。最后两项本机实训分别是**用《西游记》训练一个小型 Transformer**，以及**用 NumPy 加载真实模型，检验两种推理方式的输出是否一致**。
+这门课面向只学过一点 Python 的本科生。学完后，给你一个空文件和一句「夜猫冲啊夜猫赢」，你能写出一个从中学习的小语言模型吗？从「猫」开始，它会接「冲」还是「赢」？换一条没练过的弹幕，你怎么知道它猜得好不好？
+
+**[慢放一次训练，动手写模型](https://yuanyuanma03.github.io/build-llm/#/model)**　·　[从空白独立验收](https://yuanyuanma03.github.io/build-llm/#/model/exam)　·　[用自己的电脑完成挑战](mini_lm/README.md)
+
+先用纯 Python 写一个只看前一个字的二元语言模型，再让[一个小神经网络](mini_lm/从一个字到两个字.md)学会区分「夜猫」和「橘猫」。想继续进阶，可以用《西游记》训练小型 Transformer，或用 NumPy 加载真实模型做推理对照。
 
 ## 今天从哪里开始
 
@@ -27,15 +31,18 @@
 
 浏览器用 MicroPython 运行你写的函数。通过后可以下载 `.py` 文件。进阶区的 NumPy 示例可以逐行回放，修改它们或跑完整模型需要在本机打开 Notebook。笔记、代码和进度保存在当前浏览器，清除站点数据前请备份。在线站点与离线文件的存储通常互相独立。
 
-### 三次项目实践
+### 从有提示到独立完成
 
-每个项目都可以先试成品，再把参考函数换成自己的实现。前面课程中通过测试的代码会自动带过来，缺少的部分会明确标记为参考实现。用[项目实践指南](docs/项目实践.md)里的对照实验和验收表，检查同学能否复现你的结果。
+前三个项目可以先试成品。课堂中通过测试的函数会自动带过来，缺少的部分会标记为参考实现。**第四个项目从第 02 课就可以同步开始**，只会使用你亲手写过并通过测试的函数。用[项目实践指南](docs/项目实践.md)里的对照实验和验收表，检查同学能否复现你的结果。
 
 | 学到这里 | 要交付的程序 | 验收时改一个条件 |
 | --- | --- | --- |
 | 第 03 课 | [做一个约会推荐器](https://yuanyuanma03.github.io/build-llm/#/project/1) | 阿梨从「想聊天」变成「想安静看故事」，三项活动的推荐概率怎么变？ |
 | 第 13 课 | [训练一个应援弹幕模型](https://yuanyuanma03.github.io/build-llm/#/project/2) | 让小模型逐字学习「夜猫冲啊」。换掉训练数据，观察它什么时候会重复。 |
 | 第 24 课 | [让弹幕模型接受挑战](https://yuanyuanma03.github.io/build-llm/#/project/3) | 用「冲啊冲啊」和「冲冲冲冲」分别打分，解释它为何可能输给随机猜测。 |
+| 第 02–24 课，分八步积累 | [从空白写小模型](https://yuanyuanma03.github.io/build-llm/#/model) | 自己建词表、切字对、算概率、改分、训练、续写、验证，再把程序接起来。换一套词表重跑。 |
+
+课堂进度和独立验收分别记录。合上分步草稿，打开[空白编辑器](https://yuanyuanma03.github.io/build-llm/#/model/exam)，只按接口重写程序。下载 `my_model.py`，在仓库根目录运行 `python3 mini_lm/verify.py my_model.py`。通过 12 组输入后，再用自己的例子解释为什么训练更久可能让验证损失变大。
 
 ## 课程目录
 
@@ -139,6 +146,8 @@
 npm ci
 npm run dev       # 启动本地开发服务
 npm test          # 检查数值、Python 练习、存档、回放与课程资源
+python3 -m unittest discover -s mini_lm
+python3 mini_lm/verify.py mini_lm/reference.py
 npm run build     # 构建静态网站到 dist/
 npm run preview   # 预览构建结果
 npm run offline   # 生成 offline/Build-LLM.html

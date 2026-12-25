@@ -26,6 +26,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: python3 -m unittest discover -s mini_lm
+      - run: python3 mini_lm/verify.py mini_lm/reference.py
       - run: npm run build
       - run: npm run offline
       - name: 打包单文件离线课

@@ -1,0 +1,70 @@
+.connect,.slow { background:var(--paper); border:1px solid var(--border); border-radius:20px; padding:24px 28px; margin-top:18px }
+.connect h2 { font-size:20px; line-height:1.55 }
+.connect p,.builder>p,.slow p,.mine p { font-size:15.5px; line-height:1.85; margin:9px 0; overflow-wrap:anywhere }
+.connect code,.slow-read code { display:block; font:520 15px/1.8 var(--mono); overflow-wrap:anywhere; padding:12px 15px; margin:14px 0 20px; color:var(--violet); background:var(--lavender); border-radius:11px }
+.connect summary,.build-entry,.connect .mini-title { display:flex; align-items:center; color:var(--violet); gap:8px; font-weight:650; font-size:15px }
+.build-entry { padding:10px; border-radius:10px; background:var(--lavender); margin-bottom:12px; justify-content:center }
+.connect strong { font-size:16px }
+.milestone-links { display:flex; flex-wrap:wrap; font-size:15px; gap:10px 16px; margin:12px 0; padding-block:12px; border-block:1px dashed var(--border) }
+.review a.primary { color:white; margin:10px 0 }
+.builder { padding-top:12px }
+.builder>.lesson-head a { color:var(--violet); white-space:nowrap }
+.model-start,.model-nav,.replay-head,.slow-actions,.tape { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.model-start,.replay-head,.slow-actions { justify-content:space-between }
+.model-start { margin:26px 0 12px }
+.model-start h2,.replay-head h2 { font-size:22px }
+.builder>.further { margin-top:26px }
+.model-nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:16px 0 22px }
+.model-nav a { display:flex; align-items:center; gap:10px; background:var(--paper); padding:10px 15px; font-size:15px; font-weight:600; border-radius:12px; border:1px solid var(--border) }
+.model-nav a:last-child { background:var(--surface) }
+.model-nav a:hover,.model-nav [aria-current] { color:var(--violet); border-color:var(--violet); background:var(--lavender) }
+.model-nav i { font:650 14px var(--mono); background:var(--lavender); color:var(--violet); width:26px; height:26px; border-radius:50%; flex:none; display:grid; place-items:center }
+.model-nav [aria-current] i { background:var(--violet); color:var(--paper) }
+.model-nav i.earned { background:var(--mint); color:var(--green) }
+.model-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.slow { border:2px solid var(--rule); box-shadow:0 4px var(--rule) }
+.slow select { font:inherit; padding:7px 10px; color:var(--violet); background:var(--lavender); border:1px solid var(--border); border-radius:9px }
+.slow-grid { margin:18px 0; display:grid; gap:24px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center }
+.tape { gap:6px; justify-content:center; margin:0 auto 15px }
+.tape span { color:var(--body); background:var(--soft); font-size:19px; width:11%; max-width:50px; padding:6px 0; display:grid; gap:4px; place-items:center; border-radius:10px }
+.tape small { font:500 13px var(--mono) }
+.tape .current,.slow table .is-row { background:var(--lavender); color:var(--violet) }
+.tape .target,.is-row .is-answer { background:var(--mint); color:var(--green); font-weight:700 }
+.matrix-wrap { overflow:auto }
+.slow table { width:100%; border-spacing:3px; text-align:center; font:500 14px/1.5 var(--mono); font-variant-numeric:tabular-nums }
+.slow caption { color:var(--body); padding-bottom:8px; font:14px/1.5 'PingFang SC','Microsoft YaHei',sans-serif }
+.slow th { font-family:'PingFang SC','Microsoft YaHei',sans-serif }
+.slow td:has(button) { padding:0 }
+.slow td button { width:100%; min-height:42px; padding:4px; font:inherit; color:var(--violet); background:var(--lavender); border:1px solid var(--border); border-radius:7px }
+.slow td button:hover,.slow td button:focus-visible { background:var(--violet); color:white }
+.slow .guess { font-size:14px; font-weight:600; color:var(--violet) }
+.slow .guess:empty,.slow .learn-one[hidden] { display:none }
+.slow tr { background:var(--soft) }
+.slow th,.slow td { border-radius:7px; padding:6px }
+.slow th { background:var(--paper) }
+.slow .is-row th { background:var(--lavender) }
+.slow-read { padding:20px; border-radius:14px; background:var(--surface); border:1px solid var(--border) }
+.slow-read strong,.mine strong { font-size:20px }
+.slow-read p:last-child { margin-bottom:0 }
+.slow-read code { font-size:14px; padding:10px; margin-bottom:12px }
+.slow-actions { padding-top:15px; border-top:1px solid var(--line); font-size:14px; color:var(--muted) }
+.slow-actions span { margin-left:auto }
+.mine [role=status] { display:block; overflow-wrap:anywhere }
+.mine [role=status]:empty { display:none }
+.builder .brief,.builder .extension { min-width:0; overflow-wrap:anywhere }
+.builder .editing textarea { tab-size:4 }
+@media (max-width:770px) {
+  .model-nav { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  .model-nav a { font-size:13px; padding:8px 6px; gap:5px }
+  .model-nav i { width:22px; height:22px }
+  .model-nav a:last-child { grid-column:1/-1; justify-content:center }
+  .slow-grid { grid-template-columns:minmax(0,1fr); gap:12px }
+  .connect,.slow { padding:16px }
+  .connect h2,.model-start h2,.replay-head h2 { font-size:18px }
+  .slow select,.slow p,.connect p,.connect code,.builder>p { font-size:14px }
+  .slow th,.slow td { padding:4px; font-size:12px }
+  .slow-read { padding:13px }
+  .slow-actions .primary { width:100% }
+  .tape { gap:4px }
+  .builder>.further { font-size:14px }
+}

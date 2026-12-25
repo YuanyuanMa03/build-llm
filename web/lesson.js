@@ -11,6 +11,7 @@ import {mountMasking} from './workshop/masking.js'
 import {mountTokens} from './workshop/tokens.js'
 import {mountOperations} from './workshop/operations.js'
 import {projects} from './workshop/projects.js'
+import {modelStages} from './workshop/model.js'
 import pear from './art/pear.svg'
 import controller from './art/controller.svg'
 import headphones from './art/live.svg'
@@ -203,6 +204,15 @@ function walkthrough(root, story, passed) {
   }
 }
 
+function connection(id) {
+  const {problem,example,trace,transfer,answer} = storyOf(id).bridge
+  return `<section class="connect"><div class="mini-title">${icon('Lightbulb')} 把刚才的实验用在语言模型里</div>
+    <h2>${escape(problem)}</h2><p>${escape(example)}</p>
+    <code>${escape(trace)}</code>
+    <strong>盖住上面的例子，自己试一次</strong><p>${escape(transfer)}</p>
+    <details><summary>核对推理 ${icon('ChevronDown',16)}</summary><p>${escape(answer)}</p></details></section>`
+}
+
 function practice(root, lesson, record, save, passed) {
   const first = lesson.id === 1
   const state = record.state ??= defaults(lesson)
@@ -217,7 +227,8 @@ function practice(root, lesson, record, save, passed) {
         <label><input id="stable" type="checkbox"> 先减最大值</label></div>
         <div id="math" aria-live="polite"></div>
       </div><p>每个分数都减去同一个数，所有份额会一起缩小相同的倍数，比例不变。试试同时勾选两项。下一步写代码时会用到这个技巧。</p>` : ''}
-    </section>`
+    </section>
+    ${connection(lesson.id)}`
   if (manual) {
     const extra = root.querySelector('.extra')
     manual(extra,lesson.id,() => { if (passed()) celebrate(extra) })
@@ -238,9 +249,12 @@ function practice(root, lesson, record, save, passed) {
 
 function challenge(root, lesson, record, passed) {
   const index = [3,13,24].indexOf(lesson.id)
+  const build = modelStages.filter(t=>t.after === lesson.id)
   root.innerHTML = quiz(lesson) + `<section class="review">
     <h2>${icon('BookOpen',20)} 带到下一次练习</h2>
     <p>${escape(lesson.takeaway)}</p>
+    ${build.length ? `<div class="milestone-links"><strong>把这一课写进自己的模型</strong>
+      ${build.map(t=>`<a href="#/model/${t.index+1}">${t.title} · ${t.fn} →</a>`).join('')}</div>` : ''}
     ${index < 0 ? '' : `<p>到这里就能挑战项目 ${number(index+1)} 了。把课上写过的函数用起来！</p>
       <a class="primary" href="#/project/${index+1}">${projects[index].title} ${icon('ArrowRight')}</a>`}
     <div class="further">${readLink(lesson.id)} ${notebook(lesson.id)}</div>${resources(lesson.id)}</section>`
@@ -260,7 +274,7 @@ function challenge(root, lesson, record, passed) {
     if (correct && passed()) celebrate(reason)
   }
   for (const el of buttons) el.onclick = () => respond(+el.dataset.answer)
-  if (record.quiz) respond(test.answer)
+  if (record.quiz) $('#quiz h2').insertAdjacentHTML('afterend','<p class="good">已通过。再答一次，看看还能不能讲出原因。</p>')
 }
 
 export function lessonPage(lesson, record, save, updateProgress) {
@@ -312,7 +326,7 @@ export function lessonPage(lesson, record, save, updateProgress) {
     const last = current === stages.length-1
     footer.innerHTML = `<button class="text-button back">${icon('ChevronLeft',17)} ${current ? '上一步' : '入门指南'}</button>
       <span class="status ${done ? 'done':''}">${done ? icon('CircleCheck',17) + (finished(record) ? '本课已完成' : '这一步已通过') : tips[current]}</span>
-      ${last && finished(record) ? (id === 33 ? '<a href="#/project" class="primary">交付我的项目</a>' : next(id)) :
+      ${last && finished(record) ? (id === 33 ? '<a href="#/model/exam" class="primary">从空白独立验收</a>' : next(id)) :
         `<button class="primary ahead" ${done ? '' : 'disabled'}>${last ? '补完「' + stages[missing] + '」' : first && current===0 ? '要是出现负分呢？' : stages[current+1]} ${icon('ArrowRight',17)}</button>`}`
     footer.querySelector('.back').onclick = () => current ? go(current-1) : location.hash = '#/start'
     const ahead = footer.querySelector('.ahead')
@@ -354,18 +368,21 @@ export function lessonPage(lesson, record, save, updateProgress) {
         ${snippet(code)}<div class="further">${readLink(id)} ${notebook(id)}</div>${resources(id)}</details>`
       mountReplay(id)
       enableCopy(lesson)
+      function retest() {
+        if (!record.program) return
+        record.program = false
+        save('program')
+        updateProgress()
+        status()
+      }
       editor(panel.querySelector('.workbench'),task,{
         draft:record.draft, passed:record.program, filename:number(id) + '_' + task.fn + '.py',
         onChange(draft) {
           record.draft = draft
           save('draft')
-          if (record.program) {
-            record.program = false
-            save('program')
-            updateProgress()
-            status()
-          }
+          retest()
         },
+        onFail: retest,
         onPass: passed
       })
     } else challenge(panel,lesson,record,passed)

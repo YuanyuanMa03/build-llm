@@ -40,6 +40,11 @@ test('33 课按实验顺序衔接，情境、决策反馈、手算步骤与迁�
     assert.ok(Number.isFinite(s.check.value), lesson + '答案必须为有限数')
     assert.equal(parseNumber(String(s.check.value)), s.check.value, lesson + '能输入标准答案')
     assert.ok(s.task, lesson + '缺少编程题')
+    for (const key of ['problem','example','trace','transfer','answer']) {
+      text(s.bridge[key],lesson + '模型推演 ' + key)
+    }
+    assert.ok(s.task.guide.length >= 2, lesson + '缺少读代码的引导')
+    for (const step of s.task.guide) text(step,lesson + '编程引导')
   }
 })
 

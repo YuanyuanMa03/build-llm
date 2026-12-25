@@ -34,7 +34,7 @@ export function startPage(data, save) {
       <h1>从零造语言模型</h1>
       <p>给你「一起去」，你会接「看电影」还是「散步」？语言模型读前文，给可能接上的字词分配机会。选出一个接在后面，再做同一件事，就能写出一整句。</p>
       ${nextLink(lessonHref(1),'直接体验第 1 课')}</div><img src="${robot}" alt="小 T"></div>
-    <h2>先做出一个能接话的小程序</h2>
+    <h2>先算清一条回复被选中的机会</h2>
     <p>本课只用四则运算。第一次接触 Python，可以先改下面这一行。到第 3 课，你就有了做推荐器的两个函数。接着学习如何从句子里更新分数，最后用没见过的句子检查模型。</p>
     <div class="vocabulary">
       <div><b>输入</b><code>一起 / 去</code><p>模型一次处理一小段文字，叫一个 token。这里把「一起」当作一段，实际怎么切由分词器决定。</p></div>
@@ -44,7 +44,8 @@ export function startPage(data, save) {
     <div id="starter"></div><div class="tail"></div>
     <h2>接下来怎么学？</h2>
     <p>每课先自己判断，跟着推一遍，再做实验。写代码时先跑一遍有问题的版本，读懂「预期」和「实际」差在哪。最后换个场景，试着把原因讲给同学听。</p>
-    <p>网页版和离线包都能跑基础 Python。完整模型训练需要本机的 Python 和 NumPy。建议先学会列表、循环、函数和基本代数，再做后面的矩阵与求导练习。</p>
+    <p>网页版和离线包都能运行 Python，足够你独立训练一个按字接龙的小模型。想用《西游记》训练更大的 Transformer，再到本机准备 Python 和 NumPy。</p>
+    <p><a href="#/model" class="build-entry">从空白写小模型 →</a>学完第 2 课就能开始。先亲手给字编号，再写训练和续写循环。最后只给接口，自己写出整个程序。</p>
     <div class="further"><a href="#/map">查看七章路线</a><a href="#/project">看综合项目</a>
     <a href="https://github.com/YuanyuanMa03/build-llm/blob/main/docs/学习与环境准备.md" target="_blank" rel="noopener">准备本机环境 ↗</a></div></div>`
   function update() {
@@ -62,7 +63,7 @@ export function projectPage(index, records, data, save) {
   if (record.dependencies !== helpers) record.passed = false
   $('#main').innerHTML = `<div class="content project">
     <div class="mini-title">项目实战</div><h1>${task.title}</h1>
-    <nav class="project-links">${projects.map(({title},i) => `<a href="#/project/${i+1}" ${i===index?'aria-current="page"':''}>${number(i+1)} · ${title}</a>`).join('')}</nav>
+    <nav class="project-links">${projects.map(({title},i) => `<a href="#/project/${i+1}" ${i===index?'aria-current="page"':''}>${number(i+1)} · ${title}</a>`).join('')}<a href="#/model">04 · 从空白写小模型 →</a></nav>
     <p>${task.intro}</p>
     <div id="playground"></div>
     <div class="dependencies">复用函数来自 ${task.needs.map(n=>`<a href="${lessonHref(n)}/code">第 ${number(n)} 课 · ${escape(storyOf(n).task.fn)}</a>`).join('')}
@@ -84,7 +85,7 @@ export function projectPage(index, records, data, save) {
   function update() {
     refresh()
     $('.tail').innerHTML = record.passed ? `<span class="good">项目测试通过 · 记得下载自己的版本</span>
-      ${index===2 ? nextLink('#/lesson/33','挑战真实模型') : nextLink('#/project/' + (index+2),'下一项实战')}` : ''
+      ${index===2 ? nextLink('#/model','从空白写自己的模型') : nextLink('#/project/' + (index+2),'下一项实战')}` : ''
   }
   lab($('#project-code'), task,record,() => {
     record.dependencies = helpers

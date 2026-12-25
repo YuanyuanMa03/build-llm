@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {loadMicroPython} from '@micropython/micropython-webassembly-pyscript'
-import {executePython, matches} from '../web/workshop/evaluate.js'
+import {assemble, executePython, matches} from '../web/workshop/evaluate.js'
 import {projects, support} from '../web/workshop/projects.js'
 import {storyOf} from '../web/workshop/stories.js'
 
@@ -93,7 +93,7 @@ def ${fn}(scores, target):
   const previous = {passed: true, draft: projects[1].solution, dependencies: support(1, records, [])}
   for (const i of [1, 2]) {
     const {fn, solution, cases} = projects[i]
-    const source = solution + '\n\n' + support(i, records, [{}, previous])
+    const source = assemble(solution,fn,support(i, records, [{}, previous]))
     const outputs = await run(source, fn, cases.map(c => c.args))
     assert.ok(cases.every((c, j) => matches(outputs[j], c.expected)), fn)
   }
@@ -114,7 +114,7 @@ test('第 12 课改版后直接进项目三，等项目二用新依赖通过测�
   assert.doesNotMatch(fallback, /我写的训练器/)
   assert.match(fallback, /项目二 · 参考实现/)
   const args = [[0, 0, 1], [0, 1, 0], 0]
-  const [output] = await run(projects[2].solution + '\n' + fallback, 'evaluate', [args])
+  const [output] = await run(assemble(projects[2].solution,'evaluate',fallback), 'evaluate', [args])
   assert.ok(matches(output, evaluate(...args)))
   previous.dependencies = support(1, records, [])
   assert.match(helpers(), /我写的训练器/)
@@ -127,7 +127,7 @@ for (const [index, {fn, reference, more}] of checks.entries()) {
     assert.ok(task.cases.length >= 3)
     const helpers = support(index, {}, [])
     const inputs = task.cases.map(c => c.args)
-    const actual = await run(task.starter + '\n\n' + helpers, fn, inputs)
+    const actual = await run(assemble(task.starter,fn,helpers), fn, inputs)
     assert.ok(task.cases.some((c, i) => !matches(actual[i], c.expected)))
     for (const c of task.cases) assert.ok(matches(reference(...c.args), c.expected), c.label)
   })
@@ -145,7 +145,7 @@ for (const [index, {fn, reference, more}] of checks.entries()) {
       const previous = {passed: mine, draft: draft(projects[1]), dependencies: support(1, records, [])}
       const helpers = support(index, records, [{}, previous, {}])
       const required = [['score', 'softmax'], ['score_gradient'], ['cross_entropy', 'score_gradient', 'train']][index]
-      const source = `called = []\n${task.solution}\n\n${helpers}
+      const source = `called = []\n${assemble(task.solution,fn,helpers)}
 def exercise(*args):
     result = ${fn}(*args)
     return [result, called]`
